@@ -28,7 +28,10 @@ export function useProtectedEmail() {
   const [revealedEmail, setRevealedEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    setRevealedEmail(getProtectedEmail());
+    const rafId = window.requestAnimationFrame(() => {
+      setRevealedEmail(getProtectedEmail());
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const handleEmailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -53,7 +56,10 @@ export const ProtectedEmailText: React.FC<ProtectedEmailTextProps> = ({ classNam
   const [revealedEmail, setRevealedEmail] = useState<string | null>(null);
 
   useEffect(() => {
-    setRevealedEmail(getProtectedEmail());
+    const rafId = window.requestAnimationFrame(() => {
+      setRevealedEmail(getProtectedEmail());
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   if (revealedEmail) {

@@ -31,13 +31,10 @@ export default function Navbar() {
   const [isModulesOpen, setIsModulesOpen] = useState(false);
   const [isMobileAccordionOpen, setIsMobileAccordionOpen] = useState(false);
 
-  // Lock scrolling when mobile menu is open
+  // Lock scrolling only when mobile menu is open (avoid style invalidation on initial mount)
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
@@ -52,7 +49,8 @@ export default function Navbar() {
 
   const isContactPage = location.pathname === '/contact';
   const isInsightsPage = location.pathname.startsWith('/insights') || location.pathname === '/blog';
-  const isRelativeRedirect = isContactPage || isInsightsPage;
+  const isHospitalSoftwarePage = location.pathname === '/hospital-management-software';
+  const isRelativeRedirect = isContactPage || isInsightsPage || isHospitalSoftwarePage;
 
   // Active states check (uses activeHash initialized identically on SSR and initial client hydration)
   const isHomeActive = location.pathname === '/' && (!activeHash || activeHash === '#home');
@@ -60,7 +58,7 @@ export default function Navbar() {
 
   const modules = [
     { label: 'Clinical Operations', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Hospital Operations', href: isRelativeRedirect ? '/#products' : '#products' },
+    { label: 'Hospital Operations', href: '/hospital-management-software' },
     { label: 'Diagnostics', href: isRelativeRedirect ? '/#products' : '#products' },
     { label: 'Workforce Management', href: isRelativeRedirect ? '/#products' : '#products' },
     { label: 'Pharmacy & Inventory', href: isRelativeRedirect ? '/#products' : '#products' },

@@ -39,6 +39,7 @@ async function createServer() {
       let template: string;
       let render: (url: string) => string;
       let isValidRoute: ((url: string) => boolean) | undefined;
+      let applyRouteMetadata: ((html: string, url: string) => string) | undefined;
 
       if (!isProduction) {
         // In development: read index.html from root, apply Vite HTML transforms, and load entry-server module
@@ -48,6 +49,7 @@ async function createServer() {
         const serverModule = await vite.ssrLoadModule('/src/entry-server.tsx');
         render = serverModule.render;
         isValidRoute = serverModule.isValidRoute;
+        applyRouteMetadata = serverModule.applyRouteMetadata;
       } else {
         // In production: read built index.html from dist and load compiled SSR bundle
         const indexPath = path.resolve(process.cwd(), 'dist/index.html');
@@ -56,6 +58,7 @@ async function createServer() {
         const serverModule = await import(serverBundlePath);
         render = serverModule.render;
         isValidRoute = serverModule.isValidRoute;
+        applyRouteMetadata = serverModule.applyRouteMetadata;
       }
 
       const valid = isValidRoute ? isValidRoute(url) : true;
@@ -72,6 +75,8 @@ async function createServer() {
         html = html
           .replace(/<title>[\s\S]*?<\/title>/i, '<title>Page Not Found (404) | HealthMed</title>')
           .replace(/content="index,\s*follow"/i, 'content="noindex, follow"');
+      } else if (applyRouteMetadata) {
+        html = applyRouteMetadata(html, url);
       }
 
       res.status(statusCode).set({ 'Content-Type': 'text/html' }).end(html);

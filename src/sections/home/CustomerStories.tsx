@@ -10,20 +10,31 @@ import { customerStoriesData } from '../../data/customerStories';
 
 export default function CustomerStories() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [windowWidth, setWindowWidth] = useState(1200);
+  const [viewportMode, setViewportMode] = useState<'mobile' | 'tablet' | 'desktop'>('desktop');
 
   useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
+    const mqMobile = window.matchMedia('(max-width: 767px)');
+    const mqTablet = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
+
+    const updateMode = () => {
+      if (mqMobile.matches) setViewportMode('mobile');
+      else if (mqTablet.matches) setViewportMode('tablet');
+      else setViewportMode('desktop');
     };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+
+    const rafId = window.requestAnimationFrame(updateMode);
+    mqMobile.addEventListener('change', updateMode);
+    mqTablet.addEventListener('change', updateMode);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      mqMobile.removeEventListener('change', updateMode);
+      mqTablet.removeEventListener('change', updateMode);
+    };
   }, []);
 
-  const isMobile = windowWidth < 768;
-  const isTablet = windowWidth >= 768 && windowWidth < 1024;
-  const isLargeDesktop = windowWidth >= 1280;
+  const isMobile = viewportMode === 'mobile';
+  const isTablet = viewportMode === 'tablet';
 
   const totalStories = customerStoriesData.length;
 
@@ -137,19 +148,12 @@ export default function CustomerStories() {
       };
     }
 
-    let offset = 590; // Desktop offset for 560px cards + gap
-
-    if (isMobile) {
-      offset = windowWidth;
-    } else if (isTablet) {
-      offset = 510;
-    } else if (isLargeDesktop) {
-      offset = 590;
-    }
+    const offsetUnit = isMobile ? '100vw' : isTablet ? '510px' : '590px';
+    const doubleOffsetUnit = isMobile ? '200vw' : isTablet ? '1020px' : '1180px';
 
     if (diff === -1) {
       return {
-        left: `calc(50% - ${offset}px)`,
+        left: `calc(50% - ${offsetUnit})`,
         x: '-50%',
         scale: 1,
         opacity: 1,
@@ -159,7 +163,7 @@ export default function CustomerStories() {
     }
     if (diff === 1) {
       return {
-        left: `calc(50% + ${offset}px)`,
+        left: `calc(50% + ${offsetUnit})`,
         x: '-50%',
         scale: 1,
         opacity: 1,
@@ -169,7 +173,7 @@ export default function CustomerStories() {
     }
     if (diff === -2) {
       return {
-        left: `calc(50% - ${offset * 2}px)`,
+        left: `calc(50% - ${doubleOffsetUnit})`,
         x: '-50%',
         scale: 0.9,
         opacity: 0,
@@ -179,7 +183,7 @@ export default function CustomerStories() {
     }
     if (diff === 2) {
       return {
-        left: `calc(50% + ${offset * 2}px)`,
+        left: `calc(50% + ${doubleOffsetUnit})`,
         x: '-50%',
         scale: 0.9,
         opacity: 0,

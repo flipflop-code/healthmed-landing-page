@@ -13,7 +13,7 @@ async function prerender() {
 
   const template = fs.readFileSync(templatePath, 'utf-8');
   const serverBundlePath = path.resolve(distDir, 'server/entry-server.js');
-  const { render } = await import(serverBundlePath);
+  const { render, applyRouteMetadata } = await import(serverBundlePath);
 
   // Collect all routes to prerender
   const routes = [
@@ -21,6 +21,7 @@ async function prerender() {
     '/contact',
     '/insights',
     '/blog',
+    '/hospital-management-software',
   ];
 
   // Add all blog slugs
@@ -37,10 +38,13 @@ async function prerender() {
   for (const url of routes) {
     try {
       const appHtml = render(url);
-      const html = template.replace(
+      let html = template.replace(
         '<div id="root"></div>',
         `<div id="root">${appHtml}</div>`
       );
+      if (applyRouteMetadata) {
+        html = applyRouteMetadata(html, url);
+      }
 
       let targetPath: string;
       if (url === '/') {

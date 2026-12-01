@@ -4,12 +4,6 @@
  */
 
 import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger.js';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 interface AnimatedCounterProps {
   value: number | string;
@@ -25,7 +19,6 @@ interface AnimatedCounterProps {
  */
 function parseValueAndSuffix(value: number | string, propSuffix?: string) {
   const valStr = String(value);
-  // Match a decimal or integer number at the start
   const match = valStr.match(/^([\d.]+)(.*)$/);
   if (!match) {
     return {
@@ -49,7 +42,7 @@ function parseValueAndSuffix(value: number | string, propSuffix?: string) {
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   value,
   suffix: propSuffix,
-  duration = 4, // Default duration between 1.5 and 2.0 seconds
+  duration = 4,
   decimals,
   className = '',
   id
@@ -57,55 +50,73 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   const elementRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (!elementRef.current) return;
+    const el = elementRef.current;
+    if (!el) return;
 
-    // Parse values
     const { num, suffix, decimals: parsedDecimals } = parseValueAndSuffix(value, propSuffix);
     const finalDecimals = decimals !== undefined ? decimals : parsedDecimals;
 
-    // Check for prefers-reduced-motion media query
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches) {
-      elementRef.current.textContent = num.toFixed(finalDecimals) + suffix;
+      el.textContent = num.toFixed(finalDecimals) + suffix;
       return;
     }
 
-    // Set starting state for animation
-    elementRef.current.textContent = (0).toFixed(finalDecimals) + suffix;
+    let rafId = 0;
+    let hasAnimated = false;
 
-    const obj = { val: 0 };
+    const startAnimation = () => {
+      if (hasAnimated) return;
+      hasAnimated = true;
 
-    const ctx = gsap.context(() => {
-      gsap.to(obj, {
-        val: num,
-        duration: duration,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: elementRef.current,
-          start: 'top 95%', // Trigger immediately as the element enters the bottom of the viewport
-          toggleActions: 'play none none none',
-          once: true,
-        },
-        onUpdate: () => {
-          if (elementRef.current) {
-            elementRef.current.textContent = obj.val.toFixed(finalDecimals) + suffix;
-          }
-        },
-        onComplete: () => {
-          // Ensure precise final value matches exactly at the end
-          if (elementRef.current) {
-            elementRef.current.textContent = num.toFixed(finalDecimals) + suffix;
+      const durationMs = Math.max(300, duration * 1000);
+      let startTime: number | null = null;
+
+      const step = (timestamp: number) => {
+        if (startTime === null) {
+          startTime = timestamp;
+          el.textContent = (0).toFixed(finalDecimals) + suffix;
+        }
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        // power2.out deceleration curve
+        const eased = 1 - Math.pow(1 - progress, 2);
+        const current = num * eased;
+
+        if (progress < 1) {
+          el.textContent = current.toFixed(finalDecimals) + suffix;
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          el.textContent = num.toFixed(finalDecimals) + suffix;
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            startAnimation();
+            break;
           }
         }
-      });
-    }, elementRef);
+      },
+      { rootMargin: '0px 0px -5% 0px', threshold: 0.01 }
+    );
+
+    observer.observe(el);
 
     return () => {
-      ctx.revert();
+      observer.disconnect();
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, [value, propSuffix, duration, decimals]);
 
-  // Accessibility: render the final value directly in HTML so it is readable if JS is disabled.
   return (
     <span ref={elementRef} className={className} id={id}>
       {value}

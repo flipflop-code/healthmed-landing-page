@@ -13,6 +13,8 @@ export interface ButtonProps {
   onClick?: () => void;
   className?: string;
   href?: string;
+  target?: string;
+  rel?: string;
   id?: string;
 }
 
@@ -22,6 +24,8 @@ export function Button({
   onClick,
   className = '',
   href,
+  target,
+  rel,
   id,
 }: ButtonProps) {
   // Common styled base using smooth transitions and cursor pointer
@@ -51,7 +55,14 @@ export function Button({
 
     if (isExternal || isHash) {
       return (
-        <a href={href} className={combinedStyles} id={id} onClick={onClick}>
+        <a
+          href={href}
+          target={target}
+          rel={rel}
+          className={combinedStyles}
+          id={id}
+          onClick={onClick}
+        >
           {children}
         </a>
       );

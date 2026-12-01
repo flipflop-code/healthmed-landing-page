@@ -17,24 +17,28 @@ export default function Products() {
       title: 'HMIS',
       description: 'Hospital Management Information System that connects all your departments and implements all your workflows.',
       imageBase: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&fm=webp',
+      href: '/hospital-management-software',
     },
     {
       id: 'CMS',
       title: 'CMS',
       description: "Multi-user software to cover your clinic's workflow, from patient management and medical records, to scheduling and billing.",
       imageBase: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&fm=webp',
+      href: '#product-cms',
     },
     {
       id: 'LAB',
       title: 'LAB',
       description: 'Laboratory is an evolving concept, with new features and functionality being added often the functions of an eLaboratory will also change.',
       imageBase: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&fm=webp',
+      href: '#product-lab',
     },
     {
       id: 'EMR',
       title: 'EMR',
       description: 'Healthmed Electronic Medical Record offers physicians more than just a solution that saves a great deal of time and money.',
       imageBase: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&fm=webp',
+      href: '#product-emr',
     },
   ];
 
@@ -95,7 +99,7 @@ export default function Products() {
                   </h3>
                   <Button
                     variant="link"
-                    href={`#product-${card.id.toLowerCase()}`}
+                    href={card.href}
                     id={`product-link-${card.id.toLowerCase()}`}
                   >
                     Read More

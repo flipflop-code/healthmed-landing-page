@@ -23,7 +23,7 @@ export default function Footer() {
     { label: 'Diagnostics', href: '/#products' },
     { label: 'Pharmacy & Inventory', href: '/#products' },
     { label: 'Revenue & Finance', href: '/#products' },
-    { label: 'Hospital Operations', href: '/#products' },
+    { label: 'Hospital Operations', href: '/hospital-management-software' },
     { label: 'Workforce Management', href: '/#products' },
     { label: 'Analytics & Quality', href: '/#products' },
     { label: 'Platform Administration', href: '/#products' },
@@ -128,13 +128,23 @@ export default function Footer() {
             <ul className="list-none p-0 m-0 flex flex-col gap-3 sm:gap-[1.0625rem]">
               {modulesLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="brand-text-xl text-brand-gray-400 no-underline transition-colors duration-[var(--transition-duration-default)] inline-block hover:text-white"
-                    id={`footer-module-link-${link.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('/#') || link.href === '/' ? (
+                    <a
+                      href={link.href}
+                      className="brand-text-xl text-brand-gray-400 no-underline transition-colors duration-[var(--transition-duration-default)] inline-block hover:text-white"
+                      id={`footer-module-link-${link.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="brand-text-xl text-brand-gray-400 no-underline transition-colors duration-[var(--transition-duration-default)] inline-block hover:text-white"
+                      id={`footer-module-link-${link.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
