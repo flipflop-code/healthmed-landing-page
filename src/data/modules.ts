@@ -5,21 +5,21 @@
 
 // Import generated dashboard mockup images
 // @ts-expect-error - image asset type declaration may be missing
-import patientCareImg from '../assets/images/tab/1.webp';
+import patientCareImg from '../assets/images/tab/clinic-patient-registration.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import patientCareImg360 from '../assets/images/tab/1-360.webp';
+import patientCareImg360 from '../assets/images/tab/clinic-patient-registration-360.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import hospitalOpsImg from '../assets/images/tab/2.webp';
+import hospitalOpsImg from '../assets/images/tab/hospital-bed-management.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import hospitalOpsImg360 from '../assets/images/tab/2-360.webp';
+import hospitalOpsImg360 from '../assets/images/tab/hospital-bed-management-360.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import financialMgmtImg from '../assets/images/tab/3.webp';
+import financialMgmtImg from '../assets/images/tab/healthcare-billing-system.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import financialMgmtImg360 from '../assets/images/tab/3-360.webp';
+import financialMgmtImg360 from '../assets/images/tab/healthcare-billing-system-360.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import platformInsightsImg from '../assets/images/tab/4.webp';
+import platformInsightsImg from '../assets/images/tab/clinical-analytics-dashboard.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import platformInsightsImg360 from '../assets/images/tab/4-360.webp';
+import platformInsightsImg360 from '../assets/images/tab/clinical-analytics-dashboard-360.webp';
 
 export interface ModuleAction {
   label: string;
@@ -36,63 +36,72 @@ export interface ModuleData {
   actions: ModuleAction[];
   image: string;
   imageSmall: string;
+  imageAlt: string;
 }
 
 export const modulesData: ModuleData[] = [
   {
-    id: 'patient-care',
-    tabTitle: 'Patient Care',
-    badge: 'Patient Care',
-    headingPrefix: 'Deliver Better Care at Every Stage of the ',
-    headingItalic: 'Patient Journey',
-    description: 'Connect clinical workflows to streamline consultations, diagnostics, and treatment—improving care quality while reducing delays.',
+    id: 'hospital-management',
+    tabTitle: 'Hospital Management',
+    badge: 'Hospital Management Software (HMIS)',
+    headingPrefix: 'Streamline Hospital ',
+    headingItalic: 'Operations',
+    description:
+      'Connect essential hospital departments including patient registration, appointments, electronic medical records, billing, pharmacy, laboratory services and reporting in one unified system.',
     actions: [
-      { label: 'Explore Clinical Operations', href: '/#clinical' },
-      { label: 'Explore Diagnostics', href: '/#diagnostics' }
-    ],
-    image: patientCareImg,
-    imageSmall: patientCareImg360
-  },
-  {
-    id: 'hospital-operations',
-    tabTitle: 'Hospital Operations',
-    badge: 'Hospital Operations',
-    headingPrefix: 'Optimize Patient Flow and Maximize ',
-    headingItalic: 'Resource Utilization',
-    description: 'Unify bed management, ward workflows, and staffing schedules to eliminate bottlenecks and optimize operational capacity.',
-    actions: [
-      { label: 'Explore Bed Management', href: '/#beds' },
-      { label: 'Explore Ward Operations', href: '/#ward' }
+      { label: 'Explore Hospital Management Software', href: '/hospital-management-software' },
+      { label: 'Book a Free Demo', href: '/contact?inquiry=demo&product=hmis' },
     ],
     image: hospitalOpsImg,
-    imageSmall: hospitalOpsImg360
+    imageSmall: hospitalOpsImg360,
+    imageAlt: 'Hospital management software dashboard',
   },
   {
-    id: 'financial-management',
-    tabTitle: 'Financial Management',
-    badge: 'Financial Management',
-    headingPrefix: 'Accelerate Claims and Simplify the ',
-    headingItalic: 'Revenue Cycle',
-    description: 'Automate billing, claims processing, and insurance verification to reduce denials, accelerate reimbursements, and secure financial health.',
+    id: 'clinic-management',
+    tabTitle: 'Clinic Management',
+    badge: 'Clinic Management Software',
+    headingPrefix: 'Simplify Daily ',
+    headingItalic: 'Clinic Workflows',
+    description:
+      'Manage patient registrations, appointments, consultation records, prescriptions, billing and medical histories so doctors and clinic teams can focus more time on patient care.',
     actions: [
-      { label: 'Explore Claims Processing', href: '/#claims' },
-      { label: 'Explore Revenue Cycle', href: '/#revenue' }
+      { label: 'Explore Clinic Management Software', href: '#product-cms' },
+      { label: 'Request a Clinic Software Demo', href: '/contact?inquiry=demo&product=cms' },
     ],
-    image: financialMgmtImg,
-    imageSmall: financialMgmtImg360
+    image: patientCareImg,
+    imageSmall: patientCareImg360,
+    imageAlt: 'Clinic management software dashboard',
   },
   {
-    id: 'platform-insights',
-    tabTitle: 'Platform & Insights',
-    badge: 'Platform & Insights',
-    headingPrefix: 'Drive Clinical and Operational Excellence with ',
-    headingItalic: 'AI Analytics',
-    description: 'Unlock predictive insights, real-time metrics, and automated reporting to empower administrators and elevate performance across your healthcare network.',
+    id: 'laboratory-management',
+    tabTitle: 'Laboratory Management',
+    badge: 'Laboratory Management Software',
+    headingPrefix: 'Improve Diagnostic ',
+    headingItalic: 'Laboratory Workflows',
+    description:
+      'Manage laboratory workflows, test requests, sample tracking, test processing, report generation and diagnostic operations through a centralised system.',
     actions: [
-      { label: 'Explore AI Insights', href: '/#ai-insights' },
-      { label: 'Explore Platform Analytics', href: '/#analytics' }
+      { label: 'Explore Laboratory Management Software', href: '#product-lab' },
+      { label: 'Request a Lab Software Demo', href: '/contact?inquiry=demo&product=lab' },
     ],
     image: platformInsightsImg,
-    imageSmall: platformInsightsImg360
-  }
+    imageSmall: platformInsightsImg360,
+    imageAlt: 'Laboratory management software dashboard',
+  },
+  {
+    id: 'emr-records',
+    tabTitle: 'EMR & Billing',
+    badge: 'EMR/EHR & Billing Software',
+    headingPrefix: 'Organised Digital ',
+    headingItalic: 'Patient Records & Billing',
+    description:
+      'Maintain structured patient medical histories, clinical documentation, diagnoses and prescriptions while streamlining invoicing, payment tracking and financial administration.',
+    actions: [
+      { label: 'Explore EMR/EHR Software', href: '#product-emr' },
+      { label: 'Book a Free Demo', href: '/contact?inquiry=demo&product=emr' },
+    ],
+    image: financialMgmtImg,
+    imageSmall: financialMgmtImg360,
+    imageAlt: 'Electronic medical records software dashboard',
+  },
 ];

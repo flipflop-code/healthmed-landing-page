@@ -14,12 +14,13 @@ import { Badge } from '../components/ui/Badge';
 import { Heading } from '../components/ui/Heading';
 import SEO from '../components/ui/SEO';
 import FAQ from '../components/common/FAQ';
-import { useGsapFadeIn, useGsapScrollReveal } from '../hooks/useGsapAnimation';
+import { useGsapScrollReveal } from '../hooks/useGsapAnimation';
 
 // Shared structured data
 import { categories } from '../data/categories';
 import { blogs, featuredBlog, getSizedBlogImage, getBlogSrcSet } from '../data/blogs';
 import { faqData } from '../data/faq';
+import { insightsSEO } from '../data/routeMetadata';
 
 export default function Insights() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -40,15 +41,7 @@ export default function Insights() {
     setVisibleCount(3);
   }, [activeCategory]);
 
-  // Reusable GSAP entrance on mount
-  useGsapFadeIn('.insights-hero-anim', { y: 35, duration: 0.8, stagger: 0.12 });
-
-  // Reusable GSAP scroll reveals
-  useGsapScrollReveal(
-    '#featured-blog-card-element',
-    '#featured-blog-card-element',
-    { y: 40, duration: 1 }
-  );
+  // Reusable GSAP scroll reveals for below-the-fold sections
 
   useGsapScrollReveal(
     '.blog-grid-card-item',
@@ -63,63 +56,14 @@ export default function Insights() {
     { y: 30, duration: 0.8, stagger: 0.15 }
   );
 
-  // Structured breadcrumb, blog and FAQ schemas
-  const nestedSchema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'Home',
-          'item': 'https://healthmedtechnologies.com/'
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': 'Insights',
-          'item': 'https://healthmedtechnologies.com/insights'
-        }
-      ]
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      'name': 'Healthcare Insights & Industry Updates | Healthmed',
-      'description': 'Explore healthcare technology insights, operational excellence strategies, industry updates, and best practices from Healthmed.',
-      'url': 'https://healthmedtechnologies.com/insights',
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Healthmed Technologies India Pvt Ltd',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://healthmedtechnologies.com/logo.png'
-        }
-      }
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      'mainEntity': faqData.slice(0, 5).map(item => ({
-        '@type': 'Question',
-        'name': item.question,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': item.answer
-        }
-      }))
-    }
-  ];
-
   return (
     <div className="bg-[var(--brand-bg-cream)] flex flex-col min-h-screen" id="insights-page-root">
       {/* Reusable SEO configuration component */}
       <SEO 
-        title="Healthcare Insights & Industry Updates | Healthmed" 
-        description="Explore healthcare technology insights, operational excellence strategies, industry updates, and best practices from Healthmed." 
-        canonicalUrl="https://healthmedtechnologies.com/insights"
-        schema={nestedSchema}
+        title={insightsSEO.title} 
+        description={insightsSEO.description} 
+        canonicalUrl={insightsSEO.canonicalUrl}
+        schema={insightsSEO.schema}
       />
 
       {/* Dynamic Navigation */}
@@ -153,7 +97,7 @@ export default function Insights() {
               id="featured-blog-card-element"
             >
               {/* Left Column: Image with covered sizing */}
-              <Link to="/insights/hms-workloads-35" className="md:col-span-6 aspect-square sm:aspect-video md:aspect-auto h-auto md:h-full rounded-[1.8rem] overflow-hidden relative block">
+              <Link to="/insights/hms-workloads-35" className="md:col-span-6 aspect-square sm:aspect-video md:aspect-auto h-auto md:h-full rounded-[1.8rem] overflow-hidden relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-navy-dark)]">
                 <picture className="block w-full h-full">
                   <source
                     media="(max-width: 639px)"
@@ -186,7 +130,7 @@ export default function Insights() {
                   Featured Post
                 </span>
 
-                <Link to="/insights/hms-workloads-35" className="block text-left">
+                <Link to="/insights/hms-workloads-35" className="block text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-navy-dark)]">
                   <Heading 
                     level={2} 
                     className="text-left brand-text-6xl text-white transition-colors"
@@ -205,7 +149,7 @@ export default function Insights() {
                 <div className="pt-2 sm:pt-4 text-left">
                   <Link 
                     to="/insights/hms-workloads-35"
-                    className="text-white hover:text-[var(--brand-blue-accent-custom)] border-b border-white inline-flex items-center gap-1.5 transition-colors cursor-pointer text-left brand-text-xl-medium group"
+                    className="text-white hover:text-[var(--brand-blue-accent-custom)] border-b border-white inline-flex items-center gap-1.5 transition-colors cursor-pointer text-left brand-text-xl-medium group rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--brand-navy-dark)]"
                     id="featured-read-action"
                   >
                     <span className=" group-hover:border-current pb-0.5 transition-colors">Read More</span>
@@ -233,7 +177,7 @@ export default function Insights() {
                   <button
                     key={cat.id}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`rounded-full transition-all duration-300 focus:outline-none cursor-pointer brand-text-xl-medium py-2 px-4 sm:py-2.5 sm:px-5 ${
+                    className={`rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 cursor-pointer brand-text-xl-medium py-2 px-4 sm:py-2.5 sm:px-5 ${
                       isActive 
                         ? 'text-white bg-[var(--color-brand-black)] shadow-sm'
                         : 'text-brand-slate bg-white border border-[rgba(233,236,239,0.8)] hover:text-brand-black hover:bg-white/90 hover:border-[var(--color-brand-gray-400)]'
@@ -253,7 +197,7 @@ export default function Insights() {
                   <Link 
                     key={blog.id} 
                     to={`/insights/${blog.slug}`}
-                    className="blog-grid-card-item flex flex-col w-full bg-transparent focus:outline-none group"
+                    className="blog-grid-card-item flex flex-col w-full bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-4 rounded-2xl group"
                     id={`blog-card-${blog.id}`}
                   >
                     {/* Image Area */}
@@ -302,7 +246,7 @@ export default function Insights() {
               <div className="flex justify-center mt-12 md:mt-16" id="blog-grid-loadmore-container">
                 <button
                   onClick={() => setVisibleCount((prev) => prev + 3)}
-                  className="text-white rounded-lg transition-all duration-200 cursor-pointer shadow-sm text-center brand-text-xl-medium bg-[var(--color-brand-black)] py-2.5 px-6 hover:bg-[var(--brand-navy-hover)]"
+                  className="text-white rounded-lg transition-all duration-200 cursor-pointer shadow-sm text-center brand-text-xl-medium bg-[var(--color-brand-black)] py-2.5 px-6 hover:bg-[var(--brand-navy-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                   id="btn-load-more"
                 >
                   Load more posts
@@ -330,6 +274,7 @@ export default function Insights() {
           }
           accordionId="insights-faq-accordion"
           items={faqData.slice(0, 5)}
+          alwaysRenderAnswers
         />
 
       </main>

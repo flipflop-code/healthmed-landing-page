@@ -5,7 +5,6 @@
 
 import { useState, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { 
   Facebook, 
   Twitter, 
@@ -24,7 +23,8 @@ import { Heading } from '../components/ui/Heading';
 import SEO from '../components/ui/SEO';
 import NotFound from './NotFound';
 import { getBlogBySlug, blogs as allBlogs, getSizedBlogImage, getBlogSrcSet } from '../data/blogs';
-import { useGsapFadeIn, useGsapScrollReveal } from '../hooks/useGsapAnimation';
+import { getBlogArticleSEO } from '../data/routeMetadata';
+import { useGsapScrollReveal } from '../hooks/useGsapAnimation';
 
 // Premium editorial title parser/styler
 const getStyledTitle = (slug: string, defaultTitle: string) => {
@@ -112,13 +112,7 @@ export default function BlogDetails() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  // GSAP animation hooks
-  useGsapFadeIn('.article-hero-anim', { y: 30, duration: 0.8, stagger: 0.12 });
-
-  useGsapFadeIn(
-    '#article-featured-image-canvas', 
-    { y: 35, duration: 0.95, ease: 'power3.out' }
-  );
+  // GSAP scroll reveal hooks for below-the-fold sections
 
   useGsapScrollReveal(
     '.article-content-block',
@@ -132,71 +126,22 @@ export default function BlogDetails() {
     { y: 35, duration: 0.8, stagger: 0.12, ease: 'power3.out', start: 'top 80%' }
   );
 
-  const currentUrl = `https://healthmedtechnologies.com/insights/${activePost.slug}`;
-
-  // Structured breadcrumb and article metadata schemas
-  const articleSchema = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      'itemListElement': [
-        {
-          '@type': 'ListItem',
-          'position': 1,
-          'name': 'Home',
-          'item': 'https://healthmedtechnologies.com/'
-        },
-        {
-          '@type': 'ListItem',
-          'position': 2,
-          'name': 'Insights',
-          'item': 'https://healthmedtechnologies.com/insights'
-        },
-        {
-          '@type': 'ListItem',
-          'position': 3,
-          'name': activePost.title,
-          'item': currentUrl
-        }
-      ]
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'NewsArticle',
-      'headline': activePost.title,
-      'description': activePost.description,
-      'image': [activePost.imageUrl],
-      'datePublished': '2026-06-12T08:00:00+05:30',
-      'dateModified': '2026-06-12T08:30:00+05:30',
-      'author': {
-        '@type': 'Person',
-        'name': activePost.author,
-        'jobTitle': activePost.authorRole
-      },
-      'publisher': {
-        '@type': 'Organization',
-        'name': 'Healthmed Technologies India Pvt Ltd',
-        'logo': {
-          '@type': 'ImageObject',
-          'url': 'https://healthmedtechnologies.com/logo.png'
-        }
-      }
-    }
-  ];
-
   if (slug && !post) {
     return <NotFound />;
   }
+
+  const articleSEO = getBlogArticleSEO(activePost);
 
   return (
     <div className="flex flex-col min-h-screen" id="blog-details-root">
       {/* Article-specific SEO tags setup */}
       <SEO 
-        title={`${activePost.title} | Healthmed`}
-        description={activePost.description}
-        canonicalUrl={currentUrl}
-        ogImage={activePost.imageUrl}
-        schema={articleSchema}
+        title={articleSEO.title}
+        description={articleSEO.description}
+        canonicalUrl={articleSEO.canonicalUrl}
+        ogType={articleSEO.ogType}
+        ogImage={articleSEO.ogImage}
+        schema={articleSEO.schema}
       />
       
       {/* Dynamic Header */}
@@ -214,7 +159,7 @@ export default function BlogDetails() {
               <div className="mb-6 md:mb-10 article-hero-anim">
                 <Link 
                   to="/insights"
-                  className="inline-flex items-center gap-1 text-brand-charcoal hover:text-brand-slate brand-text-xl-medium transition-colors select-none"
+                  className="inline-flex items-center gap-1 text-brand-charcoal hover:text-brand-slate brand-text-xl-medium transition-colors select-none rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                   id="back-to-insights-btn"
                 >
                   <ChevronLeft className="h-4.5 w-4.5" /> Blog
@@ -379,10 +324,10 @@ export default function BlogDetails() {
                 <div className="flex items-center gap-4" id="social-share-buttons-container">
                   {/* X / Twitter Trigger */}
                   <a 
-                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${slug || ''}`)}&text=${encodeURIComponent(activePost.title)}`}
+                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${activePost.slug}`)}&text=${encodeURIComponent(activePost.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1"
+                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                     aria-label="Share on X"
                     title="Share on X"
                   >
@@ -393,10 +338,10 @@ export default function BlogDetails() {
 
                   {/* Facebook Trigger */}
                   <a 
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${slug || ''}`)}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${activePost.slug}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1"
+                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                     aria-label="Share on Facebook"
                     title="Share on Facebook"
                   >
@@ -405,10 +350,10 @@ export default function BlogDetails() {
 
                   {/* LinkedIn Trigger */}
                   <a 
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${slug || ''}`)}`}
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://healthmedtechnologies.com/insights/${activePost.slug}`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1"
+                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                     aria-label="Share on LinkedIn"
                     title="Share on LinkedIn"
                   >
@@ -420,7 +365,7 @@ export default function BlogDetails() {
                     href="https://www.instagram.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1"
+                    className="text-brand-charcoal hover:text-brand-blue-accent transition-colors p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                     aria-label="Share or visit on Instagram"
                     title="Share or visit on Instagram"
                     id="btn-article-instagram"
@@ -450,7 +395,7 @@ export default function BlogDetails() {
                 <Link 
                   key={blog.id} 
                   to={`/insights/${blog.slug}`}
-                  className="blog-grid-card-item flex flex-col w-full bg-transparent focus:outline-none group"
+                  className="blog-grid-card-item flex flex-col w-full bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-4 rounded-2xl group"
                   id={`explore-blog-card-${blog.id}`}
                 >
                   {/* Image Block with crisp corners and scale-hover anim */}

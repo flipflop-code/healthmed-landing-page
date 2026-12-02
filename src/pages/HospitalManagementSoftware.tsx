@@ -322,6 +322,7 @@ export default function HospitalManagementSoftware() {
           title="Frequently Asked Questions"
           accordionId="hms-faq-accordion"
           items={hospitalManagementFAQs}
+          alwaysRenderAnswers
         />
 
         {/* SECTION 6: BOTTOM CONVERSION CTA */}

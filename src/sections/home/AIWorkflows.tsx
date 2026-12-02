@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Heading } from '../../components/ui/Heading';
 
 export default function AIWorkflows() {
@@ -20,11 +19,7 @@ export default function AIWorkflows() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Visual AI Graphic Mockup */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="col-span-1 lg:col-span-6 flex items-center justify-center p-1 sm:p-2"
             id="ai-graphic-block"
           >
@@ -58,10 +53,7 @@ export default function AIWorkflows() {
               </div>
 
               {/* Floating Badge 1 (Top Right): Analysis Active */}
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                transition={{ delay: 0.3, duration: 0.6 }}
+              <div
                 className="absolute top-5 right-2 sm:top-12 sm:right-3 bg-white rounded-xl sm:rounded-2xl py-2 px-3 sm:py-3 sm:px-4.5 shadow-[0_12px_36px_rgba(0,0,0,0.06)] border border-brand-gray-100 flex items-center gap-2 sm:gap-2.5 z-20 cursor-default select-none rotate-[3deg] sm:rotate-[4deg] text-xs sm:text-sm md:text-base"
                 id="floating-badge-top"
               >
@@ -72,13 +64,10 @@ export default function AIWorkflows() {
                 <span className="text-brand-black font-medium whitespace-nowrap">
                   Analysis Active: Radiology Suite
                 </span>
-              </motion.div>
+              </div>
 
               {/* Floating Badge 2 (Bottom Left): Processing MRI Data */}
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0, x: 0 }}
-                transition={{ delay: 0.45, duration: 0.6 }}
+              <div
                 className="absolute bottom-5 left-2 sm:bottom-12 sm:left-3 bg-white rounded-xl sm:rounded-2xl py-2 px-3 sm:py-3 sm:px-4.5 shadow-[0_12px_36px_rgba(0,0,0,0.06)] border border-brand-gray-100 flex items-center gap-2 sm:gap-2.5 z-20 cursor-default select-none rotate-[-2deg] text-xs sm:text-sm md:text-base"
                 id="floating-badge-bottom"
               >
@@ -90,17 +79,13 @@ export default function AIWorkflows() {
                 <span className="text-brand-black font-medium whitespace-nowrap">
                   Processing MRI Data...
                 </span>
-              </motion.div>
+              </div>
 
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: AI-focused check list */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="col-span-1 lg:col-span-6 flex flex-col space-y-5 sm:space-y-8"
             id="ai-content-block"
           >
@@ -111,10 +96,10 @@ export default function AIWorkflows() {
               </span>
             </div>
 
-              <Heading
-              level={3}
-              id="hero-heading"
-              className="hero-title "
+            <Heading
+              level={2}
+              id="ai-workflows-heading"
+              className="text-brand-charcoal"
             >
               <span className="italic block">
                 Smarter Healthcare
@@ -148,7 +133,7 @@ export default function AIWorkflows() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

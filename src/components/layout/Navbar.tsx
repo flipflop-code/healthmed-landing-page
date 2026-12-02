@@ -3,16 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLocation, Link } from 'react-router-dom';
 // @ts-expect-error - image asset type declaration may be missing
 import logoImg from '../../assets/images/logo.webp';
 
-export function Logo() {
+export function Logo({ id = 'nav-logo' }: { id?: string }) {
   return (
-    <div className="flex items-center justify-center py-1" id="nav-logo">
+    <div className="flex items-center justify-center py-1" id={id}>
       <img
         src={logoImg}
         alt="Healthmed Logo"
@@ -31,45 +31,134 @@ export default function Navbar() {
   const [isModulesOpen, setIsModulesOpen] = useState(false);
   const [isMobileAccordionOpen, setIsMobileAccordionOpen] = useState(false);
 
-  // Lock scrolling only when mobile menu is open (avoid style invalidation on initial mount)
+  const modulesWrapperRef = useRef<HTMLDivElement>(null);
+  const modulesTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileCloseRef = useRef<HTMLButtonElement>(null);
+
+  const closeMobileMenu = useCallback((restoreFocus = false) => {
+    setIsOpen(false);
+    setIsMobileAccordionOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => {
+        mobileToggleRef.current?.focus();
+      });
+    }
+  }, []);
+
+  // Lock scrolling and manage dialog Escape / focus trap when mobile menu is open
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = 'hidden';
+
+    const focusTimer = requestAnimationFrame(() => {
+      mobileCloseRef.current?.focus();
+    });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMobileMenu(true);
+        return;
+      }
+
+      if (event.key === 'Tab' && mobileMenuRef.current) {
+        const focusable = (
+          Array.from(
+            mobileMenuRef.current.querySelectorAll(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          ) as HTMLElement[]
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+
+        if (focusable.length === 0) return;
+
+        const firstEl = focusable[0];
+        const lastEl = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstEl) {
+          event.preventDefault();
+          lastEl.focus();
+        } else if (!event.shiftKey && document.activeElement === lastEl) {
+          event.preventDefault();
+          firstEl.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
     return () => {
+      cancelAnimationFrame(focusTimer);
+      document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, closeMobileMenu]);
+
+  // Desktop modules dropdown Escape and outside-click closing
+  useEffect(() => {
+    if (!isModulesOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setIsModulesOpen(false);
+        modulesTriggerRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (
+        modulesWrapperRef.current &&
+        !modulesWrapperRef.current.contains(event.target as Node)
+      ) {
+        setIsModulesOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, [isModulesOpen]);
 
   const location = useLocation();
   const [activeHash, setActiveHash] = useState('');
 
   useEffect(() => {
     setActiveHash(location.hash || '');
-  }, [location.hash]);
+    setIsModulesOpen(false);
+    setIsOpen(false);
+    setIsMobileAccordionOpen(false);
+  }, [location.pathname, location.hash]);
 
-  const isContactPage = location.pathname === '/contact';
-  const isInsightsPage = location.pathname.startsWith('/insights') || location.pathname === '/blog';
-  const isHospitalSoftwarePage = location.pathname === '/hospital-management-software';
-  const isRelativeRedirect = isContactPage || isInsightsPage || isHospitalSoftwarePage;
+  const isHomePage = location.pathname === '/';
+  const isInsightsPage = location.pathname.startsWith('/insights') || location.pathname.startsWith('/blog');
 
   // Active states check (uses activeHash initialized identically on SSR and initial client hydration)
-  const isHomeActive = location.pathname === '/' && (!activeHash || activeHash === '#home');
-  const isAboutActive = location.pathname === '/' && activeHash === '#about';
+  const isHomeActive = isHomePage && (!activeHash || activeHash === '#home');
+  const isAboutActive = isHomePage && activeHash === '#about';
 
   const modules = [
-    { label: 'Clinical Operations', href: isRelativeRedirect ? '/#products' : '#products' },
+    { label: 'Clinical Operations', href: '/#product-cms' },
     { label: 'Hospital Operations', href: '/hospital-management-software' },
-    { label: 'Diagnostics', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Workforce Management', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Pharmacy & Inventory', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Analytics & Quality', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Revenue & Finance', href: isRelativeRedirect ? '/#products' : '#products' },
-    { label: 'Platform Administration', href: isRelativeRedirect ? '/#products' : '#products' },
+    { label: 'Diagnostics', href: '/#product-lab' },
+    { label: 'Workforce Management', href: '/#products' },
+    { label: 'Pharmacy & Inventory', href: '/#features' },
+    { label: 'Analytics & Quality', href: '/#features' },
+    { label: 'Revenue & Finance', href: '/#features' },
+    { label: 'Platform Administration', href: '/#products' },
   ];
 
   const handleBookClick = () => {
     setIsOpen(false);
+    setIsModulesOpen(false);
   };
+
+  const focusRingClass =
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2';
 
   return (
     <header className="sticky top-0 z-50 w-full bg-brand-gray-100/70 backdrop-blur-md border-b border-brand-gray-200" id="main-header">
@@ -78,80 +167,61 @@ export default function Navbar() {
           
           {/* LEFT: Logo */}
           <div className="flex-shrink-0 cursor-pointer" id="nav-logo-container">
-            <Link to="/" id="nav-logo-link">
+            <Link to="/" id="nav-logo-link" className={`inline-block rounded-lg ${focusRingClass}`}>
               <Logo />
             </Link>
           </div>
 
           {/* CENTER: Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-9" id="desktop-nav-menu">
+          <nav className="hidden md:flex items-center space-x-9" id="desktop-nav-menu" aria-label="Main navigation">
             {/* Home link */}
-            {isRelativeRedirect ? (
-              <Link
-                to="/"
-                className={`brand-text-xl font-sans font-medium transition-colors duration-200 ${
-                  isHomeActive
-                    ? 'text-brand-blue-500'
-                    : 'text-brand-gray-700 hover:text-brand-black'
-                }`}
-                id="nav-link-home"
-              >
-                Home
-              </Link>
-            ) : (
-              <a
-                href="#home"
-                className={`brand-text-xl font-sans font-medium transition-colors duration-200 ${
-                  isHomeActive
-                    ? 'text-brand-blue-500'
-                    : 'text-brand-gray-700 hover:text-brand-black'
-                }`}
-                id="nav-link-home"
-              >
-                Home
-              </a>
-            )}
+            <Link
+              to="/"
+              className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
+                isHomeActive
+                  ? 'text-brand-blue-500'
+                  : 'text-brand-gray-700 hover:text-brand-black'
+              }`}
+              id="nav-link-home"
+            >
+              Home
+            </Link>
 
             {/* About link */}
-            {isRelativeRedirect ? (
-              <Link
-                to="/#about"
-                className={`brand-text-xl font-sans font-medium transition-colors duration-200 ${
-                  isAboutActive
-                    ? 'text-brand-blue-500'
-                    : 'text-brand-gray-700 hover:text-brand-black'
-                }`}
-                id="nav-link-about"
-              >
-                About
-              </Link>
-            ) : (
-              <a
-                href="#about"
-                className={`brand-text-xl font-sans font-medium transition-colors duration-200 ${
-                  isAboutActive
-                    ? 'text-brand-blue-500'
-                    : 'text-brand-gray-700 hover:text-brand-black'
-                }`}
-                id="nav-link-about"
-              >
-                About
-              </a>
-            )}
+            <Link
+              to="/#about"
+              className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
+                isAboutActive
+                  ? 'text-brand-blue-500'
+                  : 'text-brand-gray-700 hover:text-brand-black'
+              }`}
+              id="nav-link-about"
+            >
+              About
+            </Link>
 
-            {/* Our Modules Dropdown Triger */}
+            {/* Our Modules Dropdown Trigger */}
             <div
+              ref={modulesWrapperRef}
               className="relative py-4"
               id="nav-module-dropdown-wrapper"
               onMouseEnter={() => setIsModulesOpen(true)}
               onMouseLeave={() => setIsModulesOpen(false)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setIsModulesOpen(false);
+                }
+              }}
             >
               <button
+                ref={modulesTriggerRef}
                 type="button"
-                className="flex items-center gap-1.5 brand-text-xl font-sans font-medium text-brand-gray-700 hover:text-brand-black transition-colors focus:outline-none cursor-pointer"
+                onClick={() => setIsModulesOpen((prev) => !prev)}
+                className={`flex items-center gap-1.5 brand-text-xl font-sans font-medium text-brand-gray-700 hover:text-brand-black transition-colors rounded-md px-1 py-0.5 cursor-pointer ${focusRingClass}`}
                 id="nav-link-modules-trigger"
                 aria-haspopup="true"
                 aria-expanded={isModulesOpen}
+                aria-controls="nav-modules-dropdown-card"
               >
                 Our Modules
                 <ChevronDown className={`w-4 h-4 text-brand-gray-500 transition-transform duration-250 ${isModulesOpen ? 'rotate-180' : ''}`} />
@@ -177,7 +247,7 @@ export default function Navbar() {
                           key={m.label}
                           to={m.href}
                           onClick={() => setIsModulesOpen(false)}
-                          className="block brand-text-xl font-sans font-medium text-brand-charcoal hover:text-brand-blue-500 hover:bg-brand-gray-50/60 py-2.5 px-4 rounded-xl transition-all duration-200 cursor-pointer"
+                          className={`block brand-text-xl font-sans font-medium text-brand-charcoal hover:text-brand-blue-500 hover:bg-brand-gray-50/60 py-2.5 px-4 rounded-xl transition-all duration-200 cursor-pointer ${focusRingClass}`}
                           id={`dropdown-item-${m.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                         >
                           {m.label}
@@ -192,7 +262,7 @@ export default function Navbar() {
             {/* Blog link */}
             <Link
               to="/insights"
-              className={`brand-text-xl font-sans font-medium transition-colors duration-200 ${
+              className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
                 isInsightsPage
                   ? 'text-brand-blue-500'
                   : 'text-brand-gray-700 hover:text-brand-black'
@@ -205,38 +275,28 @@ export default function Navbar() {
 
           {/* RIGHT: CTA Button or Toggle button */}
           <div className="hidden md:flex items-center" id="nav-cta-container">
-            {isRelativeRedirect ? (
-              <Link
-                to="/#book-a-call"
-                className="px-5 py-2.5 bg-brand-black hover:bg-brand-gray-800 text-white font-medium brand-text-xl rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer inline-block"
-                id="nav-btn-book"
-                onClick={handleBookClick}
-              >
-                Book a Call
-              </Link>
-            ) : (
-              <Link
-                to="/contact"
-                className="px-5 py-2.5 bg-brand-black hover:bg-brand-gray-800 text-white font-medium brand-text-xl rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer inline-block"
-                id="nav-btn-book"
-                onClick={handleBookClick}
-              >
-                Book a Call
-              </Link>
-            )}
+            <Link
+              to="/contact?inquiry=demo"
+              className={`px-5 py-2.5 bg-brand-black hover:bg-brand-gray-800 text-white font-medium brand-text-xl rounded-lg transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer inline-block ${focusRingClass}`}
+              id="nav-btn-book"
+              onClick={handleBookClick}
+            >
+              Book a Call
+            </Link>
           </div>
 
           {/* Hamburger Menu on Mobile */}
           <div className="flex md:hidden" id="mobile-toggle-wrapper">
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              ref={mobileToggleRef}
+              onClick={() => setIsOpen((prev) => !prev)}
               type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 focus:outline-none cursor-pointer"
+              className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
               aria-controls="mobile-menu"
               aria-expanded={isOpen}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               id="nav-btn-mobile-toggle"
             >
-              <span className="sr-only">Open main menu</span>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={isOpen ? 'close-icon' : 'menu-icon'}
@@ -257,6 +317,10 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            ref={mobileMenuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
@@ -266,11 +330,13 @@ export default function Navbar() {
           >
             {/* Header section in Mobile Menu to align with header height */}
             <div className="h-16 md:h-20 border-b border-brand-gray-200/50 px-4 sm:px-6 flex items-center justify-between flex-shrink-0">
-              <Logo />
+              <Logo id="mobile-nav-logo" />
               <button
-                onClick={() => setIsOpen(false)}
+                ref={mobileCloseRef}
+                onClick={() => closeMobileMenu(true)}
                 type="button"
-                className="inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 focus:outline-none cursor-pointer"
+                aria-label="Close navigation menu"
+                className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
                 id="nav-btn-mobile-overlay-close"
               >
                 <motion.div
@@ -285,7 +351,7 @@ export default function Navbar() {
 
             {/* Menu options with sequential flow */}
             <div className="flex-1 flex flex-col justify-between px-6 sm:px-10 py-8 overflow-y-auto">
-              <nav className="flex flex-col space-y-5">
+              <nav className="flex flex-col space-y-5" aria-label="Mobile navigation links">
                 
                 {/* Home link */}
                 <motion.div
@@ -293,29 +359,16 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05, duration: 0.3 }}
                 >
-                  {isRelativeRedirect ? (
-                    <Link
-                      to="/"
-                      onClick={() => setIsOpen(false)}
-                      className={`text-xl font-serif tracking-tight block py-1 transition-colors ${
-                        isHomeActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                      }`}
-                      id="mobile-nav-link-home"
-                    >
-                      Home
-                    </Link>
-                  ) : (
-                    <a
-                      href="#home"
-                      onClick={() => setIsOpen(false)}
-                      className={`text-xl font-serif tracking-tight block py-1 transition-colors ${
-                        isHomeActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                      }`}
-                      id="mobile-nav-link-home"
-                    >
-                      Home
-                    </a>
-                  )}
+                  <Link
+                    to="/"
+                    onClick={() => closeMobileMenu(false)}
+                    className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
+                      isHomeActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
+                    }`}
+                    id="mobile-nav-link-home"
+                  >
+                    Home
+                  </Link>
                 </motion.div>
 
                 {/* About link */}
@@ -324,29 +377,16 @@ export default function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1, duration: 0.3 }}
                 >
-                  {isRelativeRedirect ? (
-                    <Link
-                      to="/#about"
-                      onClick={() => setIsOpen(false)}
-                      className={`text-xl font-serif tracking-tight block py-1 transition-colors ${
-                        isAboutActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                      }`}
-                      id="mobile-nav-link-about"
-                    >
-                      About
-                    </Link>
-                  ) : (
-                    <a
-                      href="#about"
-                      onClick={() => setIsOpen(false)}
-                      className={`text-xl font-serif tracking-tight block py-1 transition-colors ${
-                        isAboutActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                      }`}
-                      id="mobile-nav-link-about"
-                    >
-                      About
-                    </a>
-                  )}
+                  <Link
+                    to="/#about"
+                    onClick={() => closeMobileMenu(false)}
+                    className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
+                      isAboutActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
+                    }`}
+                    id="mobile-nav-link-about"
+                  >
+                    About
+                  </Link>
                 </motion.div>
 
                 {/* Our Modules Accordion */}
@@ -359,7 +399,9 @@ export default function Navbar() {
                   <button
                     onClick={() => setIsMobileAccordionOpen(!isMobileAccordionOpen)}
                     type="button"
-                    className="w-full flex items-center justify-between text-xl font-serif tracking-tight text-brand-gray-800 hover:text-brand-black py-1 focus:outline-none cursor-pointer"
+                    aria-expanded={isMobileAccordionOpen}
+                    aria-controls="mobile-accordion-content"
+                    className={`w-full flex items-center justify-between text-xl font-serif tracking-tight text-brand-gray-800 hover:text-brand-black py-1 rounded-md cursor-pointer ${focusRingClass}`}
                     id="mobile-accordion-trigger"
                   >
                     <span>Our Modules</span>
@@ -380,11 +422,8 @@ export default function Navbar() {
                           <Link
                             key={m.label}
                             to={m.href}
-                            onClick={() => {
-                              setIsOpen(false);
-                              setIsMobileAccordionOpen(false);
-                            }}
-                            className="brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-500 transition-colors block py-0.5"
+                            onClick={() => closeMobileMenu(false)}
+                            className={`brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-500 transition-colors block py-0.5 rounded-md ${focusRingClass}`}
                             id={`mobile-accordion-item-${m.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                           >
                             {m.label}
@@ -403,8 +442,8 @@ export default function Navbar() {
                 >
                   <Link
                     to="/insights"
-                    onClick={() => setIsOpen(false)}
-                    className={`block py-1 transition-colors text-xl font-serif tracking-tight ${
+                    onClick={() => closeMobileMenu(false)}
+                    className={`block py-1 rounded-md transition-colors text-xl font-serif tracking-tight ${focusRingClass} ${
                       isInsightsPage ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
                     }`}
                     id="mobile-nav-link-blog"
@@ -421,25 +460,14 @@ export default function Navbar() {
                 transition={{ delay: 0.25, duration: 0.3 }}
                 className="pt-6 border-t border-brand-gray-100 flex flex-col"
               >
-                {isRelativeRedirect ? (
-                  <Link
-                    to="/#book-a-call"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium"
-                    id="mobile-nav-btn-book"
-                  >
-                    Book a Call
-                  </Link>
-                ) : (
-                  <Link
-                    to="/contact"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium"
-                    id="mobile-nav-btn-book"
-                  >
-                    Book a Call
-                  </Link>
-                )}
+                <Link
+                  to="/contact?inquiry=demo"
+                  onClick={() => closeMobileMenu(false)}
+                  className={`flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium ${focusRingClass}`}
+                  id="mobile-nav-btn-book"
+                >
+                  Book a Call
+                </Link>
               </motion.div>
             </div>
           </motion.div>

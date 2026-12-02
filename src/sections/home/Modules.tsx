@@ -5,10 +5,18 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BadgeCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Badge } from '../../components/ui/Badge';
 import { Heading } from '../../components/ui/Heading';
 import { modulesData } from '../../data/modules';
+
+const supportedOrganisations = [
+  'Hospitals and multi-speciality hospitals',
+  'Clinics and individual healthcare practitioners',
+  'Diagnostic laboratories and testing centres',
+  'Healthcare groups and multi-location facilities',
+];
 
 export default function Modules() {
   const [activeTabId, setActiveTabId] = useState(modulesData[0].id);
@@ -123,24 +131,42 @@ export default function Modules() {
   return (
     <section 
       className="bg-[var(--color-brand-bg)] py-12 sm:py-[var(--spacing-5xl)] md:py-[var(--spacing-6xl)] border-b border-[var(--color-brand-gray-100)]" 
-      id="modules"
-      aria-labelledby="modules-section-title"
+      id="solutions"
+      aria-labelledby="solutions-section-title"
     >
       <div className="max-w-[var(--container-max-width)] mx-auto px-4 sm:px-[var(--space-lg)] lg:px-[var(--space-xl)]">
         
         {/* Header Section */}
-        <div className="flex flex-col items-center mb-8 sm:mb-[var(--space-2xl-3xl)] md:mb-[var(--spacing-4xl)]">
+        <div className="flex flex-col items-center mb-8 sm:mb-[var(--space-2xl-3xl)] md:mb-[var(--spacing-4xl)]" id="modules">
           <Badge variant="dark" id="modules-header-badge" className="mb-4 sm:mb-[var(--space-md)]">
-            Modules
+            Healthcare Solutions
           </Badge>
           
-          <Heading level={2} id="modules-section-title text-" className="text-[var(--color-brand-charcoal)] mt-[var(--space-xs)] max-w-[var(--container-max-width)] text-center">
-            The complete agent stack for healthcare
+          <Heading level={2} id="solutions-section-title" className="text-[var(--color-brand-charcoal)] mt-[var(--space-xs)] max-w-4xl text-center">
+            Complete Healthcare Software Solutions for Hospitals, Clinics and Diagnostic Laboratories
           </Heading>
           
-          <p className="text-[var(--color-brand-gray-600)] mt-3 sm:mt-[var(--space-md)] max-w-[var(--container-md)] text-center brand-text-3xl" id="modules-section-subtitle">
-            Build, govern, and scale AI across the enterprise
+          <p className="text-[var(--color-brand-gray-600)] mt-3 sm:mt-[var(--space-md)] max-w-3xl text-center brand-text-3xl" id="modules-section-subtitle">
+            Every healthcare organisation needs efficient systems to manage patients, clinical workflows and daily operations. HealthMed offers integrated healthcare software solutions that help healthcare providers streamline their operations, reduce manual work and improve coordination across departments.
           </p>
+
+          <div className="mt-6 sm:mt-8 max-w-3xl w-full" id="solutions-support-container">
+            <p className="brand-text-xl-medium text-[var(--color-brand-charcoal)] text-center mb-3">
+              Our solutions support:
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" id="solutions-support-list">
+              {supportedOrganisations.map((org, idx) => (
+                <li
+                  key={idx}
+                  id={`solutions-support-item-${idx}`}
+                  className="flex items-center gap-2.5 bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-xl)] px-4 py-3 brand-text-xl text-[var(--color-brand-gray-800)]"
+                >
+                  <BadgeCheck className="h-5 w-5 text-[var(--color-primary)] shrink-0" strokeWidth={2} />
+                  <span>{org}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Outer container for tabs and card to ensure identical width alignment */}
@@ -236,17 +262,34 @@ export default function Modules() {
 
                 {/* Action Links */}
                 <div className="flex flex-col gap-2.5 sm:gap-[var(--space-sm-md)]" id={`actions-container-${activeTab.id}`}>
-                  {activeTab.actions.map((act, index) => (
-                    <a
-                      key={index}
-                      href={act.href}
-                      className="group/link flex items-center justify-between bg-[var(--color-surface-secondary)] border border-[var(--color-border)] rounded-[var(--radius-xl)] py-3 px-4 md:py-[var(--space-md)] md:px-[var(--space-lg)] text-[var(--color-brand-charcoal)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-brand-gray-300)] transition-all duration-[var(--transition-duration-default)] brand-text-xl-medium md:brand-text-2xl-medium"
-                      id={`action-button-${activeTab.id}-${index}`}
-                    >
-                      <span>{act.label}</span>
-                      <ArrowRight className="h-[var(--space-md-lg)] w-[var(--space-md-lg)] text-[var(--color-brand-charcoal)] transition-transform duration-[var(--transition-duration-default)] group-hover/link:translate-x-1" />
-                    </a>
-                  ))}
+                  {activeTab.actions.map((act, index) => {
+                    const linkClass =
+                      'group/link flex items-center justify-between bg-[var(--color-surface-secondary)] border border-[var(--color-border)] rounded-[var(--radius-xl)] py-3 px-4 md:py-[var(--space-md)] md:px-[var(--space-lg)] text-[var(--color-brand-charcoal)] hover:bg-[var(--color-surface-hover)] hover:border-[var(--color-brand-gray-300)] transition-all duration-[var(--transition-duration-default)] brand-text-xl-medium md:brand-text-2xl-medium';
+                    if (act.href.startsWith('#')) {
+                      return (
+                        <a
+                          key={index}
+                          href={act.href}
+                          className={linkClass}
+                          id={`action-button-${activeTab.id}-${index}`}
+                        >
+                          <span>{act.label}</span>
+                          <ArrowRight className="h-[var(--space-md-lg)] w-[var(--space-md-lg)] text-[var(--color-brand-charcoal)] transition-transform duration-[var(--transition-duration-default)] group-hover/link:translate-x-1" />
+                        </a>
+                      );
+                    }
+                    return (
+                      <Link
+                        key={index}
+                        to={act.href}
+                        className={linkClass}
+                        id={`action-button-${activeTab.id}-${index}`}
+                      >
+                        <span>{act.label}</span>
+                        <ArrowRight className="h-[var(--space-md-lg)] w-[var(--space-md-lg)] text-[var(--color-brand-charcoal)] transition-transform duration-[var(--transition-duration-default)] group-hover/link:translate-x-1" />
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -257,7 +300,7 @@ export default function Modules() {
                     src={activeTab.image}
                     srcSet={`${activeTab.imageSmall} 360w, ${activeTab.image} 524w`}
                     sizes="(max-width: 640px) 88vw, 524px"
-                    alt={`${activeTab.tabTitle} Dashboard Mockup`}
+                    alt={activeTab.imageAlt}
                     width={524}
                     height={584}
                     loading="lazy"

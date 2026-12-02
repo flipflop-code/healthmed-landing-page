@@ -49,6 +49,10 @@ export interface FAQProps {
   buttonClassName?: string;
   /** Optional class name for the answer container */
   answerClassName?: string;
+  /** Keep FAQ answers in the DOM when collapsed (useful for SSR content visibility) */
+  alwaysRenderAnswers?: boolean;
+  /** Semantic element used to wrap each FAQ question (defaults to 'span') */
+  questionAs?: 'span' | 'h3';
 }
 
 export const FAQ: React.FC<FAQProps> = ({
@@ -72,8 +76,10 @@ export const FAQ: React.FC<FAQProps> = ({
   accordionId = "faq-accordion-container",
   accordionClassName = "max-w-3xl mx-auto",
   itemClassName = "border-b px-2 sm:px-4 border-gray-400 overflow-hidden",
-  buttonClassName = "w-full text-left py-5 sm:pt-8 sm:pb-4 md:pt-10 md:pb-4 flex items-center justify-between gap-4 brand-text-3xl hover:text-brand-blue-accent transition-colors focus:outline-none cursor-pointer",
+  buttonClassName = "w-full text-left py-5 sm:pt-8 sm:pb-4 md:pt-10 md:pb-4 flex items-center justify-between gap-4 brand-text-3xl hover:text-brand-blue-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2 rounded-lg cursor-pointer",
   answerClassName = "pb-5 sm:pb-6 text-brand-slate brand-text-xl max-w-2xl bg-transparent",
+  alwaysRenderAnswers = false,
+  questionAs = 'span',
 }) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -119,41 +125,84 @@ export const FAQ: React.FC<FAQProps> = ({
                 id={`faq-item-${idx}`}
               >
                 {/* Accordion header button */}
-                <button
-                  onClick={() => toggleFAQ(idx)}
-                  className={buttonClassName}
-                  aria-expanded={isOpen}
-                  id={`faq-btn-${idx}`}
-                >
-                  <span id={`faq-q-text-${idx}`}>{faq.question}</span>
-                  <div
-                    className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue-accent hover:bg-brand-blue-accent-hover flex items-center justify-center text-white shadow-sm transition-colors duration-200"
-                    id={`faq-indicator-${idx}`}
+                {questionAs === 'h3' ? (
+                  <h3 className="m-0">
+                    <button
+                      onClick={() => toggleFAQ(idx)}
+                      className={buttonClassName}
+                      aria-expanded={isOpen}
+                      aria-controls={alwaysRenderAnswers ? `faq-body-${idx}` : undefined}
+                      id={`faq-btn-${idx}`}
+                    >
+                      <span id={`faq-q-text-${idx}`}>{faq.question}</span>
+                      <div
+                        className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue-accent hover:bg-brand-blue-accent-hover flex items-center justify-center text-white shadow-sm transition-colors duration-200"
+                        id={`faq-indicator-${idx}`}
+                      >
+                        {isOpen ? (
+                          <Minus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-minus-${idx}`} />
+                        ) : (
+                          <Plus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-plus-${idx}`} />
+                        )}
+                      </div>
+                    </button>
+                  </h3>
+                ) : (
+                  <button
+                    onClick={() => toggleFAQ(idx)}
+                    className={buttonClassName}
+                    aria-expanded={isOpen}
+                    aria-controls={alwaysRenderAnswers ? `faq-body-${idx}` : undefined}
+                    id={`faq-btn-${idx}`}
                   >
-                    {isOpen ? (
-                      <Minus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-minus-${idx}`} />
-                    ) : (
-                      <Plus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-plus-${idx}`} />
-                    )}
-                  </div>
-                </button>
+                    <span id={`faq-q-text-${idx}`}>{faq.question}</span>
+                    <div
+                      className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue-accent hover:bg-brand-blue-accent-hover flex items-center justify-center text-white shadow-sm transition-colors duration-200"
+                      id={`faq-indicator-${idx}`}
+                    >
+                      {isOpen ? (
+                        <Minus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-minus-${idx}`} />
+                      ) : (
+                        <Plus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-plus-${idx}`} />
+                      )}
+                    </div>
+                  </button>
+                )}
 
                 {/* Smooth Accordion Body transition */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      id={`faq-body-${idx}`}
-                    >
-                      <div className={answerClassName}>
-                        {faq.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {alwaysRenderAnswers ? (
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      height: isOpen ? 'auto' : 0,
+                      opacity: isOpen ? 1 : 0,
+                    }}
+                    transition={{ duration: 0.25, ease: 'easeInOut' }}
+                    className="overflow-hidden"
+                    aria-hidden={!isOpen}
+                    id={`faq-body-${idx}`}
+                  >
+                    <div className={answerClassName}>
+                      {faq.answer}
+                    </div>
+                  </motion.div>
+                ) : (
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        id={`faq-body-${idx}`}
+                      >
+                        <div className={answerClassName}>
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                )}
               </div>
             );
           })}

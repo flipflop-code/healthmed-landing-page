@@ -4,18 +4,49 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
-import { AnimatedCounter } from '../../components/common/AnimatedCounter';
+import {
+  UserPlus,
+  FileCheck2,
+  Workflow,
+  FolderSearch,
+  ClipboardCheck,
+  Receipt,
+} from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
+import { Heading } from '../../components/ui/Heading';
 
 export default function Impact() {
   const cards = [
-    { value: '65%', label: 'Faster Patient Registration' },
-    { value: '80%', label: 'Less Manual Documentation' },
-    { value: '50%', label: 'Improved Operational Efficiency' },
-    { value: '3X', label: 'Faster Medical Record Access' },
-    { value: '40%', label: 'Reduced Administrative Work' },
-    { value: '35%', label: 'Faster Billing Workflow' },
+    {
+      title: 'Centralised Patient Registration',
+      description: 'Maintain structured patient profiles, visit histories and demographics in one place.',
+      icon: <UserPlus className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
+    {
+      title: 'Reduced Manual Documentation',
+      description: 'Replace fragmented paper workflows with organised digital clinical and administrative records.',
+      icon: <FileCheck2 className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
+    {
+      title: 'Departmental Coordination',
+      description: 'Connect OPD, IPD, pharmacy, laboratory and billing teams on a shared platform.',
+      icon: <Workflow className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
+    {
+      title: 'Structured Medical Record Access',
+      description: 'Help authorised clinicians access consultations, prescriptions and histories consistently.',
+      icon: <FolderSearch className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
+    {
+      title: 'Streamlined Administrative Work',
+      description: 'Simplify appointment scheduling, queue coordination and daily staff operations.',
+      icon: <ClipboardCheck className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
+    {
+      title: 'Simplified Billing Workflows',
+      description: 'Manage invoicing, payment tracking and financial records with clear visibility.',
+      icon: <Receipt className="h-6 w-6 text-[var(--color-primary)]" strokeWidth={2} />,
+    },
   ];
 
   return (
@@ -26,39 +57,35 @@ export default function Impact() {
         <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-14 md:mb-20">
           <div className="flex justify-center">
             <Badge variant="dark" id="impact-badge">
-              Impact Created
+              Operational Value
             </Badge>
           </div>
-          <h2 className="brand-text-7xl text-brand-black mt-4 sm:mt-6" id="impact-heading">
-            <span className="italic">Delivering</span> Measurable Healthcare Impact
-          </h2>
-          <p className="mt-4 sm:mt-6 text-brand-gray-800 brand-text-3xl max-w-6xl mx-auto" id="impact-description">
-            HealthMed helps healthcare organizations improve operational efficiency, reduce manual work, and accelerate patient workflows.
+          <Heading level={2} className="text-brand-black mt-4 sm:mt-6" id="impact-heading">
+            <span className="italic">Delivering</span> Connected Healthcare Operations
+          </Heading>
+          <p className="mt-4 sm:mt-6 text-brand-gray-800 brand-text-3xl max-w-4xl mx-auto" id="impact-description">
+            HealthMed helps healthcare organisations coordinate clinical, diagnostic, pharmacy and billing workflows through one integrated system.
           </p>
         </div>
 
-        {/* Modular Stat Panels - Clean minimalist grid matching reference image */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6" id="impact-grid">
+        {/* Modular Outcome Panels */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="impact-grid">
           {cards.map((card, i) => (
-            <motion.div
+            <div
               key={i}
-              className="bg-brand-gray-50 p-5 sm:p-8 md:p-10 flex flex-col justify-center min-h-[120px] sm:min-h-[160px] md:min-h-[180px]"
+              className="bg-brand-gray-50 p-5 sm:p-8 flex flex-col justify-start min-h-[160px] border border-[var(--color-border-subtle)] rounded-[var(--radius-xl)]"
               id={`impact-card-${i}`}
             >
-              <div className="flex flex-col space-y-2 sm:space-y-3">
-                {/* Visual Number Value */}
-                <AnimatedCounter 
-                  value={card.value} 
-                  className="brand-text-6xl text-brand-black select-none" 
-                  id={`impact-stat-value-${i}`}
-                />
-
-                {/* Subtitle label explanation */}
-                <span className="brand-text-2xl text-brand-gray-800">
-                  {card.label}
-                </span>
+              <div className="w-11 h-11 rounded-[var(--radius-lg)] bg-[var(--color-brand-blue-100)] flex items-center justify-center mb-4">
+                {card.icon}
               </div>
-            </motion.div>
+              <h3 className="brand-text-3xl-medium text-brand-black mb-2" id={`impact-stat-value-${i}`}>
+                {card.title}
+              </h3>
+              <p className="brand-text-xl text-brand-gray-700">
+                {card.description}
+              </p>
+            </div>
           ))}
         </div>
 

@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { BadgeCheck } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Heading } from '../../components/ui/Heading';
@@ -21,13 +20,13 @@ import doctor4x3_960 from '../../assets/images/why_choose_us_doctor-4x3-960.webp
 
 export default function WhyChooseUs() {
   const checkmarks = [
-    'Centralized Records',
-    'Multi Location Support',
-    'Reduce Medical Errors',
-    'Reduce Revenue Leakages',
-    'Increase Patient throughput',
-    'Compliance',
-    'Reduce 45 % IT Infrastructure Cost',
+    'Integrated healthcare management',
+    'Centralised patient information',
+    'Streamlined administrative workflows',
+    'Improved coordination between departments',
+    'Multi-location management capabilities',
+    'Better operational visibility',
+    'Reduced manual documentation',
   ];
 
   return (
@@ -36,34 +35,30 @@ export default function WhyChooseUs() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-stretch">
           
           {/* Left Column: Text and bullet listings (takes 7 columns in desktop for beautiful spacing) */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          <div
             className="lg:col-span-7 flex flex-col space-y-6 md:space-y-7"
             id="whychooseus-text-panel"
           >
             {/* Pill Badge */}
             <div className="flex">
               <Badge variant="dark" id="why-choose-us-badge">
-                Why Choose Us?
+                Why Choose HealthMed
               </Badge>
             </div>
 
              {/* Display Headings with custom serif italics */}
             <div className="space-y-3">
-              <Heading level={2} className="text-brand-charcoal">
-                Why Healthcare Teams Choose <br className="hidden sm:inline" />
+              <Heading level={2} id="why-choose-us-heading" className="text-brand-charcoal">
+                Why Choose HealthMed <br className="hidden sm:inline" />
                 <span className="italic block mt-1 sm:mt-2 text-brand-charcoal">
-                  HealthMed
+                  Healthcare Software?
                 </span>
               </Heading>
             </div>
 
             {/* Paragraph body */}
             <p className="text-brand-gray-800 brand-text-3xl max-w-xl" id="whychooseus-descr">
-              Built to improve operational efficiency, patient management, and healthcare coordination through connected workflows.
+              HealthMed is designed to help healthcare organisations manage their operations through connected digital workflows.
             </p>
 
             {/* List checklist items - 2 column grid */}
@@ -75,14 +70,10 @@ export default function WhyChooseUs() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Exact Photographic Illustration representing neon shield clinical doctor (takes 5 columns) */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <div
             className="lg:col-span-5 flex"
             id="whychooseus-graphic-panel"
           >
@@ -110,7 +101,7 @@ export default function WhyChooseUs() {
               {/* Overlay with matching soft lighting */}
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-black/25 via-transparent to-white/5"></div>
             </div>
-          </motion.div>
+          </div>
 
         </div>
       </div>

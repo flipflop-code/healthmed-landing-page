@@ -58,7 +58,7 @@ export const hospitalManagementHero = {
   ],
   ctas: {
     demoLabel: 'Request a Free Demo',
-    demoHref: '/contact',
+    demoHref: '/contact?inquiry=demo&product=hmis',
     chatLabel: 'Chat with Us',
     chatHref: WHATSAPP_CHAT_URL,
     contactLabel: 'Contact us',

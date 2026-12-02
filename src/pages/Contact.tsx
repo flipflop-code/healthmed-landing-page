@@ -9,9 +9,10 @@ import Footer from '../components/layout/Footer';
 import { Mail, Phone, MapPin, ChevronsRight } from 'lucide-react';
 import SEO from '../components/ui/SEO';
 import { Badge } from '../components/ui/Badge';
-import { useGsapFadeIn, useGsapScrollReveal } from '../hooks/useGsapAnimation';
+import { useGsapScrollReveal } from '../hooks/useGsapAnimation';
 import { Heading } from '../components/ui/Heading';
 import { ProtectedEmailText, useProtectedEmail } from '../components/common/ProtectedEmail';
+import { contactSEO } from '../data/routeMetadata';
 
 export default function Contact() {
   const { href: emailHref, handleEmailClick } = useProtectedEmail();
@@ -23,8 +24,7 @@ export default function Contact() {
   });
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  // GSAP animation hooks
-  useGsapFadeIn('.contact-hero-anim', { y: 40, duration: 0.8, stagger: 0.15 });
+  // GSAP scroll reveal hooks for lower cards
 
   useGsapScrollReveal(
     '#contact-info-card',
@@ -61,35 +61,14 @@ export default function Contact() {
     }, 5000);
   };
 
-  const contactSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    'name': 'Contact Us - Healthmed',
-    'description': 'Contact Healthmed for healthcare software solutions, support, and healthcare technology consultations.',
-    'url': 'https://healthmedtechnologies.com/contact',
-    'mainEntity': {
-      '@type': 'Organization',
-      'name': 'Healthmed Technologies India Pvt Ltd',
-      'telephone': '+91 7550002160',
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': '2/741B, Kazura Garden 6th Cross Street',
-        'addressLocality': 'Neelankarai, Chennai',
-        'addressRegion': 'Tamil Nadu',
-        'postalCode': '600115',
-        'addressCountry': 'IN'
-      }
-    }
-  };
-
   return (
     <div className="bg-[var(--brand-bg-cream)] flex flex-col min-h-screen" id="contact-page-root">
       {/* Dynamic SEO Tag */}
       <SEO 
-        title="Contact Us | Healthmed"
-        description="Contact Healthmed for healthcare software solutions, support, and healthcare technology consultations."
-        canonicalUrl="https://healthmedtechnologies.com/contact"
-        schema={contactSchema}
+        title={contactSEO.title}
+        description={contactSEO.description}
+        canonicalUrl={contactSEO.canonicalUrl}
+        schema={contactSEO.schema}
       />
 
       {/* Navbar component */}
@@ -111,7 +90,6 @@ export default function Contact() {
             </Heading>
           <p 
             className="contact-hero-anim brand-text-3xl text-[var(--color-brand-gray-800)] max-w-3xl text-center select-none"
-            style={{ willChange: 'transform' }}
           >
             We're here to help! Whether you have questions or need support, contacting Healthmed is simple. Our team is ready to assist you and ensure a smooth experience.
           </p>
@@ -160,7 +138,7 @@ export default function Contact() {
                 href="https://wa.me/919940066572"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between bg-[var(--color-brand-white)] p-3.5 sm:p-[var(--space-md)] rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-brand-gray-400)] transition-colors duration-200 group cursor-pointer gap-2"
+                className="flex items-center justify-between bg-[var(--color-brand-white)] p-3.5 sm:p-[var(--space-md)] rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-brand-gray-400)] transition-colors duration-200 group cursor-pointer gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                 id="contact-card-phone"
               >
                 <div className="flex items-center gap-3 sm:gap-[var(--space-md)] min-w-0">
@@ -186,7 +164,7 @@ export default function Contact() {
                 href={emailHref}
                 onClick={handleEmailClick}
                 rel="nofollow"
-                className="flex items-center justify-between bg-[var(--color-brand-white)] p-3.5 sm:p-[var(--space-md)] rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-brand-gray-400)] transition-colors duration-200 group cursor-pointer gap-2"
+                className="flex items-center justify-between bg-[var(--color-brand-white)] p-3.5 sm:p-[var(--space-md)] rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] hover:border-[var(--color-brand-gray-400)] transition-colors duration-200 group cursor-pointer gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                 id="contact-card-email"
               >
                 <div className="flex items-center gap-3 sm:gap-[var(--space-md)] min-w-0">
@@ -229,7 +207,7 @@ export default function Contact() {
                   placeholder=""
                   value={formData.fullName}
                   onChange={handleChange}
-                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus:border-[var(--color-brand-gray-500)] transition-all duration-200"
+                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:border-[var(--color-primary)] transition-all duration-200"
                 />
               </div>
 
@@ -246,7 +224,7 @@ export default function Contact() {
                   placeholder=""
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus:border-[var(--color-brand-gray-500)] transition-all duration-200"
+                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:border-[var(--color-primary)] transition-all duration-200"
                 />
               </div>
 
@@ -262,7 +240,7 @@ export default function Contact() {
                   placeholder=""
                   value={formData.howHelp}
                   onChange={handleChange}
-                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus:border-[var(--color-brand-gray-500)] transition-all duration-200"
+                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:border-[var(--color-primary)] transition-all duration-200"
                 />
               </div>
 
@@ -278,7 +256,7 @@ export default function Contact() {
                   placeholder=""
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus:border-[var(--color-brand-gray-500)] transition-all duration-200 resize-none h-[10rem]"
+                  className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:border-[var(--color-primary)] transition-all duration-200 resize-none h-[10rem]"
                 />
               </div>
 
@@ -297,7 +275,7 @@ export default function Contact() {
               {/* Submission button */}
               <button
                 type="submit"
-                className="w-full brand-text-2xl-medium text-[var(--color-brand-white)] bg-[var(--brand-charcoal-dark)] hover:bg-[var(--color-brand-black)] rounded-[var(--radius-xl)] py-[var(--space-md)] px-[var(--space-lg)] transition-all duration-200 shadow-[var(--shadow-sm)] cursor-pointer select-none active:scale-[0.99]"
+                className="w-full brand-text-2xl-medium text-[var(--color-brand-white)] bg-[var(--brand-charcoal-dark)] hover:bg-[var(--color-brand-black)] rounded-[var(--radius-xl)] py-[var(--space-md)] px-[var(--space-lg)] transition-all duration-200 shadow-[var(--shadow-sm)] cursor-pointer select-none active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2"
                 id="btn-submit-message"
               >
                 Submit Message

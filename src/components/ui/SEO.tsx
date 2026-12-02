@@ -4,6 +4,7 @@
  */
 
 import { useEffect } from 'react';
+import { DEFAULT_SOCIAL_IMAGE } from '../../data/routeMetadata';
 
 interface SEOProps {
   title: string;
@@ -12,7 +13,21 @@ interface SEOProps {
   ogType?: string;
   ogImage?: string;
   robots?: string;
-  schema?: any;
+  schema?: unknown;
+}
+
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function removeMeta(attr: 'name' | 'property', key: string) {
+  document.querySelectorAll(`meta[${attr}="${key}"]`).forEach((el) => el.remove());
 }
 
 export default function SEO({
@@ -20,104 +35,88 @@ export default function SEO({
   description,
   canonicalUrl,
   ogType = 'website',
-  ogImage,
-  robots,
-  schema
+  ogImage = DEFAULT_SOCIAL_IMAGE,
+  robots = 'index, follow',
+  schema,
 }: SEOProps) {
   useEffect(() => {
-    const prevTitle = document.title;
-    const prevDescMeta = document.querySelector('meta[name="description"]');
-    const prevDesc = prevDescMeta?.getAttribute('content') || '';
-
-    // Update document title
     document.title = title;
 
-    // Update description meta tag
-    if (prevDescMeta) {
-      prevDescMeta.setAttribute('content', description);
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'description';
-      meta.content = description;
-      document.head.appendChild(meta);
-    }
+    upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', robots);
 
-    // Update robots meta tag if specified
-    const robotsMeta = document.querySelector('meta[name="robots"]');
-    const prevRobots = robotsMeta?.getAttribute('content') || '';
-    if (robots && robotsMeta) {
-      robotsMeta.setAttribute('content', robots);
-    }
-
-    // Update canonical link tag
-    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    const prevCanonical = canonicalLink?.getAttribute('href') || '';
+    // Canonical link
+    const canonicalLinks = document.querySelectorAll('link[rel="canonical"]');
     if (canonicalUrl) {
-      if (canonicalLink) {
-        canonicalLink.setAttribute('href', canonicalUrl);
+      if (canonicalLinks.length > 0) {
+        canonicalLinks[0].setAttribute('href', canonicalUrl);
+        for (let i = 1; i < canonicalLinks.length; i++) {
+          canonicalLinks[i].remove();
+        }
       } else {
-        canonicalLink = document.createElement('link');
-        canonicalLink.setAttribute('rel', 'canonical');
-        canonicalLink.setAttribute('href', canonicalUrl);
-        document.head.appendChild(canonicalLink);
+        const link = document.createElement('link');
+        link.setAttribute('rel', 'canonical');
+        link.setAttribute('href', canonicalUrl);
+        document.head.appendChild(link);
       }
+    } else {
+      canonicalLinks.forEach((el) => el.remove());
     }
 
-    // Update Open Graph metadata tags
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    const ogTypeMeta = document.querySelector('meta[property="og:type"]');
-    const ogImgMeta = document.querySelector('meta[property="og:image"]');
+    // Open Graph metadata
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:type', ogType);
+    upsertMeta('property', 'og:image', ogImage || DEFAULT_SOCIAL_IMAGE);
+    if (canonicalUrl) {
+      upsertMeta('property', 'og:url', canonicalUrl);
+    } else {
+      removeMeta('property', 'og:url');
+    }
 
-    const prevOgTitle = ogTitle?.getAttribute('content') || '';
-    const prevOgDesc = ogDesc?.getAttribute('content') || '';
-    const prevOgUrl = ogUrl?.getAttribute('content') || '';
-    const prevOgType = ogTypeMeta?.getAttribute('content') || '';
-    const prevOgImage = ogImgMeta?.getAttribute('content') || '';
+    // Twitter Card metadata
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImage || DEFAULT_SOCIAL_IMAGE);
+    if (canonicalUrl) {
+      upsertMeta('name', 'twitter:url', canonicalUrl);
+    } else {
+      removeMeta('name', 'twitter:url');
+    }
 
-    if (ogTitle) ogTitle.setAttribute('content', title);
-    if (ogDesc) ogDesc.setAttribute('content', description);
-    if (canonicalUrl && ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-    if (ogTypeMeta) ogTypeMeta.setAttribute('content', ogType);
-    if (ogImage && ogImgMeta) ogImgMeta.setAttribute('content', ogImage);
+    // Single isolated JSON-LD script management
+    const existingSchemas = Array.from(
+      document.head.querySelectorAll('script[type="application/ld+json"]')
+    );
 
-    // Inject JSON-LD Schema
-    let schemaScript: HTMLScriptElement | null = null;
     if (schema) {
-      schemaScript = document.createElement('script');
-      schemaScript.type = 'application/ld+json';
-      schemaScript.id = 'dynamic-page-seo-schema';
-      schemaScript.textContent = JSON.stringify(schema);
-      document.head.appendChild(schemaScript);
-    }
+      const serialized = JSON.stringify(schema);
+      const targetScript =
+        (document.getElementById('page-seo-schema') as HTMLScriptElement | null) ||
+        (existingSchemas[0] as HTMLScriptElement | undefined) ||
+        document.createElement('script');
 
-    // Cleanup and restoration on unmount
-    return () => {
-      document.title = prevTitle;
-      if (prevDescMeta) {
-        prevDescMeta.setAttribute('content', prevDesc);
+      targetScript.type = 'application/ld+json';
+      targetScript.id = 'page-seo-schema';
+      if (targetScript.textContent !== serialized) {
+        targetScript.textContent = serialized;
       }
-      if (robots && robotsMeta && prevRobots) {
-        robotsMeta.setAttribute('content', prevRobots);
+      if (!targetScript.parentNode) {
+        document.head.appendChild(targetScript);
       }
-      if (canonicalLink) {
-        if (prevCanonical) {
-          canonicalLink.setAttribute('href', prevCanonical);
-        } else {
-          canonicalLink.remove();
+
+      // Remove any duplicate JSON-LD scripts (e.g., legacy #dynamic-page-seo-schema)
+      for (const node of existingSchemas) {
+        if (node !== targetScript) {
+          node.remove();
         }
       }
-      if (ogTitle && prevOgTitle) ogTitle.setAttribute('content', prevOgTitle);
-      if (ogDesc && prevOgDesc) ogDesc.setAttribute('content', prevOgDesc);
-      if (ogUrl && prevOgUrl) ogUrl.setAttribute('content', prevOgUrl);
-      if (ogTypeMeta && prevOgType) ogTypeMeta.setAttribute('content', prevOgType);
-      if (ogImgMeta && prevOgImage) ogImgMeta.setAttribute('content', prevOgImage);
-
-      if (schemaScript) {
-        schemaScript.remove();
+    } else {
+      for (const node of existingSchemas) {
+        node.remove();
       }
-    };
+    }
   }, [title, description, canonicalUrl, ogType, ogImage, robots, schema]);
 
   return null;

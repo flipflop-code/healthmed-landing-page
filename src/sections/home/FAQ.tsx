@@ -9,36 +9,54 @@ import FAQComponent from '../../components/common/FAQ';
 export default function FAQ() {
   const faqs = [
     {
-      question: 'Who can use HealthMed?',
-      answer: 'HealthMed is built for hospitals, multi-specialty clinics, diagnostic laboratories, digital pharmacies, and custom healthcare providers who want to unify their end-to-end clinical and administrative workflows.',
+      question: 'What is hospital management software?',
+      answer:
+        'Hospital management software is a digital platform that helps hospitals manage administrative, clinical and operational activities, including patient registration, appointments, medical records, billing, pharmacy and reporting.',
     },
     {
-      question: 'Does HealthMed support multi-location management?',
-      answer: 'Yes, HealthMed provides advanced multi-location, multi-tenant databases allowing group hospitals and chain clinics to synchronize patient records, billing data and inventory across different geographical sites.',
+      question: 'Who can use HealthMed healthcare software?',
+      answer:
+        "HealthMed provides healthcare software solutions for hospitals, clinics, doctors and diagnostic laboratories. The appropriate solution depends on the organisation's operational requirements.",
     },
     {
-      question: 'Is HealthMed cloud-based?',
-      answer: 'Absolutely. HealthMed is built on high-availability cloud infrastructure, ensuring 99.9% uptime with end-to-end automatic daily updates and robust compliance guarantees.',
+      question: 'Does HealthMed offer cloud-based hospital management software?',
+      answer:
+        'HealthMed offers healthcare management software with the deployment capabilities described in its product documentation. Contact our team to understand the available deployment options.',
     },
     {
-      question: 'Can HealthMed integrate with third-party systems?',
-      answer: 'Yes, we provide fully-developed secure REST APIs and HL7/FHIR integration capabilities to allow easy synchronization with existing healthcare hardware, laboratories, and insurance frameworks.',
+      question: 'Does HealthMed provide clinic management software?',
+      answer:
+        'Yes. HealthMed offers clinic management capabilities to support patient registration, appointments, consultation records, prescriptions and billing.',
     },
     {
-      question: 'Does HealthMed support EMR/EHR workflows?',
-      answer: 'Yes, EMR/EHR clinical charts, prescription tracking, and historical patient healthcare trends are natively integrated into our primary clinical interface module.',
+      question: 'Does HealthMed provide laboratory management software?',
+      answer:
+        'Yes. HealthMed provides laboratory management capabilities to help diagnostic centres manage laboratory workflows, test requests and reporting.',
+    },
+    {
+      question: 'Does HealthMed support electronic medical records?',
+      answer:
+        'Yes. HealthMed provides EMR capabilities to help healthcare professionals maintain and manage digital patient records.',
+    },
+    {
+      question: 'Can HealthMed support multiple hospital locations?',
+      answer:
+        'HealthMed supports multi-location management capabilities. Contact our team to discuss the configuration and requirements for your organisation.',
+    },
+    {
+      question: 'How can I request a HealthMed software demonstration?',
+      answer:
+        "You can contact HealthMed through the website's enquiry form or demo request option to schedule a product demonstration.",
     },
   ];
 
   return (
     <FAQComponent
       badge="FAQ"
-      title={
-        <>
-          <span className="italic font-normal">Answers to your</span> most common concerns
-        </>
-      }
+      title="Frequently Asked Questions About HealthMed Software"
       items={faqs}
+      questionAs="h3"
+      alwaysRenderAnswers
     />
   );
 }

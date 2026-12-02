@@ -23,9 +23,14 @@ export default function NotFound() {
       to: '/',
     },
     {
+      title: 'Hospital Management Software',
+      description: 'Complete HMIS for inpatient, OPD, billing, lab, and pharmacy.',
+      to: '/hospital-management-software',
+    },
+    {
       title: 'Core Modules',
       description: 'Patient care, hospital operations, billing & insights.',
-      to: '/#modules',
+      to: '/#solutions',
     },
     {
       title: 'Healthcare Insights',
@@ -149,40 +154,23 @@ export default function NotFound() {
                 </p>
 
                 <nav aria-label="Helpful site links" className="divide-y divide-[var(--color-border)]">
-                  {destinations.map((item) => {
-                    const isHashLink = item.to.includes('#');
-                    const content = (
-                      <>
-                        <div className="min-w-0">
-                          <div className="brand-text-2xl-medium text-[var(--color-brand-gray-900)] group-hover:text-[var(--color-primary)] transition-colors">
-                            {item.title}
-                          </div>
-                          <div className="text-sm text-[var(--color-brand-gray-600)] mt-0.5">
-                            {item.description}
-                          </div>
+                  {destinations.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      className="py-4 flex items-center justify-between gap-4 group no-underline"
+                    >
+                      <div className="min-w-0">
+                        <div className="brand-text-2xl-medium text-[var(--color-brand-gray-900)] group-hover:text-[var(--color-primary)] transition-colors">
+                          {item.title}
                         </div>
-                        <ArrowRight className="h-4 w-4 text-[var(--color-brand-gray-500)] group-hover:text-[var(--color-primary)] group-hover:translate-x-1 transition-all shrink-0" />
-                      </>
-                    );
-
-                    return isHashLink ? (
-                      <a
-                        key={item.to}
-                        href={item.to}
-                        className="py-4 flex items-center justify-between gap-4 group no-underline"
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.to}
-                        to={item.to}
-                        className="py-4 flex items-center justify-between gap-4 group no-underline"
-                      >
-                        {content}
-                      </Link>
-                    );
-                  })}
+                        <div className="text-sm text-[var(--color-brand-gray-600)] mt-0.5">
+                          {item.description}
+                        </div>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-[var(--color-brand-gray-500)] group-hover:text-[var(--color-primary)] group-hover:translate-x-1 transition-all shrink-0" />
+                    </Link>
+                  ))}
                 </nav>
               </div>
             </div>

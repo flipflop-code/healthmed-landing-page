@@ -322,6 +322,78 @@
   animation: whatsapp-pulse 3.5s ease-in-out infinite;
 }
 
+@keyframes ecosystem-hospitals {
+  0%, 100% { transform: translate3d(0, -15px, 0); }
+  50% { transform: translate3d(0, 15px, 0); }
+}
+
+@keyframes ecosystem-diagnostics {
+  0%, 100% { transform: translate3d(-8px, -20px, 0); }
+  50% { transform: translate3d(8px, 20px, 0); }
+}
+
+@keyframes ecosystem-pharmacies {
+  0%, 100% { transform: translate3d(0, -12px, 0) rotate(-2deg); }
+  50% { transform: translate3d(0, 12px, 0) rotate(2deg); }
+}
+
+@keyframes ecosystem-careteams {
+  0%, 100% { transform: translate3d(6px, -18px, 0) rotate(-1deg); }
+  50% { transform: translate3d(-6px, 18px, 0) rotate(1deg); }
+}
+
+.animate-ecosystem-hospitals {
+  animation: ecosystem-hospitals 8s ease-in-out infinite;
+}
+
+.animate-ecosystem-diagnostics {
+  animation: ecosystem-diagnostics 10s ease-in-out infinite;
+}
+
+.animate-ecosystem-pharmacies {
+  animation: ecosystem-pharmacies 9s ease-in-out infinite;
+}
+
+.animate-ecosystem-careteams {
+  animation: ecosystem-careteams 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-scroll-x,
+  .animate-scroll-x-reverse,
+  .animate-scroll-y-up,
+  .animate-scroll-y-down,
+  .animate-spin-slow,
+  .animate-pulse-slow,
+  .animate-bounce-subtle,
+  .animate-whatsapp-float,
+  .animate-whatsapp-pulse,
+  .animate-ecosystem-hospitals,
+  .animate-ecosystem-diagnostics,
+  .animate-ecosystem-pharmacies,
+  .animate-ecosystem-careteams,
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer components {
   /* Centralized Layout Containers */
   .container-custom {

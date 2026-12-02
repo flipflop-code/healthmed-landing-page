@@ -24,8 +24,26 @@ interface ScrollRevealOptions extends FadeInOptions {
   once?: boolean;
 }
 
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function resolveElements(
+  target: string | HTMLElement | (HTMLElement | null)[] | null
+): HTMLElement[] {
+  if (typeof document === 'undefined' || !target) return [];
+  if (typeof target === 'string') {
+    return Array.from(document.querySelectorAll<HTMLElement>(target));
+  }
+  if (Array.isArray(target)) {
+    return target.filter((el): el is HTMLElement => Boolean(el));
+  }
+  return [target];
+}
+
 /**
- * Reusable GSAP hook to animate elements on initial container or component mount.
+ * Reusable GSAP hook for subtle mount motion without hiding SSR-rendered content at opacity: 0.
  */
 export function useGsapFadeIn(
   target: string | HTMLElement | (HTMLElement | null)[] | null,
@@ -33,28 +51,31 @@ export function useGsapFadeIn(
   dependencies: any[] = []
 ) {
   useEffect(() => {
-    if (!target) return;
+    if (!target || prefersReducedMotion()) return;
+
+    const elements = resolveElements(target);
+    if (elements.length === 0) return;
 
     const {
-      y = 30,
-      duration = 0.8,
-      stagger = 0.12,
+      y = 12,
+      duration = 0.5,
+      stagger = 0.08,
       delay = 0,
-      ease = 'power3.out'
+      ease = 'power3.out',
     } = options;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        target,
-        { opacity: 0, y },
+        elements,
+        { y },
         {
-          opacity: 1,
           y: 0,
           duration,
           stagger,
           delay,
           ease,
-          force3D: true
+          force3D: true,
+          clearProps: 'transform',
         }
       );
     });
@@ -66,7 +87,7 @@ export function useGsapFadeIn(
 }
 
 /**
- * Reusable GSAP hook to animate elements using ScrollTrigger when scrolled into view.
+ * Reusable GSAP hook to animate below-the-fold elements using ScrollTrigger without flashing visible content.
  */
 export function useGsapScrollReveal(
   target: string | HTMLElement | (HTMLElement | null)[] | null,
@@ -75,20 +96,34 @@ export function useGsapScrollReveal(
   dependencies: any[] = []
 ) {
   useEffect(() => {
-    if (!target || !trigger) return;
+    if (!target || !trigger || prefersReducedMotion()) return;
+
+    const elements = resolveElements(target);
+    const triggerEl =
+      typeof trigger === 'string'
+        ? document.querySelector<HTMLElement>(trigger)
+        : trigger;
+
+    if (elements.length === 0 || !triggerEl) return;
+
+    // Keep elements already within or above the initial viewport immediately visible
+    const rect = triggerEl.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      return;
+    }
 
     const {
-      y = 40,
-      duration = 0.8,
-      stagger = 0.1,
+      y = 32,
+      duration = 0.75,
+      stagger = 0.08,
       ease = 'power3.out',
       start = 'top 85%',
-      once = true
+      once = true,
     } = options;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        target,
+        elements,
         { opacity: 0, y },
         {
           opacity: 1,
@@ -97,12 +132,13 @@ export function useGsapScrollReveal(
           stagger,
           ease,
           force3D: true,
+          clearProps: 'transform',
           scrollTrigger: {
-            trigger: trigger as any,
+            trigger: triggerEl,
             start,
             toggleActions: 'play none none none',
-            once
-          }
+            once,
+          },
         }
       );
     });

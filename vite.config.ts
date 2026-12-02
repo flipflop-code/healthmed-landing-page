@@ -1,36 +1,11 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig, type Plugin} from 'vite';
-
-function inlineCssPlugin(): Plugin {
-  return {
-    name: 'inline-css',
-    apply: 'build',
-    enforce: 'post',
-    transformIndexHtml(html, ctx) {
-      if (!ctx.bundle) return html;
-      return html.replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi, (tag) => {
-        const hrefMatch = tag.match(/\bhref=["']([^"']+\.css)["']/i);
-        if (!hrefMatch) return tag;
-        const assetKey = hrefMatch[1].replace(/^\//, '');
-        const asset = ctx.bundle?.[assetKey];
-        if (asset && asset.type === 'asset') {
-          const css =
-            typeof asset.source === 'string'
-              ? asset.source
-              : Buffer.from(asset.source).toString('utf-8');
-          return `<style>${css}</style>`;
-        }
-        return tag;
-      });
-    },
-  };
-}
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), inlineCssPlugin()],
+    plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -43,17 +18,35 @@ export default defineConfig(() => {
       rollupOptions: {
         output: {
           manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (id.includes('react') || id.includes('react-dom') || id.includes('react-router') || id.includes('react-router-dom')) {
-                return 'vendor-react';
-              }
-              if (id.includes('motion') || id.includes('gsap')) {
-                return 'vendor-anim';
-              }
-              if (id.includes('lucide-react')) {
+            const normalized = id.replace(/\\/g, '/');
+            if (normalized.includes('/node_modules/')) {
+              if (
+                normalized.includes('/node_modules/lucide-react/') ||
+                normalized.includes('/node_modules/react-icons/')
+              ) {
                 return 'vendor-icons';
               }
-              return 'vendor-libs';
+              if (
+                normalized.includes('/node_modules/react/') ||
+                normalized.includes('/node_modules/react-dom/') ||
+                normalized.includes('/node_modules/react-router/') ||
+                normalized.includes('/node_modules/react-router-dom/') ||
+                normalized.includes('/node_modules/scheduler/')
+              ) {
+                return 'vendor-react';
+              }
+              if (normalized.includes('/node_modules/gsap/')) {
+                return 'vendor-gsap';
+              }
+              if (
+                normalized.includes('/node_modules/motion/') ||
+                normalized.includes('/node_modules/motion-dom/') ||
+                normalized.includes('/node_modules/motion-utils/') ||
+                normalized.includes('/node_modules/framer-motion/')
+              ) {
+                return 'vendor-anim';
+              }
+              return undefined;
             }
           },
         },
