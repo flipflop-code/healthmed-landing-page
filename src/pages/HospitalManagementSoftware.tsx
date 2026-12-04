@@ -14,8 +14,18 @@ import {
   Package,
   Users,
   BarChart3,
-  BadgeCheck,
+  Layers,
+  Zap,
+  HeartHandshake,
+  Eye,
+  TrendingUp,
+  Workflow,
+  Hospital,
   Building2,
+  HeartPulse,
+  Bed,
+  Clock,
+  Network,
   MessageCircle,
   ArrowRight,
 } from 'lucide-react';
@@ -36,7 +46,15 @@ import {
   hospitalBottomCTA,
   hospitalManagementSchema,
   HMISSolutionItem,
+  HMISBenefitIconName,
+  HMISFacilityIconName,
 } from '../data/hospitalManagementSoftware';
+// @ts-expect-error - image asset type declaration may be missing
+import hmsHero4x3_480 from '../assets/images/hms_hero_4x3_480.webp';
+// @ts-expect-error - image asset type declaration may be missing
+import hmsHero4x3_768 from '../assets/images/hms_hero_4x3_768.webp';
+// @ts-expect-error - image asset type declaration may be missing
+import hmsHero4x3_900 from '../assets/images/hms_hero_4x3_900.webp';
 
 function SolutionIcon({ name }: { name: HMISSolutionItem['iconName'] }) {
   const iconClass = 'h-6 w-6 text-[var(--color-primary)]';
@@ -62,6 +80,42 @@ function SolutionIcon({ name }: { name: HMISSolutionItem['iconName'] }) {
   }
 }
 
+function BenefitIcon({ name }: { name: HMISBenefitIconName }) {
+  const iconClass = 'h-6 w-6 text-[var(--color-primary)] shrink-0';
+  switch (name) {
+    case 'layers':
+      return <Layers className={iconClass} strokeWidth={2} aria-hidden="true" />;
+    case 'zap':
+      return <Zap className={iconClass} strokeWidth={2} aria-hidden="true" />;
+    case 'heart-handshake':
+      return <HeartHandshake className={iconClass} strokeWidth={2} aria-hidden="true" />;
+    case 'eye':
+      return <Eye className={iconClass} strokeWidth={2} aria-hidden="true" />;
+    case 'trending-up':
+      return <TrendingUp className={iconClass} strokeWidth={2} aria-hidden="true" />;
+    case 'workflow':
+      return <Workflow className={iconClass} strokeWidth={2} aria-hidden="true" />;
+  }
+}
+
+function FacilityIcon({ name }: { name: HMISFacilityIconName }) {
+  const iconClass = 'h-5 w-5 text-[var(--color-primary)]';
+  switch (name) {
+    case 'hospital':
+      return <Hospital className={iconClass} strokeWidth={2} />;
+    case 'building-2':
+      return <Building2 className={iconClass} strokeWidth={2} />;
+    case 'heart-pulse':
+      return <HeartPulse className={iconClass} strokeWidth={2} />;
+    case 'bed':
+      return <Bed className={iconClass} strokeWidth={2} />;
+    case 'clock':
+      return <Clock className={iconClass} strokeWidth={2} />;
+    case 'network':
+      return <Network className={iconClass} strokeWidth={2} />;
+  }
+}
+
 export default function HospitalManagementSoftware() {
   return (
     <div
@@ -80,80 +134,122 @@ export default function HospitalManagementSoftware() {
       <main className="flex-grow">
         {/* SECTION 1: HERO */}
         <section
-          className="w-full pt-10 pb-12 sm:pt-16 sm:pb-20 md:pt-24 md:pb-28 px-4 sm:px-6 lg:px-8 bg-[var(--brand-bg-cream)] border-b border-[var(--color-border)]"
+          className="w-full pt-[var(--space-xl)] pb-[var(--space-2xl)] sm:pt-[var(--space-2xl)] sm:pb-[var(--spacing-5xl)] md:pt-[var(--spacing-4xl)] md:pb-[var(--spacing-6xl)] px-[var(--space-md)] sm:px-[var(--space-lg)] lg:px-[var(--space-xl)] bg-[var(--brand-bg-cream)] border-b border-[var(--color-border)] overflow-hidden"
           id="hms-hero"
           aria-labelledby="hms-hero-heading"
         >
-          <div className="max-w-5xl mx-auto text-center flex flex-col items-center">
-            <Badge
-              variant="page"
-              id="hms-hero-badge"
-              className="mb-4 sm:mb-6"
-            >
-              {hospitalManagementHero.badge}
-            </Badge>
+          <div className="max-w-[var(--container-max-width)] mx-auto">
+            <div className="max-w-[var(--container-lg)] mx-auto text-center flex flex-col items-center">
+              <Badge
+                variant="page"
+                id="hms-hero-badge"
+                className="mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
+              >
+                {hospitalManagementHero.badge}
+              </Badge>
 
-            <Heading
-              level={1}
-              id="hms-hero-heading"
-              className="text-[var(--color-brand-charcoal)] mb-4 sm:mb-6 max-w-4xl"
-            >
-              {hospitalManagementHero.heading}
-            </Heading>
+              <Heading
+                level={1}
+                id="hms-hero-heading"
+                className="text-[var(--color-brand-charcoal)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
+              >
+                Hospital Management Software{' '}
+                <span className="italic text-[var(--color-brand-gray-700)] block mt-[var(--space-xs)]">
+                  to Streamline Hospital Operations
+                </span>
+              </Heading>
 
-            <p
-              className="brand-text-4xl text-[var(--color-primary)] mb-5 sm:mb-8 max-w-3xl"
-              id="hms-hero-tagline"
-            >
-              {hospitalManagementHero.tagline}
-            </p>
+              <p
+                className="brand-text-4xl text-[var(--color-primary)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
+                id="hms-hero-tagline"
+              >
+                {hospitalManagementHero.tagline}
+              </p>
 
-            <div className="space-y-4 max-w-3xl mx-auto mb-8 sm:mb-10" id="hms-hero-copy">
-              {hospitalManagementHero.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="brand-text-2xl text-[var(--color-brand-gray-700)]"
+              <div
+                className="space-y-[var(--space-md)] mb-[var(--space-xl)] sm:mb-[var(--space-2xl)]"
+                id="hms-hero-copy"
+              >
+                {hospitalManagementHero.paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className={
+                      index === 0
+                        ? 'brand-text-2xl text-[var(--color-brand-gray-800)]'
+                        : 'brand-text-2xl text-[var(--color-brand-gray-600)]'
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              {/* Hero Actions */}
+              <div
+                className="flex flex-wrap items-center justify-center gap-[var(--space-sm-md)] sm:gap-[var(--space-md)] mb-[var(--space-2xl)] sm:mb-[var(--spacing-4xl)]"
+                id="hms-hero-actions"
+              >
+                <Button
+                  variant="primary"
+                  href={hospitalManagementHero.ctas.demoHref}
+                  id="hms-hero-btn-demo"
+                  className="gap-[var(--space-sm)] whitespace-nowrap shrink-0"
                 >
-                  {paragraph}
-                </p>
-              ))}
+                  {hospitalManagementHero.ctas.demoLabel}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+
+                <Button
+                  variant="secondary"
+                  href={hospitalManagementHero.ctas.chatHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="hms-hero-btn-chat"
+                  className="gap-[var(--space-sm)] whitespace-nowrap shrink-0"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  {hospitalManagementHero.ctas.chatLabel}
+                </Button>
+
+                <Button
+                  variant="outline"
+                  href={hospitalManagementHero.ctas.contactHref}
+                  id="hms-hero-btn-contact"
+                  className="hover:border-[var(--color-brand-charcoal)] hover:bg-[var(--color-surface-hover)] whitespace-nowrap shrink-0"
+                >
+                  {hospitalManagementHero.ctas.contactLabel}
+                </Button>
+              </div>
             </div>
 
-            {/* Hero Actions */}
+            {/* Bottom Hero Visual Container */}
             <div
-              className="flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-              id="hms-hero-actions"
+              className="bg-[var(--color-brand-white)] p-[var(--space-sm)] sm:p-[var(--space-sm-md)] rounded-[var(--radius-3xl)] border border-[var(--color-border)] shadow-[var(--shadow-xl)] max-w-[var(--container-xl)] mx-auto"
+              id="hms-hero-image-block"
             >
-              <Button
-                variant="primary"
-                href={hospitalManagementHero.ctas.demoHref}
-                id="hms-hero-btn-demo"
-                className="gap-2"
-              >
-                {hospitalManagementHero.ctas.demoLabel}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-
-              <Button
-                variant="secondary"
-                href={hospitalManagementHero.ctas.chatHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="hms-hero-btn-chat"
-                className="gap-2"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {hospitalManagementHero.ctas.chatLabel}
-              </Button>
-
-              <Button
-                variant="outline"
-                href={hospitalManagementHero.ctas.contactHref}
-                id="hms-hero-btn-contact"
-                className="hover:border-[var(--color-brand-charcoal)] hover:bg-black/5"
-              >
-                {hospitalManagementHero.ctas.contactLabel}
-              </Button>
+              <div className="relative w-full aspect-[4/3] md:aspect-[16/10] rounded-[var(--radius-2xl)] overflow-hidden bg-[var(--color-brand-blue-50)]">
+                <picture className="block w-full h-full">
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet={`${hmsHero4x3_480} 480w, ${hmsHero4x3_768} 768w`}
+                    sizes="94vw"
+                    type="image/webp"
+                  />
+                  <img
+                    src={hmsHero4x3_900}
+                    srcSet={`${hmsHero4x3_768} 768w, ${hmsHero4x3_900} 900w`}
+                    sizes="(max-width: 1280px) 92vw, 1152px"
+                    alt="Doctor and healthcare coordinator managing hospital operations on a digital workstation in a modern multi-speciality hospital"
+                    width={900}
+                    height={675}
+                    className="absolute inset-0 w-full h-full object-cover object-center"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                </picture>
+              </div>
             </div>
           </div>
         </section>
@@ -246,10 +342,7 @@ export default function HospitalManagementSoftware() {
                   className="bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-2xl)] p-6 sm:p-[var(--space-xl)] shadow-[var(--shadow-sm)] flex flex-col"
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <BadgeCheck
-                      className="h-6 w-6 text-[var(--color-primary)] shrink-0"
-                      strokeWidth={2}
-                    />
+                    <BenefitIcon name={benefit.iconName} />
                     <h3 className="brand-text-4xl-medium text-[var(--color-brand-charcoal)]">
                       {benefit.title}
                     </h3>
@@ -297,10 +390,7 @@ export default function HospitalManagementSoftware() {
                   className="flex items-center gap-3.5 bg-[var(--brand-bg-cream)] border border-[var(--color-border)] rounded-[var(--radius-xl)] px-5 py-4"
                 >
                   <div className="w-9 h-9 rounded-[var(--radius-lg)] bg-[var(--color-brand-white)] border border-[var(--color-border)] flex items-center justify-center shrink-0">
-                    <Building2
-                      className="h-5 w-5 text-[var(--color-primary)]"
-                      strokeWidth={2}
-                    />
+                    <FacilityIcon name={facility.iconName} />
                   </div>
                   <span className="brand-text-2xl-medium text-[var(--color-brand-charcoal)]">
                     {facility.name}

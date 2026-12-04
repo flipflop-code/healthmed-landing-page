@@ -5,6 +5,14 @@
 
 import { FAQItem } from './faq';
 
+export type HMISFacilityIconName =
+  | 'hospital'
+  | 'building-2'
+  | 'heart-pulse'
+  | 'bed'
+  | 'clock'
+  | 'network';
+
 export interface HMISSolutionItem {
   id: string;
   title: string;
@@ -21,15 +29,25 @@ export interface HMISSolutionItem {
     | 'bar-chart';
 }
 
+export type HMISBenefitIconName =
+  | 'layers'
+  | 'zap'
+  | 'heart-handshake'
+  | 'eye'
+  | 'trending-up'
+  | 'workflow';
+
 export interface HMISBenefitItem {
   id: string;
   title: string;
   description: string;
+  iconName: HMISBenefitIconName;
 }
 
 export interface HMISFacilityItem {
   id: string;
   name: string;
+  iconName: HMISFacilityIconName;
 }
 
 export const HOSPITAL_MANAGEMENT_ROUTE = '/hospital-management-software';
@@ -149,34 +167,40 @@ export const hospitalBenefitsSection = {
       title: 'Centralised operations',
       description:
         'Manage multiple hospital departments through one integrated system.',
+      iconName: 'layers',
     },
     {
       id: 'improved-efficiency',
       title: 'Improved efficiency',
       description:
         'Reduce repetitive paperwork and manual administrative activities.',
+      iconName: 'zap',
     },
     {
       id: 'better-patient-experience',
       title: 'Better patient experience',
       description: 'Improve registration, appointment and billing workflows.',
+      iconName: 'heart-handshake',
     },
     {
       id: 'operational-visibility',
       title: 'Operational visibility',
       description:
         'Access relevant information and reports to support management decisions.',
+      iconName: 'eye',
     },
     {
       id: 'scalable-platform',
       title: 'Scalable platform',
       description:
         "Support your hospital's changing operational requirements.",
+      iconName: 'trending-up',
     },
     {
       id: 'improved-coordination',
       title: 'Improved coordination',
       description: 'Enable information flow between relevant departments.',
+      iconName: 'workflow',
     },
   ] as HMISBenefitItem[],
 };
@@ -186,12 +210,36 @@ export const hospitalFacilitiesSection = {
   heading: 'Designed for Different Healthcare Facilities',
   subtitle: 'Our Hospital Management System can support the operational needs of:',
   items: [
-    { id: 'multi-speciality', name: 'Multi-speciality hospitals' },
-    { id: 'general-hospitals', name: 'General hospitals' },
-    { id: 'speciality-hospitals', name: 'Speciality hospitals' },
-    { id: 'nursing-homes', name: 'Nursing homes' },
-    { id: 'day-care-hospitals', name: 'Day-care hospitals' },
-    { id: 'hospital-chains', name: 'Healthcare groups and hospital chains' },
+    {
+      id: 'multi-speciality',
+      name: 'Multi-speciality hospitals',
+      iconName: 'hospital',
+    },
+    {
+      id: 'general-hospitals',
+      name: 'General hospitals',
+      iconName: 'building-2',
+    },
+    {
+      id: 'speciality-hospitals',
+      name: 'Speciality hospitals',
+      iconName: 'heart-pulse',
+    },
+    {
+      id: 'nursing-homes',
+      name: 'Nursing homes',
+      iconName: 'bed',
+    },
+    {
+      id: 'day-care-hospitals',
+      name: 'Day-care hospitals',
+      iconName: 'clock',
+    },
+    {
+      id: 'hospital-chains',
+      name: 'Healthcare groups and hospital chains',
+      iconName: 'network',
+    },
   ] as HMISFacilityItem[],
 };
 

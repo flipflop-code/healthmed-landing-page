@@ -5,17 +5,35 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, BadgeCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Hospital,
+  Stethoscope,
+  FlaskConical,
+  Network,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../../components/ui/Badge';
 import { Heading } from '../../components/ui/Heading';
 import { modulesData } from '../../data/modules';
 
 const supportedOrganisations = [
-  'Hospitals and multi-speciality hospitals',
-  'Clinics and individual healthcare practitioners',
-  'Diagnostic laboratories and testing centres',
-  'Healthcare groups and multi-location facilities',
+  {
+    label: 'Hospitals and multi-speciality hospitals',
+    Icon: Hospital,
+  },
+  {
+    label: 'Clinics and individual healthcare practitioners',
+    Icon: Stethoscope,
+  },
+  {
+    label: 'Diagnostic laboratories and testing centres',
+    Icon: FlaskConical,
+  },
+  {
+    label: 'Healthcare groups and multi-location facilities',
+    Icon: Network,
+  },
 ];
 
 export default function Modules() {
@@ -155,14 +173,14 @@ export default function Modules() {
               Our solutions support:
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" id="solutions-support-list">
-              {supportedOrganisations.map((org, idx) => (
+              {supportedOrganisations.map(({ label, Icon }, idx) => (
                 <li
                   key={idx}
                   id={`solutions-support-item-${idx}`}
                   className="flex items-center gap-2.5 bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-xl)] px-4 py-3 brand-text-xl text-[var(--color-brand-gray-800)]"
                 >
-                  <BadgeCheck className="h-5 w-5 text-[var(--color-primary)] shrink-0" strokeWidth={2} />
-                  <span>{org}</span>
+                  <Icon className="h-5 w-5 text-[var(--color-primary)] shrink-0" strokeWidth={2} aria-hidden="true" />
+                  <span>{label}</span>
                 </li>
               ))}
             </ul>

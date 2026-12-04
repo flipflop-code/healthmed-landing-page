@@ -17,9 +17,9 @@ import financialMgmtImg from '../assets/images/tab/healthcare-billing-system.web
 // @ts-expect-error - image asset type declaration may be missing
 import financialMgmtImg360 from '../assets/images/tab/healthcare-billing-system-360.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import platformInsightsImg from '../assets/images/tab/clinical-analytics-dashboard.webp';
+import platformInsightsImg from '../assets/images/tab/lis-dashboard.webp';
 // @ts-expect-error - image asset type declaration may be missing
-import platformInsightsImg360 from '../assets/images/tab/clinical-analytics-dashboard-360.webp';
+import platformInsightsImg360 from '../assets/images/tab/lis-dashboard-360.webp';
 
 export interface ModuleAction {
   label: string;
