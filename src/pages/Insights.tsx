@@ -5,7 +5,6 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 
 import Navbar from '../components/layout/Navbar';
@@ -192,8 +191,7 @@ export default function Insights() {
 
             {/* Grid display layout */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-8 md:gap-8" id="blogs-grid-layout">
-              <AnimatePresence mode="popLayout">
-                {filteredBlogs.slice(0, visibleCount).map((blog) => (
+              {filteredBlogs.slice(0, visibleCount).map((blog) => (
                   <Link 
                     key={blog.id} 
                     to={`/insights/${blog.slug}`}
@@ -238,7 +236,6 @@ export default function Insights() {
                     </p>
                   </Link>
                 ))}
-              </AnimatePresence>
             </div>
 
             {/* Loader Trigger button */}

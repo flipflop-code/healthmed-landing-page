@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 
 export interface ButtonProps {
@@ -76,13 +75,12 @@ export function Button({
   }
 
   return (
-    <motion.button
-      whileTap={{ scale: 0.98 }}
+    <button
       onClick={onClick}
-      className={combinedStyles}
+      className={`${combinedStyles} active:scale-[0.98] transition-transform duration-150`}
       id={id}
     >
       {children}
-    </motion.button>
+    </button>
   );
 }

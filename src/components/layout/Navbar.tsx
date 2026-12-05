@@ -5,7 +5,8 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useLocation, Link } from 'react-router-dom';
 // @ts-expect-error - image asset type declaration may be missing
 import logoImg from '../../assets/images/logo.webp';
@@ -268,7 +269,7 @@ export default function Navbar() {
               {/* Dropdown Menu Overlay */}
               <AnimatePresence>
                 {isModulesOpen && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -277,19 +278,19 @@ export default function Navbar() {
                     id="nav-modules-dropdown-card"
                   >
                     <div className="grid grid-cols-2 gap-x-6 gap-y-3" id="dropdown-modules-grid">
-                      {modules.map((m) => (
+                      {modules.map((item) => (
                         <Link
-                          key={m.label}
-                          to={m.href}
+                          key={item.label}
+                          to={item.href}
                           onClick={() => setIsModulesOpen(false)}
                           className={`block brand-text-xl font-sans font-medium text-brand-charcoal hover:text-brand-blue-500 hover:bg-brand-gray-50/60 py-2.5 px-4 rounded-xl transition-all duration-200 cursor-pointer ${focusRingClass}`}
-                          id={`dropdown-item-${m.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                          id={`dropdown-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                         >
-                          {m.label}
+                          {item.label}
                         </Link>
                       ))}
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -333,7 +334,7 @@ export default function Navbar() {
               id="nav-btn-mobile-toggle"
             >
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={isOpen ? 'close-icon' : 'menu-icon'}
                   initial={{ rotate: -90, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
@@ -341,7 +342,7 @@ export default function Navbar() {
                   transition={{ duration: 0.15 }}
                 >
                   {isOpen ? <X className="h-6 w-6" id="icon-close" /> : <Menu className="h-6 w-6" id="icon-menu" />}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </button>
           </div>
@@ -352,7 +353,7 @@ export default function Navbar() {
       {/* MOBILE FULL-SCREEN DRAWER (rendered outside sticky/backdrop-blur header so fixed positioning always anchors to the viewport) */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             ref={mobileMenuRef}
             role="dialog"
             aria-modal="true"
@@ -375,13 +376,13 @@ export default function Navbar() {
                 className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
                 id="nav-btn-mobile-overlay-close"
               >
-                <motion.div
+                <m.div
                   initial={{ rotate: -90, opacity: 0 }}
                   animate={{ rotate: 0, opacity: 1 }}
                   transition={{ duration: 0.2 }}
                 >
                   <X className="h-6 w-6" />
-                </motion.div>
+                </m.div>
               </button>
             </div>
 
@@ -393,7 +394,7 @@ export default function Navbar() {
               <nav className="flex flex-col space-y-5" aria-label="Mobile navigation links">
                 
                 {/* Home link */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05, duration: 0.3 }}
@@ -408,10 +409,10 @@ export default function Navbar() {
                   >
                     Home
                   </Link>
-                </motion.div>
+                </m.div>
 
                 {/* About link */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1, duration: 0.3 }}
@@ -426,10 +427,10 @@ export default function Navbar() {
                   >
                     About
                   </Link>
-                </motion.div>
+                </m.div>
 
                 {/* Our Modules Accordion */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.15, duration: 0.3 }}
@@ -449,7 +450,7 @@ export default function Navbar() {
 
                   <AnimatePresence initial={false}>
                     {isMobileAccordionOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -457,24 +458,24 @@ export default function Navbar() {
                         className="overflow-hidden pl-4 flex flex-col space-y-3 pt-2.5 border-l border-brand-gray-200"
                         id="mobile-accordion-content"
                       >
-                        {modules.map((m) => (
+                        {modules.map((item) => (
                           <Link
-                            key={m.label}
-                            to={m.href}
+                            key={item.label}
+                            to={item.href}
                             onClick={handleMobileLinkClick}
                             className={`brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-500 transition-colors block py-0.5 rounded-md ${focusRingClass}`}
-                            id={`mobile-accordion-item-${m.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                            id={`mobile-accordion-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                           >
-                            {m.label}
+                            {item.label}
                           </Link>
                         ))}
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
-                </motion.div>
+                </m.div>
 
                 {/* Blog link */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, x: -15 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2, duration: 0.3 }}
@@ -489,11 +490,11 @@ export default function Navbar() {
                   >
                     Blog
                   </Link>
-                </motion.div>
+                </m.div>
               </nav>
 
               {/* Book a Call Button Footer in Mobile Panel */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 0.3 }}
@@ -507,9 +508,9 @@ export default function Navbar() {
                 >
                   Book a Call
                 </Link>
-              </motion.div>
+              </m.div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

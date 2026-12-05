@@ -4,7 +4,6 @@
  */
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Badge } from '../../components/ui/Badge';
 import { Quote } from 'lucide-react';
 

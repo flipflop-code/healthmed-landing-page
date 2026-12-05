@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Badge } from '../../components/ui/Badge';
 import { customerStoriesData } from '../../data/customerStories';
 
@@ -251,7 +251,7 @@ export default function CustomerStories() {
               const isActive = diff === 0;
 
               return (
-                <motion.div
+                <m.div
                   key={story.id}
                   className={`absolute top-1/2 w-[calc(100%-24px)] sm:w-[480px] lg:w-[560px] h-[420px] sm:h-[546px] rounded-[16px] p-4 sm:p-[24px] flex flex-col justify-between gap-4 sm:gap-[32px] cursor-grab active:cursor-grabbing transition-all duration-300 ease-out ${
                     isActive 
@@ -312,7 +312,7 @@ export default function CustomerStories() {
                     ))}
                   </div>
 
-                </motion.div>
+                </m.div>
               );
             })}
 

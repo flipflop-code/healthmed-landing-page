@@ -4,7 +4,8 @@
  */
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { Plus, Minus } from 'lucide-react';
 import { Badge } from '../../ui/Badge';
 import { Heading } from '../../ui/Heading';
@@ -171,7 +172,7 @@ export const FAQ: React.FC<FAQProps> = ({
 
                 {/* Smooth Accordion Body transition */}
                 {alwaysRenderAnswers ? (
-                  <motion.div
+                  <m.div
                     initial={false}
                     animate={{
                       height: isOpen ? 'auto' : 0,
@@ -185,11 +186,11 @@ export const FAQ: React.FC<FAQProps> = ({
                     <div className={answerClassName}>
                       {faq.answer}
                     </div>
-                  </motion.div>
+                  </m.div>
                 ) : (
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -199,7 +200,7 @@ export const FAQ: React.FC<FAQProps> = ({
                         <div className={answerClassName}>
                           {faq.answer}
                         </div>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 )}

@@ -2,10 +2,142 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { blogs, featuredBlog } from './src/data/blogs';
 
+interface ManifestEntry {
+  file: string;
+  imports?: string[];
+  assets?: string[];
+}
+
+function getRouteEntryKey(url: string): string {
+  if (url === '/') return 'src/pages/Home.tsx';
+  if (url === '/contact') return 'src/pages/Contact.tsx';
+  if (url === '/insights' || url === '/blog') return 'src/pages/Insights.tsx';
+  if (url === '/hospital-management-software') return 'src/pages/HospitalManagementSoftware.tsx';
+  if (/^\/(?:insights|blog)\/[^/]+$/.test(url)) return 'src/pages/BlogDetails.tsx';
+  return 'src/pages/NotFound.tsx';
+}
+
+function collectPreloadFiles(
+  manifest: Record<string, ManifestEntry>,
+  entryKey: string
+): string[] {
+  const visited = new Set<string>();
+  const files: string[] = [];
+
+  const visit = (key: string) => {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const entry = manifest[key];
+    if (!entry) return;
+    if (entry.file) {
+      files.push(`/${entry.file}`);
+    }
+    if (entry.imports) {
+      for (const imp of entry.imports) {
+        visit(imp);
+      }
+    }
+  };
+
+  visit(entryKey);
+  return files;
+}
+
+function findAssetPath(assets: string[] | undefined, prefix: string): string | null {
+  if (!assets) return null;
+  const match = assets.find((asset) => {
+    const base = path.posix.basename(asset);
+    return base.startsWith(prefix);
+  });
+  return match ? `/${match}` : null;
+}
+
+function buildLcpImagePreloads(
+  manifest: Record<string, ManifestEntry> | null,
+  url: string
+): string[] {
+  if (!manifest) return [];
+  const entry = manifest[getRouteEntryKey(url)];
+  const assets = entry?.assets;
+  if (!assets || assets.length === 0) return [];
+
+  if (url === '/') {
+    const mobile480 = findAssetPath(assets, 'hero_image-4x3-480-');
+    const mobile768 = findAssetPath(assets, 'hero_image-4x3-768-');
+    const desktop960 = findAssetPath(assets, 'hero_image-16x10-960-');
+    const desktop1200 = findAssetPath(assets, 'hero_image-16x10-1200-');
+    const links: string[] = [];
+
+    if (mobile480 && mobile768) {
+      links.push(
+        `<link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" imagesrcset="${mobile480} 480w, ${mobile768} 768w" imagesizes="94vw" fetchpriority="high">`
+      );
+    }
+    if (desktop960 && desktop1200) {
+      links.push(
+        `<link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" imagesrcset="${desktop960} 960w, ${desktop1200} 1200w" imagesizes="(max-width: 1280px) 92vw, 1152px" fetchpriority="high">`
+      );
+    }
+    return links;
+  }
+
+  if (url === '/hospital-management-software') {
+    const hms480 = findAssetPath(assets, 'hms_hero_4x3_480-');
+    const hms768 = findAssetPath(assets, 'hms_hero_4x3_768-');
+    const hms900 = findAssetPath(assets, 'hms_hero_4x3_900-');
+    if (hms480 && hms768 && hms900) {
+      return [
+        `<link rel="preload" as="image" type="image/webp" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 640px) 94vw, (max-width: 1024px) 90vw, 896px" fetchpriority="high">`,
+      ];
+    }
+  }
+
+  return [];
+}
+
+function injectRoutePreloads(
+  html: string,
+  manifest: Record<string, ManifestEntry> | null,
+  url: string
+): string {
+  if (!manifest) return html;
+
+  let nextHtml = html;
+
+  // Inject Hero LCP image preloads right after viewport meta (before inline CSS & modulepreloads)
+  const lcpPreloads = buildLcpImagePreloads(manifest, url);
+  if (lcpPreloads.length > 0) {
+    // Remove React's secondary navbar logo preload so the Hero LCP image holds top image priority
+    nextHtml = nextHtml.replace(
+      /<link\b[^>]*rel=["']preload["'][^>]*as=["']image["'][^>]*href=["']\/assets\/logo-[^"']+["'][^>]*\/?>/gi,
+      ''
+    );
+    nextHtml = nextHtml.replace(
+      /(<meta\s+name=["']viewport["'][^>]*>)/i,
+      (_m, viewportTag) => `${viewportTag}\n    ${lcpPreloads.join('\n    ')}`
+    );
+  }
+
+  const entryKey = getRouteEntryKey(url);
+  const files = collectPreloadFiles(manifest, entryKey);
+  const tags: string[] = [];
+
+  for (const href of files) {
+    if (nextHtml.includes(`href="${href}"`) || nextHtml.includes(`src="${href}"`)) {
+      continue;
+    }
+    tags.push(`<link rel="modulepreload" crossorigin href="${href}">`);
+  }
+
+  if (tags.length === 0) return nextHtml;
+  return nextHtml.replace('</head>', () => `    ${tags.join('\n    ')}\n  </head>`);
+}
+
 async function prerender() {
   const distDir = path.resolve(process.cwd(), 'dist');
   const templatePath = path.resolve(distDir, 'index.html');
   const ssrTemplatePath = path.resolve(distDir, '.ssr-template.html');
+  const manifestPath = path.resolve(distDir, '.vite/manifest.json');
   const rootPlaceholder = '<div id="root"></div>';
 
   if (!fs.existsSync(templatePath)) {
@@ -24,6 +156,10 @@ async function prerender() {
     console.error('Clean HTML shell with <div id="root"></div> not found for prerendering.');
     process.exit(1);
   }
+
+  const manifest: Record<string, ManifestEntry> | null = fs.existsSync(manifestPath)
+    ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
+    : null;
 
   const serverBundlePath = path.resolve(distDir, 'server/entry-server.js');
   const { render, applyRouteMetadata } = await import(serverBundlePath);
@@ -58,6 +194,7 @@ async function prerender() {
       if (applyRouteMetadata) {
         html = applyRouteMetadata(html, url);
       }
+      html = injectRoutePreloads(html, manifest, url);
 
       let targetPath: string;
       if (url === '/') {
@@ -85,6 +222,7 @@ async function prerender() {
     if (applyRouteMetadata) {
       notFoundHtml = applyRouteMetadata(notFoundHtml, '/404');
     }
+    notFoundHtml = injectRoutePreloads(notFoundHtml, manifest, '/404');
     const notFoundPath = path.resolve(distDir, '404.html');
     fs.writeFileSync(notFoundPath, notFoundHtml, 'utf-8');
     console.log(`  ✓ Prerendered /404 -> ${path.relative(process.cwd(), notFoundPath)}`);

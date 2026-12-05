@@ -17,11 +17,11 @@ import hero16x10_1200 from '../../assets/images/hero_image-16x10-1200.webp';
 
 export default function Hero() {
   return (
-    <section className="bg-brand-bg pt-10 pb-14 sm:pt-14 sm:pb-20 md:pt-20 md:pb-28 overflow-hidden" id="home">
+    <section className="bg-brand-bg pt-6 pb-12 sm:pt-14 sm:pb-20 md:pt-20 md:pb-28 overflow-hidden" id="home">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Upper Accent Label */}
-        <div className="flex justify-center mb-4 sm:mb-6">
+        <div className="flex justify-center mb-3 sm:mb-6">
           <div
             className="brand-text-3xl text-brand-blue text-center"
             id="hero-badge"
@@ -31,7 +31,7 @@ export default function Hero() {
         </div>
 
         {/* Dynamic Display Headline */}
-        <div className="text-center max-w-4xl mx-auto mb-6 md:mb-8">
+        <div className="text-center max-w-4xl mx-auto mb-5 sm:mb-6 md:mb-8">
           <div>
             <Heading
               level={1}
@@ -47,7 +47,7 @@ export default function Hero() {
 
           {/* Subheading description */}
           <div
-            className="mt-4 sm:mt-6 text-brand-gray-700 brand-text-3xl max-w-[1000px] mx-auto space-y-3"
+            className="mt-3 sm:mt-6 text-brand-gray-700 brand-text-3xl max-w-[1000px] mx-auto space-y-2 sm:space-y-3"
             id="hero-description"
           >
             <p>
@@ -61,7 +61,7 @@ export default function Hero() {
 
         {/* Call to Actions CTA Buttons */}
         <div
-          className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10 sm:mb-14 md:mb-20"
+          className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6 sm:mb-14 md:mb-20"
           id="hero-actions"
         >
           <Button
@@ -103,7 +103,7 @@ export default function Hero() {
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="eager"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
                 referrerPolicy="no-referrer"
               />
             </picture>

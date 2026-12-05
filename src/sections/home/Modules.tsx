@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import {
   ArrowRight,
   Hospital,
@@ -224,7 +224,7 @@ export default function Modules() {
                 >
                   {/* Active bottom radial gradient glow with reduced height */}
                   {isActive && (
-                    <motion.div
+                    <m.div
                       layoutId="activeTabGlow"
                       className="absolute bottom-0 left-0 right-0 h-[32px] pointer-events-none [background:radial-gradient(100%_100%_at_50%_100%,rgba(34,113,232,0.20)_0%,rgba(247,246,243,0)_100%)]"
                       transition={{ type: 'tween', duration: 0.2 }}
@@ -233,7 +233,7 @@ export default function Modules() {
 
                   {/* Active bottom line (3px #2271E8) */}
                   {isActive && (
-                    <motion.div 
+                    <m.div 
                       layoutId="activeTabUnderline" 
                       className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#2271E8] z-10 pointer-events-none" 
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
@@ -253,7 +253,7 @@ export default function Modules() {
             role="tabpanel"
             aria-labelledby={`tab-${activeTab.id}`}
           >
-            <motion.div
+            <m.div
               key={activeTab.id} 
               initial={false}
               animate={{ opacity: 1, y: 0 }}
@@ -330,7 +330,7 @@ export default function Modules() {
                   />
               </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
         </div>
