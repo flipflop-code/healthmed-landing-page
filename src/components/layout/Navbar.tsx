@@ -35,26 +35,54 @@ export default function Navbar() {
   const modulesTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileScrollContainerRef = useRef<HTMLDivElement>(null);
   const mobileCloseRef = useRef<HTMLButtonElement>(null);
+  const navigatedRef = useRef(false);
 
   const closeMobileMenu = useCallback((restoreFocus = false) => {
     setIsOpen(false);
     setIsMobileAccordionOpen(false);
     if (restoreFocus) {
       requestAnimationFrame(() => {
-        mobileToggleRef.current?.focus();
+        mobileToggleRef.current?.focus({ preventScroll: true });
       });
     }
   }, []);
 
-  // Lock scrolling and manage dialog Escape / focus trap when mobile menu is open
+  const handleMobileLinkClick = useCallback(() => {
+    navigatedRef.current = true;
+    closeMobileMenu(false);
+  }, [closeMobileMenu]);
+
+  // Lock viewport scrolling in place and manage dialog Escape / focus trap when mobile menu is open
   useEffect(() => {
     if (!isOpen) return;
-    document.body.style.overflow = 'hidden';
+
+    navigatedRef.current = false;
+    const savedScrollY = window.scrollY || window.pageYOffset || 0;
+    const rootEl = document.documentElement;
+    const prevHtmlOverflow = rootEl.style.overflow;
+    const prevHtmlOverscroll = rootEl.style.overscrollBehavior;
+
+    // Lock scroll on the root element (not body) so sticky header & scrollY remain intact
+    rootEl.style.overflow = 'hidden';
+    rootEl.style.overscrollBehavior = 'none';
 
     const focusTimer = requestAnimationFrame(() => {
-      mobileCloseRef.current?.focus();
+      mobileCloseRef.current?.focus({ preventScroll: true });
     });
+
+    const handleTouchMove = (event: TouchEvent) => {
+      const scrollContainer = mobileScrollContainerRef.current;
+      const target = event.target as Node | null;
+      const isInsideScrollableContent =
+        Boolean(scrollContainer && target && scrollContainer.contains(target)) &&
+        scrollContainer!.scrollHeight > scrollContainer!.clientHeight;
+
+      if (!isInsideScrollableContent && event.cancelable) {
+        event.preventDefault();
+      }
+    };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -79,19 +107,25 @@ export default function Navbar() {
 
         if (event.shiftKey && document.activeElement === firstEl) {
           event.preventDefault();
-          lastEl.focus();
+          lastEl.focus({ preventScroll: true });
         } else if (!event.shiftKey && document.activeElement === lastEl) {
           event.preventDefault();
-          firstEl.focus();
+          firstEl.focus({ preventScroll: true });
         }
       }
     };
 
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
     document.addEventListener('keydown', handleKeyDown);
     return () => {
       cancelAnimationFrame(focusTimer);
+      document.removeEventListener('touchmove', handleTouchMove);
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      rootEl.style.overflow = prevHtmlOverflow;
+      rootEl.style.overscrollBehavior = prevHtmlOverscroll;
+      if (!navigatedRef.current && Math.abs((window.scrollY || 0) - savedScrollY) > 1) {
+        window.scrollTo({ top: savedScrollY, left: 0, behavior: 'instant' as ScrollBehavior });
+      }
     };
   }, [isOpen, closeMobileMenu]);
 
@@ -103,7 +137,7 @@ export default function Navbar() {
       if (event.key === 'Escape') {
         event.preventDefault();
         setIsModulesOpen(false);
-        modulesTriggerRef.current?.focus();
+        modulesTriggerRef.current?.focus({ preventScroll: true });
       }
     };
 
@@ -161,7 +195,8 @@ export default function Navbar() {
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] focus-visible:ring-offset-2';
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-brand-gray-100/70 backdrop-blur-md border-b border-brand-gray-200" id="main-header">
+    <>
+      <header className="sticky top-0 z-50 w-full bg-brand-gray-100/70 backdrop-blur-md border-b border-brand-gray-200" id="main-header">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20" id="navbar-inner-container">
           
@@ -311,9 +346,10 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-      </div>
+        </div>
+      </header>
 
-      {/* MOBILE FULL-SCREEN DRAWER */}
+      {/* MOBILE FULL-SCREEN DRAWER (rendered outside sticky/backdrop-blur header so fixed positioning always anchors to the viewport) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -325,7 +361,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed inset-0 z-[100] h-screen w-screen bg-white md:hidden flex flex-col"
+            className="fixed inset-0 z-[100] h-[100dvh] w-full bg-white md:hidden flex flex-col overscroll-contain"
             id="mobile-menu"
           >
             {/* Header section in Mobile Menu to align with header height */}
@@ -350,7 +386,10 @@ export default function Navbar() {
             </div>
 
             {/* Menu options with sequential flow */}
-            <div className="flex-1 flex flex-col justify-between px-6 sm:px-10 py-8 overflow-y-auto">
+            <div
+              ref={mobileScrollContainerRef}
+              className="flex-1 flex flex-col justify-between px-6 sm:px-10 py-8 overflow-y-auto overscroll-contain"
+            >
               <nav className="flex flex-col space-y-5" aria-label="Mobile navigation links">
                 
                 {/* Home link */}
@@ -361,7 +400,7 @@ export default function Navbar() {
                 >
                   <Link
                     to="/"
-                    onClick={() => closeMobileMenu(false)}
+                    onClick={handleMobileLinkClick}
                     className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
                       isHomeActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
                     }`}
@@ -379,7 +418,7 @@ export default function Navbar() {
                 >
                   <Link
                     to="/#about"
-                    onClick={() => closeMobileMenu(false)}
+                    onClick={handleMobileLinkClick}
                     className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
                       isAboutActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
                     }`}
@@ -422,7 +461,7 @@ export default function Navbar() {
                           <Link
                             key={m.label}
                             to={m.href}
-                            onClick={() => closeMobileMenu(false)}
+                            onClick={handleMobileLinkClick}
                             className={`brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-500 transition-colors block py-0.5 rounded-md ${focusRingClass}`}
                             id={`mobile-accordion-item-${m.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
                           >
@@ -442,7 +481,7 @@ export default function Navbar() {
                 >
                   <Link
                     to="/insights"
-                    onClick={() => closeMobileMenu(false)}
+                    onClick={handleMobileLinkClick}
                     className={`block py-1 rounded-md transition-colors text-xl font-serif tracking-tight ${focusRingClass} ${
                       isInsightsPage ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
                     }`}
@@ -462,7 +501,7 @@ export default function Navbar() {
               >
                 <Link
                   to="/contact?inquiry=demo"
-                  onClick={() => closeMobileMenu(false)}
+                  onClick={handleMobileLinkClick}
                   className={`flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium ${focusRingClass}`}
                   id="mobile-nav-btn-book"
                 >
@@ -473,6 +512,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

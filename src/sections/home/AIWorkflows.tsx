@@ -72,12 +72,18 @@ export default function AIWorkflows() {
                 className="absolute bottom-5 left-2 sm:bottom-12 sm:left-3 bg-white rounded-xl sm:rounded-2xl py-2 px-3 sm:py-3 sm:px-4.5 shadow-[0_12px_36px_rgba(0,0,0,0.06)] border border-brand-gray-100 flex items-center gap-2 sm:gap-2.5 z-20 cursor-default select-none rotate-[-2deg] text-xs sm:text-sm md:text-base"
                 id="floating-badge-bottom"
               >
-                <div className="flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-blue-50 shrink-0">
-                  <Hourglass
-                    className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#0066FF]"
-                    strokeWidth={2.25}
+                <div className="relative flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 shrink-0">
+                  <span
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-40"
                     aria-hidden="true"
                   />
+                  <span className="relative flex items-center justify-center w-full h-full rounded-full bg-[#10B981] text-white">
+                    <Hourglass
+                      className="h-3 w-3 sm:h-3.5 sm:w-3.5 animate-hourglass-turn"
+                      strokeWidth={2.25}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </div>
                 <span className="text-brand-black font-medium whitespace-nowrap">
                   Processing MRI Data...

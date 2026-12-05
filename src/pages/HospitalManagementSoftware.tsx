@@ -134,14 +134,47 @@ export default function HospitalManagementSoftware() {
       <main className="flex-grow">
         {/* SECTION 1: HERO */}
         <section
-          className="w-full pt-[var(--space-xl)] pb-[var(--space-2xl)] sm:pt-[var(--space-2xl)] sm:pb-[var(--spacing-5xl)] md:pt-[var(--spacing-4xl)] md:pb-[var(--spacing-6xl)] px-[var(--space-md)] sm:px-[var(--space-lg)] lg:px-[var(--space-xl)] bg-[var(--brand-bg-cream)] border-b border-[var(--color-border)] overflow-hidden"
+          className="relative w-full py-[var(--spacing-5xl)] md:py-[var(--spacing-6xl)] px-[var(--space-md)] sm:px-[var(--space-lg)] lg:px-[var(--space-xl)] bg-[var(--brand-navy-dark)] border-b border-[var(--color-border)] overflow-hidden"
           id="hms-hero"
           aria-labelledby="hms-hero-heading"
         >
-          <div className="max-w-[var(--container-max-width)] mx-auto">
+          {/* Full-Bleed Background Image + Contrast Overlay Scrim */}
+          <div
+            className="absolute inset-0 z-0 pointer-events-none select-none"
+            id="hms-hero-image-block"
+          >
+            <picture className="block w-full h-full">
+              <source
+                media="(max-width: 767px)"
+                srcSet={`${hmsHero4x3_480} 480w, ${hmsHero4x3_768} 768w`}
+                sizes="100vw"
+                type="image/webp"
+              />
+              <img
+                src={hmsHero4x3_900}
+                srcSet={`${hmsHero4x3_768} 768w, ${hmsHero4x3_900} 900w`}
+                sizes="100vw"
+                alt="Doctor and healthcare coordinator managing hospital operations on a digital workstation in a modern multi-speciality hospital"
+                width={900}
+                height={675}
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                referrerPolicy="no-referrer"
+              />
+            </picture>
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-[var(--brand-navy-dark)]/85 via-[var(--brand-navy-dark)]/75 to-[var(--color-brand-blue-900)]/90"
+              aria-hidden="true"
+            />
+          </div>
+
+          {/* Foreground Content Layer */}
+          <div className="relative z-10 max-w-[var(--container-max-width)] mx-auto">
             <div className="max-w-[var(--container-lg)] mx-auto text-center flex flex-col items-center">
               <Badge
-                variant="page"
+                variant="glass"
                 id="hms-hero-badge"
                 className="mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
               >
@@ -151,16 +184,16 @@ export default function HospitalManagementSoftware() {
               <Heading
                 level={1}
                 id="hms-hero-heading"
-                className="text-[var(--color-brand-charcoal)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
+                className="text-[var(--color-brand-white)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
               >
                 Hospital Management Software{' '}
-                <span className="italic text-[var(--color-brand-gray-700)] block mt-[var(--space-xs)]">
+                <span className="italic text-[var(--color-brand-blue-100)] block mt-[var(--space-xs)]">
                   to Streamline Hospital Operations
                 </span>
               </Heading>
 
               <p
-                className="brand-text-4xl text-[var(--color-primary)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
+                className="brand-text-4xl text-[var(--color-brand-blue-200)] mb-[var(--space-md)] sm:mb-[var(--space-lg)]"
                 id="hms-hero-tagline"
               >
                 {hospitalManagementHero.tagline}
@@ -175,8 +208,8 @@ export default function HospitalManagementSoftware() {
                     key={index}
                     className={
                       index === 0
-                        ? 'brand-text-2xl text-[var(--color-brand-gray-800)]'
-                        : 'brand-text-2xl text-[var(--color-brand-gray-600)]'
+                        ? 'brand-text-2xl text-[var(--color-brand-white)]'
+                        : 'brand-text-2xl text-[var(--color-brand-blue-100)]'
                     }
                   >
                     {paragraph}
@@ -186,7 +219,7 @@ export default function HospitalManagementSoftware() {
 
               {/* Hero Actions */}
               <div
-                className="flex flex-wrap items-center justify-center gap-[var(--space-sm-md)] sm:gap-[var(--space-md)] mb-[var(--space-2xl)] sm:mb-[var(--spacing-4xl)]"
+                className="flex flex-wrap items-center justify-center gap-[var(--space-sm-md)] sm:gap-[var(--space-md)]"
                 id="hms-hero-actions"
               >
                 <Button
@@ -205,7 +238,7 @@ export default function HospitalManagementSoftware() {
                   target="_blank"
                   rel="noopener noreferrer"
                   id="hms-hero-btn-chat"
-                  className="gap-[var(--space-sm)] whitespace-nowrap shrink-0"
+                  className="gap-[var(--space-sm)] bg-[var(--color-brand-white)] text-[var(--color-brand-charcoal)] hover:bg-[var(--color-brand-gray-100)] whitespace-nowrap shrink-0"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   {hospitalManagementHero.ctas.chatLabel}
@@ -215,40 +248,10 @@ export default function HospitalManagementSoftware() {
                   variant="outline"
                   href={hospitalManagementHero.ctas.contactHref}
                   id="hms-hero-btn-contact"
-                  className="hover:border-[var(--color-brand-charcoal)] hover:bg-[var(--color-surface-hover)] whitespace-nowrap shrink-0"
+                  className="text-[var(--color-brand-white)] border-[var(--color-brand-white)]/40 hover:border-[var(--color-brand-white)] hover:bg-[var(--color-brand-white)]/10 whitespace-nowrap shrink-0"
                 >
                   {hospitalManagementHero.ctas.contactLabel}
                 </Button>
-              </div>
-            </div>
-
-            {/* Bottom Hero Visual Container */}
-            <div
-              className="bg-[var(--color-brand-white)] p-[var(--space-sm)] sm:p-[var(--space-sm-md)] rounded-[var(--radius-3xl)] border border-[var(--color-border)] shadow-[var(--shadow-xl)] max-w-[var(--container-xl)] mx-auto"
-              id="hms-hero-image-block"
-            >
-              <div className="relative w-full aspect-[4/3] md:aspect-[16/10] rounded-[var(--radius-2xl)] overflow-hidden bg-[var(--color-brand-blue-50)]">
-                <picture className="block w-full h-full">
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet={`${hmsHero4x3_480} 480w, ${hmsHero4x3_768} 768w`}
-                    sizes="94vw"
-                    type="image/webp"
-                  />
-                  <img
-                    src={hmsHero4x3_900}
-                    srcSet={`${hmsHero4x3_768} 768w, ${hmsHero4x3_900} 900w`}
-                    sizes="(max-width: 1280px) 92vw, 1152px"
-                    alt="Doctor and healthcare coordinator managing hospital operations on a digital workstation in a modern multi-speciality hospital"
-                    width={900}
-                    height={675}
-                    className="absolute inset-0 w-full h-full object-cover object-center"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                  />
-                </picture>
               </div>
             </div>
           </div>

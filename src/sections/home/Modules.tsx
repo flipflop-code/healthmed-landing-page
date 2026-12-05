@@ -168,19 +168,21 @@ export default function Modules() {
             Every healthcare organisation needs efficient systems to manage patients, clinical workflows and daily operations. HealthMed offers integrated healthcare software solutions that help healthcare providers streamline their operations, reduce manual work and improve coordination across departments.
           </p>
 
-          <div className="mt-6 sm:mt-8 max-w-3xl w-full" id="solutions-support-container">
-            <p className="brand-text-xl-medium text-[var(--color-brand-charcoal)] text-center mb-3">
+          <div className="mt-[var(--space-lg)] sm:mt-[var(--space-xl)] max-w-4xl w-full" id="solutions-support-container">
+            <p className="brand-text-xl-medium text-[var(--color-brand-charcoal)] text-center mb-[var(--space-sm-md)]">
               Our solutions support:
             </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" id="solutions-support-list">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--space-sm-md)] sm:gap-[var(--space-md)] text-left" id="solutions-support-list">
               {supportedOrganisations.map(({ label, Icon }, idx) => (
                 <li
                   key={idx}
                   id={`solutions-support-item-${idx}`}
-                  className="flex items-center gap-2.5 bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-xl)] px-4 py-3 brand-text-xl text-[var(--color-brand-gray-800)]"
+                  className="group flex items-center gap-[var(--space-sm-md)] bg-[var(--color-brand-white)] border border-[var(--color-border)] rounded-[var(--radius-2xl)] px-[var(--space-md)] py-[var(--space-sm-md)] shadow-[var(--shadow-sm)] transition-all duration-200 hover:border-[var(--color-brand-blue-200)] hover:shadow-[var(--shadow-md)]"
                 >
-                  <Icon className="h-5 w-5 text-[var(--color-primary)] shrink-0" strokeWidth={2} aria-hidden="true" />
-                  <span>{label}</span>
+                  <div className="w-10 h-10 rounded-[var(--radius-xl)] bg-[var(--color-brand-blue-100)] flex items-center justify-center shrink-0 transition-colors duration-200 group-hover:bg-[var(--color-brand-blue-200)]">
+                    <Icon className="h-5 w-5 text-[var(--color-primary)]" strokeWidth={2} aria-hidden="true" />
+                  </div>
+                  <span className="brand-text-xl-medium text-[var(--color-brand-charcoal)]">{label}</span>
                 </li>
               ))}
             </ul>

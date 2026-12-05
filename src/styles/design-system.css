@@ -358,6 +358,16 @@
   animation: ecosystem-careteams 11s ease-in-out infinite;
 }
 
+@keyframes hourglass-turn {
+  0%, 22% { transform: rotate(0deg); }
+  45%, 72% { transform: rotate(180deg); }
+  95%, 100% { transform: rotate(360deg); }
+}
+
+.animate-hourglass-turn {
+  animation: hourglass-turn 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -376,6 +386,7 @@
   .animate-ecosystem-diagnostics,
   .animate-ecosystem-pharmacies,
   .animate-ecosystem-careteams,
+  .animate-hourglass-turn,
   .animate-ping,
   .animate-pulse,
   .animate-bounce,
