@@ -118,7 +118,7 @@ export default function AIWorkflows() {
 
             {/* Sub description */}
             <p className="text-brand-gray-800 brand-text-3xl max-w-lg" id="ai-paragraph">
-              HealthMed leverages intelligent automation and AI-powered insights to help healthcare organizations optimize workflows, improve resource planning, and reduce operational inefficiencies.
+              HealthMed’s Hospital Automation Software uses intelligent automation and AI-assisted insights to help healthcare organisations streamline routine workflows, support resource planning, and reduce manual operational steps.
             </p>
 
             {/* Point listings checkmarks */}

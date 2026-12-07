@@ -15,7 +15,7 @@ export default function Products() {
       id: 'hmis',
       title: 'Hospital Management Software (HMIS)',
       paragraphs: [
-        'Manage your hospital operations efficiently with HealthMed Hospital Management Software. Our hospital management system connects essential hospital departments and workflows, including patient registration, appointments, electronic medical records, billing, pharmacy, laboratory services and reporting.',
+        'Manage your hospital operations efficiently with HealthMed Hospital Management Software, also known as a Hospital Information Management System (HMIS). Our hospital management system connects essential hospital departments and workflows—including patient registration, appointments, electronic medical records, billing, pharmacy, laboratory services and reporting—through a unified digital platform.',
         'HealthMed helps hospital administrators improve operational visibility, streamline administrative activities and coordinate patient services more effectively.',
       ],
       imageBase: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&fm=webp',
@@ -39,8 +39,8 @@ export default function Products() {
       id: 'lab',
       title: 'Laboratory Management Software',
       paragraphs: [
-        'Improve diagnostic laboratory operations with HealthMed Laboratory Management Software. Manage laboratory workflows, test requests, sample tracking, test processing, report generation and diagnostic operations through a centralised system.',
-        'Our laboratory management solution helps diagnostic centres improve workflow coordination, reduce manual processes and manage laboratory information efficiently.',
+        'Improve diagnostic laboratory operations with HealthMed Laboratory Management Software. Manage test requests, sample tracking, test processing, report generation and diagnostic workflows through a centralised system.',
+        'Designed as dedicated Diagnostic Laboratory Management Software, HealthMed helps diagnostic centres improve workflow coordination, reduce manual processes and manage laboratory information efficiently.',
       ],
       imageBase: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&fm=webp',
       imageAlt: 'Laboratory management software dashboard',

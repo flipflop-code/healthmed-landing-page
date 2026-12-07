@@ -54,7 +54,7 @@ export default function Hero() {
               HealthMed provides integrated hospital management software designed to simplify healthcare operations and improve patient care.
             </p>
             <p className="brand-text-2xl text-brand-gray-600">
-              Our healthcare software solutions help hospitals, clinics and diagnostic laboratories manage patient records, appointments, clinical workflows, billing, pharmacy operations and laboratory processes through a connected digital platform.
+              Alongside our core hospital platform, our Clinic Management Software and Laboratory Management Software help hospitals, clinics and diagnostic laboratories manage patient records, appointments, clinical workflows, billing, pharmacy operations and laboratory processes through a connected digital platform.
             </p>
           </div>
         </div>

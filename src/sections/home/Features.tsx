@@ -20,7 +20,7 @@ export default function Features() {
   const items = [
     {
       title: 'Patient Management',
-      text: 'Manage patient registration, demographics, medical history and patient information digitally.',
+      text: 'Use integrated Patient Management Software to manage patient registration, demographics, medical history and patient information digitally.',
       icon: <Users className="h-6 w-6 text-white" strokeWidth={2.2} />,
       hasBg: true,
     },
@@ -32,7 +32,7 @@ export default function Features() {
     },
     {
       title: 'Hospital Billing Management',
-      text: 'Simplify billing workflows, invoicing, payment tracking and financial administration.',
+      text: 'Built-in Hospital Billing Software helps simplify billing workflows, invoicing, payment tracking and financial administration.',
       icon: <FileText className="h-6 w-6 text-white" strokeWidth={2.2} />,
       hasBg: true,
     },
