@@ -3,13 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
+  const isInitialMountRef = useRef(true);
 
   useEffect(() => {
+    const isInitialMount = isInitialMountRef.current;
+    isInitialMountRef.current = false;
+
     if (hash) {
       const targetId = hash.slice(1);
       const frameId = window.requestAnimationFrame(() => {
@@ -19,6 +23,10 @@ export default function ScrollToTop() {
         }
       });
       return () => window.cancelAnimationFrame(frameId);
+    }
+
+    if (isInitialMount) {
+      return;
     }
 
     window.scrollTo({

@@ -106,12 +106,6 @@ export function useGsapScrollReveal(
 
     if (elements.length === 0 || !triggerEl) return;
 
-    // Keep elements already within or above the initial viewport immediately visible
-    const rect = triggerEl.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      return;
-    }
-
     const {
       y = 32,
       duration = 0.75,
@@ -121,30 +115,41 @@ export function useGsapScrollReveal(
       once = true,
     } = options;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        elements,
-        { opacity: 0, y },
-        {
-          opacity: 1,
-          y: 0,
-          duration,
-          stagger,
-          ease,
-          force3D: true,
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: triggerEl,
-            start,
-            toggleActions: 'play none none none',
-            once,
-          },
-        }
-      );
+    let ctx: gsap.Context | null = null;
+    const rafId = window.requestAnimationFrame(() => {
+      // Batch layout read in rAF before any GSAP inline style mutations
+      const viewportThreshold = window.innerHeight * 0.92;
+      const rect = triggerEl.getBoundingClientRect();
+      if (rect.top < viewportThreshold) {
+        return;
+      }
+
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          elements,
+          { opacity: 0, y },
+          {
+            opacity: 1,
+            y: 0,
+            duration,
+            stagger,
+            ease,
+            force3D: true,
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: triggerEl,
+              start,
+              toggleActions: 'play none none none',
+              once,
+            },
+          }
+        );
+      });
     });
 
     return () => {
-      ctx.revert();
+      window.cancelAnimationFrame(rafId);
+      ctx?.revert();
     };
   }, dependencies);
 }

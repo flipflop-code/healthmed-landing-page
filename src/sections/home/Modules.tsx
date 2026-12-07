@@ -51,23 +51,35 @@ export default function Modules() {
     didDrag: false,
   });
 
+  const scrollRafRef = useRef<number | null>(null);
+
   useEffect(() => {
     return () => {
       dragCleanupRef.current?.();
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
     };
   }, []);
 
   const scrollTabIntoView = (tabId: string) => {
-    const container = tabsListRef.current;
-    const btn = tabRefs.current[tabId];
-    if (!container || !btn) return;
-    if (container.scrollWidth > container.clientWidth) {
-      const targetLeft = btn.offsetLeft - (container.clientWidth - btn.offsetWidth) / 2;
-      container.scrollTo({
-        left: Math.max(0, Math.min(targetLeft, container.scrollWidth - container.clientWidth)),
-        behavior: 'smooth',
-      });
+    if (scrollRafRef.current !== null) {
+      window.cancelAnimationFrame(scrollRafRef.current);
     }
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = null;
+      const container = tabsListRef.current;
+      const btn = tabRefs.current[tabId];
+      if (!container || !btn) return;
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      if (maxScroll > 0) {
+        const targetLeft = btn.offsetLeft - (container.clientWidth - btn.offsetWidth) / 2;
+        container.scrollTo({
+          left: Math.max(0, Math.min(targetLeft, maxScroll)),
+          behavior: 'smooth',
+        });
+      }
+    });
   };
 
   const handleSelectTab = (tabId: string) => {
@@ -242,16 +254,13 @@ export default function Modules() {
           </div>
 
           {/* Tab Content Card */}
-          <div 
-            className="bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-card)] p-5 sm:p-[var(--space-xl)] md:p-[var(--space-2xl)] lg:p-[var(--space-2xl-3xl)] shadow-[var(--shadow-card)]"
+          <div
+            key={activeTab.id}
+            className="bg-[var(--color-brand-white)] border border-[var(--color-border-subtle)] rounded-[var(--radius-card)] p-5 sm:p-[var(--space-xl)] md:p-[var(--space-2xl)] lg:p-[var(--space-2xl-3xl)] shadow-[var(--shadow-card)] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-[var(--space-xl-2xl)] lg:gap-[var(--spacing-4xl)] items-center transition-opacity duration-300"
             id={`panel-${activeTab.id}`}
             role="tabpanel"
             aria-labelledby={`tab-${activeTab.id}`}
           >
-            <div
-              key={activeTab.id}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-[var(--space-xl-2xl)] lg:gap-[var(--spacing-4xl)] items-center transition-opacity duration-300"
-            >
               {/* Left Column: Content */}
               <div className="lg:col-span-6 flex flex-col justify-between h-full" id="modules-card-left">
                 <div className="flex flex-col mb-6 sm:mb-[var(--space-xl)]">
@@ -322,7 +331,6 @@ export default function Modules() {
                   />
               </div>
               </div>
-            </div>
           </div>
 
         </div>

@@ -46,15 +46,13 @@ export default function WhyChooseUs() {
               </Badge>
             </div>
 
-             {/* Display Headings with custom serif italics */}
-            <div className="space-y-3">
-              <Heading level={2} id="why-choose-us-heading" className="text-brand-charcoal">
-                Why Choose HealthMed <br className="hidden sm:inline" />
-                <span className="italic block mt-1 sm:mt-2 text-brand-charcoal">
-                  Healthcare Software?
-                </span>
-              </Heading>
-            </div>
+            {/* Display Headings with custom serif italics */}
+            <Heading level={2} id="why-choose-us-heading" className="text-brand-charcoal">
+              Why Choose HealthMed <br className="hidden sm:inline" />
+              <span className="italic block mt-1 sm:mt-2 text-brand-charcoal">
+                Healthcare Software?
+              </span>
+            </Heading>
 
             {/* Paragraph body */}
             <p className="text-brand-gray-800 brand-text-3xl max-w-xl" id="whychooseus-descr">

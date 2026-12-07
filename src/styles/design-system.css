@@ -1,9 +1,75 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Noto Serif"), local("Droid Serif");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 85%;
+  ascent-override: 116.47%;
+  descent-override: 36.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Noto Serif"), local("Droid Serif");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 85%;
+  ascent-override: 116.47%;
+  descent-override: 36.47%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback Times";
+  src: local("Times New Roman");
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 96%;
+  ascent-override: 103.13%;
+  descent-override: 32.29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Instrument Serif Fallback Times";
+  src: local("Times New Roman");
+  font-style: italic;
+  font-weight: 400;
+  size-adjust: 96%;
+  ascent-override: 103.13%;
+  descent-override: 32.29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Roboto";
+  src: local("Roboto");
+  font-style: normal;
+  font-weight: 400 700;
+  size-adjust: 101.4%;
+  ascent-override: 95.54%;
+  descent-override: 23.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Arial";
+  src: local("Arial"), local("Helvetica Neue");
+  font-style: normal;
+  font-weight: 400 700;
+  size-adjust: 107.64%;
+  ascent-override: 90%;
+  descent-override: 22.43%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Font Families */
-  --font-serif: "Instrument Serif", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", "Instrument Serif Fallback Times", serif;
+  --font-sans: "Inter", "Inter Fallback Roboto", "Inter Fallback Arial", sans-serif;
   --font-mono: "JetBrains Mono", SFMono-Regular, Consolas, monospace;
 
   /* Semantic Theme Colors */

@@ -342,9 +342,7 @@ export default function Navbar() {
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               id="nav-btn-mobile-toggle"
             >
-              <span className="transition-transform duration-150">
-                {isOpen ? <X className="h-6 w-6" id="icon-close" /> : <Menu className="h-6 w-6" id="icon-menu" />}
-              </span>
+              {isOpen ? <X className="h-6 w-6 transition-transform duration-150" id="icon-close" /> : <Menu className="h-6 w-6 transition-transform duration-150" id="icon-menu" />}
             </button>
           </div>
         </div>
@@ -372,9 +370,7 @@ export default function Navbar() {
               className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
               id="nav-btn-mobile-overlay-close"
             >
-              <span className="transition-transform duration-200">
-                <X className="h-6 w-6" />
-              </span>
+              <X className="h-6 w-6 transition-transform duration-200" />
             </button>
           </div>
 

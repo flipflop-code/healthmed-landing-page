@@ -134,7 +134,7 @@ export const FAQ: React.FC<FAQProps> = ({
                       id={`faq-btn-${idx}`}
                     >
                       <span id={`faq-q-text-${idx}`}>{faq.question}</span>
-                      <div
+                      <span
                         className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue-accent hover:bg-brand-blue-accent-hover flex items-center justify-center text-white shadow-sm transition-colors duration-200"
                         id={`faq-indicator-${idx}`}
                       >
@@ -143,7 +143,7 @@ export const FAQ: React.FC<FAQProps> = ({
                         ) : (
                           <Plus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-plus-${idx}`} />
                         )}
-                      </div>
+                      </span>
                     </button>
                   </h3>
                 ) : (
@@ -155,7 +155,7 @@ export const FAQ: React.FC<FAQProps> = ({
                     id={`faq-btn-${idx}`}
                   >
                     <span id={`faq-q-text-${idx}`}>{faq.question}</span>
-                    <div
+                    <span
                       className="flex-shrink-0 w-8 h-8 rounded-full bg-brand-blue-accent hover:bg-brand-blue-accent-hover flex items-center justify-center text-white shadow-sm transition-colors duration-200"
                       id={`faq-indicator-${idx}`}
                     >
@@ -164,7 +164,7 @@ export const FAQ: React.FC<FAQProps> = ({
                       ) : (
                         <Plus className="h-4 w-4 text-white stroke-[2.5]" id={`faq-icon-plus-${idx}`} />
                       )}
-                    </div>
+                    </span>
                   </button>
                 )}
 
@@ -178,17 +178,17 @@ export const FAQ: React.FC<FAQProps> = ({
                     id={`faq-body-${idx}`}
                   >
                     <div className="overflow-hidden">
-                      <div className={answerClassName}>
+                      <p className={answerClassName}>
                         {faq.answer}
-                      </div>
+                      </p>
                     </div>
                   </div>
                 ) : (
                   isOpen && (
                     <div id={`faq-body-${idx}`} className="transition-opacity duration-200">
-                      <div className={answerClassName}>
+                      <p className={answerClassName}>
                         {faq.answer}
-                      </div>
+                      </p>
                     </div>
                   )
                 )}

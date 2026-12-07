@@ -23,29 +23,25 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Upper Accent Label */}
-        <div className="flex justify-center mb-3 sm:mb-6">
-          <div
-            className="brand-text-3xl text-brand-blue-600 text-center"
-            id="hero-badge"
-          >
-            Integrated Healthcare Software
-          </div>
-        </div>
+        <p
+          className="brand-text-3xl text-brand-blue-600 text-center mb-3 sm:mb-6"
+          id="hero-badge"
+        >
+          Integrated Healthcare Software
+        </p>
 
         {/* Dynamic Display Headline */}
         <div className="text-center max-w-4xl mx-auto mb-5 sm:mb-6 md:mb-8">
-          <div>
-            <Heading
-              level={1}
-              id="hero-heading"
-              className="hero-title text-center"
-            >
-              Hospital Management Software for <br className="hidden sm:inline" />
-              <span className="italic block mt-1 sm:mt-2 text-brand-charcoal">
-                Smarter Healthcare Operations
-              </span>
-            </Heading>
-          </div>
+          <Heading
+            level={1}
+            id="hero-heading"
+            className="hero-title text-center"
+          >
+            Hospital Management Software for <br className="hidden sm:inline" />
+            <span className="italic block mt-1 sm:mt-2 text-brand-charcoal">
+              Smarter Healthcare Operations
+            </span>
+          </Heading>
 
           {/* Subheading description */}
           <div
@@ -93,6 +89,8 @@ export default function Hero() {
                 media="(max-width: 767px)"
                 srcSet={`${hero4x3_480} 480w, ${hero4x3_600} 600w, ${hero4x3_768} 768w`}
                 sizes="92vw"
+                width={768}
+                height={576}
                 type="image/webp"
               />
               <img
@@ -105,7 +103,7 @@ export default function Hero() {
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="eager"
                 fetchPriority="high"
-                decoding="async"
+                decoding="sync"
               />
             </picture>
             <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"></div>
