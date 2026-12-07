@@ -88,7 +88,7 @@ function buildLcpImagePreloads(
     const hms900 = findAssetPath(assets, 'hms_hero_4x3_900-');
     if (hms480 && hms768 && hms900) {
       return [
-        `<link rel="preload" as="image" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 640px) 94vw, (max-width: 1024px) 90vw, 896px" fetchpriority="high">`,
+        `<link rel="preload" as="image" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 1280px) 92vw, 1152px" fetchpriority="high">`,
       ];
     }
   }
