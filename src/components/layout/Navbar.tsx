@@ -19,7 +19,7 @@ export function Logo({ id = 'nav-logo' }: { id?: string }) {
         height={37}
         className="h-8 sm:h-9 md:h-10 lg:h-11 w-auto object-contain max-h-11 select-none transition-all duration-300"
         decoding="async"
-        referrerPolicy="no-referrer"
+        fetchPriority="low"
       />
     </div>
   );

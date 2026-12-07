@@ -63,19 +63,20 @@ function buildLcpImagePreloads(
 
   if (url === '/') {
     const mobile480 = findAssetPath(assets, 'hero_image-4x3-480-');
+    const mobile600 = findAssetPath(assets, 'hero_image-4x3-600-');
     const mobile768 = findAssetPath(assets, 'hero_image-4x3-768-');
     const desktop960 = findAssetPath(assets, 'hero_image-16x10-960-');
     const desktop1200 = findAssetPath(assets, 'hero_image-16x10-1200-');
     const links: string[] = [];
 
-    if (mobile480 && mobile768) {
+    if (mobile480 && mobile600 && mobile768) {
       links.push(
-        `<link rel="preload" as="image" type="image/webp" media="(max-width: 767px)" imagesrcset="${mobile480} 480w, ${mobile768} 768w" imagesizes="94vw" fetchpriority="high">`
+        `<link rel="preload" as="image" media="(max-width: 767px)" imagesrcset="${mobile480} 480w, ${mobile600} 600w, ${mobile768} 768w" imagesizes="92vw" fetchpriority="high">`
       );
     }
     if (desktop960 && desktop1200) {
       links.push(
-        `<link rel="preload" as="image" type="image/webp" media="(min-width: 768px)" imagesrcset="${desktop960} 960w, ${desktop1200} 1200w" imagesizes="(max-width: 1280px) 92vw, 1152px" fetchpriority="high">`
+        `<link rel="preload" as="image" media="(min-width: 768px)" imagesrcset="${desktop960} 960w, ${desktop1200} 1200w" imagesizes="(max-width: 1280px) 92vw, 1152px" fetchpriority="high">`
       );
     }
     return links;
@@ -87,7 +88,7 @@ function buildLcpImagePreloads(
     const hms900 = findAssetPath(assets, 'hms_hero_4x3_900-');
     if (hms480 && hms768 && hms900) {
       return [
-        `<link rel="preload" as="image" type="image/webp" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 640px) 94vw, (max-width: 1024px) 90vw, 896px" fetchpriority="high">`,
+        `<link rel="preload" as="image" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 640px) 94vw, (max-width: 1024px) 90vw, 896px" fetchpriority="high">`,
       ];
     }
   }

@@ -161,7 +161,6 @@ export default function HospitalManagementSoftware() {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                referrerPolicy="no-referrer"
               />
             </picture>
             <div

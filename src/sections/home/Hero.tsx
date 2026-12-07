@@ -9,6 +9,8 @@ import { Button } from '../../components/ui/Button';
 // @ts-expect-error - image asset type declaration may be missing
 import hero4x3_480 from '../../assets/images/hero_image-4x3-480.webp';
 // @ts-expect-error - image asset type declaration may be missing
+import hero4x3_600 from '../../assets/images/hero_image-4x3-600.webp';
+// @ts-expect-error - image asset type declaration may be missing
 import hero4x3_768 from '../../assets/images/hero_image-4x3-768.webp';
 // @ts-expect-error - image asset type declaration may be missing
 import hero16x10_960 from '../../assets/images/hero_image-16x10-960.webp';
@@ -89,8 +91,8 @@ export default function Hero() {
             <picture className="block w-full h-full">
               <source
                 media="(max-width: 767px)"
-                srcSet={`${hero4x3_480} 480w, ${hero4x3_768} 768w`}
-                sizes="94vw"
+                srcSet={`${hero4x3_480} 480w, ${hero4x3_600} 600w, ${hero4x3_768} 768w`}
+                sizes="92vw"
                 type="image/webp"
               />
               <img
@@ -103,8 +105,7 @@ export default function Hero() {
                 className="absolute inset-0 w-full h-full object-cover"
                 loading="eager"
                 fetchPriority="high"
-                decoding="sync"
-                referrerPolicy="no-referrer"
+                decoding="async"
               />
             </picture>
             <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"></div>
