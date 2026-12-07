@@ -57,11 +57,16 @@ export default function Navbar() {
     const win = window as Window & {
       __hmHydrated?: boolean;
       __hmPendingMobileMenu?: boolean;
+      __hmPendingModulesMenu?: boolean;
     };
     win.__hmHydrated = true;
     if (win.__hmPendingMobileMenu) {
       win.__hmPendingMobileMenu = false;
       setIsOpen(true);
+    }
+    if (win.__hmPendingModulesMenu) {
+      win.__hmPendingModulesMenu = false;
+      setIsModulesOpen(true);
     }
   }, []);
 

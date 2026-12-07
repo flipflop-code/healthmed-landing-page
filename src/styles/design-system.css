@@ -197,12 +197,6 @@
     overflow-x: clip;
   }
 
-  #home ~ section,
-  #app-footer {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-
   /* Responsive Typography Scale: keeps exact Figma desktop sizes (>= 1024px) while scaling cleanly on tablet & mobile */
   @media (max-width: 1023px) {
     :root {
