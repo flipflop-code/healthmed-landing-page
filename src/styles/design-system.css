@@ -434,7 +434,7 @@
     @apply bg-transparent border border-brand-gray-500 py-3 px-6 sm:py-4 sm:px-8 inline-flex items-center justify-center rounded-lg transition-all duration-200 cursor-pointer select-none text-brand-charcoal hover:border-brand-gray-50 brand-text-2xl-medium;
   }
   .btn-link {
-    @apply bg-transparent text-brand-blue hover:text-brand-blue-hover gap-1.5 p-0 inline-flex items-center justify-center transition-all duration-200 cursor-pointer select-none brand-text-xl-medium;
+    @apply bg-transparent text-brand-blue-600 hover:text-brand-blue-700 gap-1.5 p-0 inline-flex items-center justify-center transition-all duration-200 cursor-pointer select-none brand-text-xl-medium;
   }
 
   /* Badges components mappings using standard approved design system tokens */

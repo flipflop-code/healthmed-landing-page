@@ -56,6 +56,7 @@ export default defineConfig(() => {
       sourcemap: false,
       rollupOptions: {
         output: {
+          experimentalMinChunkSize: 4500,
           manualChunks(id) {
             const normalized = id.replace(/\\/g, '/');
             if (normalized.includes('/node_modules/')) {

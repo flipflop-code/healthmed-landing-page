@@ -22,15 +22,11 @@
           s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-P3CMBBWR';
           document.head.appendChild(s);
         }
-        ['pointerdown','keydown','touchstart','scroll'].forEach(function(evt){
+        ['pointerdown','keydown','touchstart','mousemove','scroll'].forEach(function(evt){
           window.addEventListener(evt, loadGtm, { passive: true, once: true });
         });
         window.addEventListener('load', function(){
-          if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGtm, { timeout: 3500 });
-          } else {
-            window.setTimeout(loadGtm, 3500);
-          }
+          window.setTimeout(loadGtm, 7500);
         }, { once: true });
       })();
     </script>
@@ -64,11 +60,6 @@
     <!-- Performance: Preconnect & Non-Blocking Google Fonts and Hero Assets -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
-    />
     <link
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"

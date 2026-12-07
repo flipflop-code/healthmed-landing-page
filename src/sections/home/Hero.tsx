@@ -23,7 +23,7 @@ export default function Hero() {
         {/* Upper Accent Label */}
         <div className="flex justify-center mb-3 sm:mb-6">
           <div
-            className="brand-text-3xl text-brand-blue text-center"
+            className="brand-text-3xl text-brand-blue-600 text-center"
             id="hero-badge"
           >
             Integrated Healthcare Software

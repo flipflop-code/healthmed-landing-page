@@ -4,7 +4,6 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import * as m from 'motion/react-m';
 import { Badge } from '../../components/ui/Badge';
 import { customerStoriesData } from '../../data/customerStories';
 
@@ -46,13 +45,18 @@ export default function CustomerStories() {
     setActiveIndex((prev) => (prev + 1) % totalStories);
   };
 
-  const handleDragEnd = (event: any, info: any) => {
-    const threshold = 50;
-    if (info.offset.x < -threshold) {
-      handleNext();
-    } else if (info.offset.x > threshold) {
-      handlePrev();
-    }
+  const [dragStartX, setDragStartX] = useState<number | null>(null);
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    setDragStartX(e.clientX);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (dragStartX === null) return;
+    const dx = e.clientX - dragStartX;
+    setDragStartX(null);
+    if (dx < -50) handleNext();
+    else if (dx > 50) handlePrev();
   };
 
   // Maps logoTypes to corporate identity headers with active/inactive mode support
@@ -251,7 +255,7 @@ export default function CustomerStories() {
               const isActive = diff === 0;
 
               return (
-                <m.div
+                <div
                   key={story.id}
                   className={`absolute top-1/2 w-[calc(100%-24px)] sm:w-[480px] lg:w-[560px] h-[420px] sm:h-[546px] rounded-[16px] p-4 sm:p-[24px] flex flex-col justify-between gap-4 sm:gap-[32px] cursor-grab active:cursor-grabbing transition-all duration-300 ease-out ${
                     isActive 
@@ -267,24 +271,8 @@ export default function CustomerStories() {
                     zIndex: position.zIndex,
                     pointerEvents: position.pointerEvents,
                   }}
-                  initial={false}
-                  animate={{
-                    left: position.left,
-                    x: position.x,
-                    y: '-50%',
-                    scale: position.scale,
-                    opacity: position.opacity,
-                    zIndex: position.zIndex,
-                  }}
-                  transition={{
-                    type: 'spring',
-                    stiffness: 260,
-                    damping: 26,
-                  }}
-                  drag={isActive ? 'x' : false}
-                  dragConstraints={{ left: 0, right: 0 }}
-                  dragElastic={0.35}
-                  onDragEnd={isActive ? handleDragEnd : undefined}
+                  onPointerDown={isActive ? handlePointerDown : undefined}
+                  onPointerUp={isActive ? handlePointerUp : undefined}
                   onClick={() => !isActive && setActiveIndex(i)}
                   aria-hidden={!isActive}
                   id={`customer-story-card-${story.id}`}
@@ -312,7 +300,7 @@ export default function CustomerStories() {
                     ))}
                   </div>
 
-                </m.div>
+                </div>
               );
             })}
 

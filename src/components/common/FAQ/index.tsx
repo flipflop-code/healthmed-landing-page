@@ -4,8 +4,6 @@
  */
 
 import React, { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
-import * as m from 'motion/react-m';
 import { Plus, Minus } from 'lucide-react';
 import { Badge } from '../../ui/Badge';
 import { Heading } from '../../ui/Heading';
@@ -172,37 +170,27 @@ export const FAQ: React.FC<FAQProps> = ({
 
                 {/* Smooth Accordion Body transition */}
                 {alwaysRenderAnswers ? (
-                  <m.div
-                    initial={false}
-                    animate={{
-                      height: isOpen ? 'auto' : 0,
-                      opacity: isOpen ? 1 : 0,
-                    }}
-                    transition={{ duration: 0.25, ease: 'easeInOut' }}
-                    className="overflow-hidden"
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-250 ease-in-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                     aria-hidden={!isOpen}
                     id={`faq-body-${idx}`}
                   >
-                    <div className={answerClassName}>
-                      {faq.answer}
+                    <div className="overflow-hidden">
+                      <div className={answerClassName}>
+                        {faq.answer}
+                      </div>
                     </div>
-                  </m.div>
+                  </div>
                 ) : (
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <m.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: 'easeInOut' }}
-                        id={`faq-body-${idx}`}
-                      >
-                        <div className={answerClassName}>
-                          {faq.answer}
-                        </div>
-                      </m.div>
-                    )}
-                  </AnimatePresence>
+                  isOpen && (
+                    <div id={`faq-body-${idx}`} className="transition-opacity duration-200">
+                      <div className={answerClassName}>
+                        {faq.answer}
+                      </div>
+                    </div>
+                  )
                 )}
               </div>
             );

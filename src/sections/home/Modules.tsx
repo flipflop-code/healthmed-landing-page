@@ -4,7 +4,6 @@
  */
 
 import React, { useState, useRef, useEffect } from 'react';
-import * as m from 'motion/react-m';
 import {
   ArrowRight,
   Hospital,
@@ -223,22 +222,18 @@ export default function Modules() {
                   }`}
                 >
                   {/* Active bottom radial gradient glow with reduced height */}
-                  {isActive && (
-                    <m.div
-                      layoutId="activeTabGlow"
-                      className="absolute bottom-0 left-0 right-0 h-[32px] pointer-events-none [background:radial-gradient(100%_100%_at_50%_100%,rgba(34,113,232,0.20)_0%,rgba(247,246,243,0)_100%)]"
-                      transition={{ type: 'tween', duration: 0.2 }}
-                    />
-                  )}
+                  <div
+                    className={`absolute bottom-0 left-0 right-0 h-[32px] pointer-events-none transition-opacity duration-200 [background:radial-gradient(100%_100%_at_50%_100%,rgba(34,113,232,0.20)_0%,rgba(247,246,243,0)_100%)] ${
+                      isActive ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
 
                   {/* Active bottom line (3px #2271E8) */}
-                  {isActive && (
-                    <m.div 
-                      layoutId="activeTabUnderline" 
-                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#2271E8] z-10 pointer-events-none" 
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
+                  <div
+                    className={`absolute bottom-0 left-0 right-0 h-[3px] bg-[#2271E8] z-10 pointer-events-none transition-transform duration-200 origin-center ${
+                      isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                    }`}
+                  />
 
                   {tab.tabTitle}
                 </button>
@@ -253,12 +248,9 @@ export default function Modules() {
             role="tabpanel"
             aria-labelledby={`tab-${activeTab.id}`}
           >
-            <m.div
-              key={activeTab.id} 
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-[var(--space-xl-2xl)] lg:gap-[var(--spacing-4xl)] items-center"
+            <div
+              key={activeTab.id}
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-[var(--space-xl-2xl)] lg:gap-[var(--spacing-4xl)] items-center transition-opacity duration-300"
             >
               {/* Left Column: Content */}
               <div className="lg:col-span-6 flex flex-col justify-between h-full" id="modules-card-left">
@@ -330,7 +322,7 @@ export default function Modules() {
                   />
               </div>
               </div>
-            </m.div>
+            </div>
           </div>
 
         </div>

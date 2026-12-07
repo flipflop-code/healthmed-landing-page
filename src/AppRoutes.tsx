@@ -5,12 +5,8 @@
 
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import { MotionConfig, LazyMotion } from 'motion/react';
 import WhatsAppFloat from './components/common/WhatsAppFloat';
 import ScrollToTop from './components/common/ScrollToTop';
-
-const loadMotionFeatures = () =>
-  import('./utils/motionFeatures').then((mod) => mod.default);
 
 const LazyHome = lazy(() => import('./pages/Home'));
 const LazyContact = lazy(() => import('./pages/Contact'));
@@ -55,30 +51,28 @@ export default function AppRoutes({ initialPages }: AppRoutesProps = {}) {
   const NotFoundPage = initialPages?.NotFound ?? LazyNotFound;
 
   return (
-    <LazyMotion features={loadMotionFeatures}>
-      <MotionConfig reducedMotion="user">
-        <ScrollToTop />
-        <div id="app-root">
-          <Suspense fallback={<RouteLoadingFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/insights" element={<InsightsPage />} />
-              <Route path="/insights/:slug" element={<BlogDetailsPage />} />
-              <Route path="/blog" element={<InsightsPage />} />
-              <Route path="/blog/:slug" element={<BlogDetailsPage />} />
-              <Route
-                path="/hospital-management-software"
-                element={<HospitalManagementSoftwarePage />}
-              />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
+    <>
+      <ScrollToTop />
+      <div id="app-root">
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/insights/:slug" element={<BlogDetailsPage />} />
+            <Route path="/blog" element={<InsightsPage />} />
+            <Route path="/blog/:slug" element={<BlogDetailsPage />} />
+            <Route
+              path="/hospital-management-software"
+              element={<HospitalManagementSoftwarePage />}
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
 
-          {/* Global floating components */}
-          <WhatsAppFloat />
-        </div>
-      </MotionConfig>
-    </LazyMotion>
+        {/* Global floating components */}
+        <WhatsAppFloat />
+      </div>
+    </>
   );
 }

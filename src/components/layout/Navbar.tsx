@@ -5,8 +5,6 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
-import * as m from 'motion/react-m';
 import { useLocation, Link } from 'react-router-dom';
 // @ts-expect-error - image asset type declaration may be missing
 import logoImg from '../../assets/images/logo.webp';
@@ -215,7 +213,7 @@ export default function Navbar() {
               to="/"
               className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
                 isHomeActive
-                  ? 'text-brand-blue-500'
+                  ? 'text-brand-blue-600'
                   : 'text-brand-gray-700 hover:text-brand-black'
               }`}
               id="nav-link-home"
@@ -228,7 +226,7 @@ export default function Navbar() {
               to="/#about"
               className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
                 isAboutActive
-                  ? 'text-brand-blue-500'
+                  ? 'text-brand-blue-600'
                   : 'text-brand-gray-700 hover:text-brand-black'
               }`}
               id="nav-link-about"
@@ -267,32 +265,26 @@ export default function Navbar() {
               <div className="absolute top-full left-1/2 -translate-x-1/2 w-full h-3 bg-transparent" />
 
               {/* Dropdown Menu Overlay */}
-              <AnimatePresence>
-                {isModulesOpen && (
-                  <m.div
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[560px] bg-white rounded-2xl border border-brand-gray-200/50 shadow-[0_12px_40px_rgba(0,0,0,0.08)] p-6 z-50 pointer-events-auto"
-                    id="nav-modules-dropdown-card"
-                  >
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-3" id="dropdown-modules-grid">
-                      {modules.map((item) => (
-                        <Link
-                          key={item.label}
-                          to={item.href}
-                          onClick={() => setIsModulesOpen(false)}
-                          className={`block brand-text-xl font-sans font-medium text-brand-charcoal hover:text-brand-blue-500 hover:bg-brand-gray-50/60 py-2.5 px-4 rounded-xl transition-all duration-200 cursor-pointer ${focusRingClass}`}
-                          id={`dropdown-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </m.div>
-                )}
-              </AnimatePresence>
+              {isModulesOpen && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[560px] bg-white rounded-2xl border border-brand-gray-200/50 shadow-[0_12px_40px_rgba(0,0,0,0.08)] p-6 z-50 pointer-events-auto transition-all duration-200"
+                  id="nav-modules-dropdown-card"
+                >
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3" id="dropdown-modules-grid">
+                    {modules.map((item) => (
+                      <Link
+                        key={item.label}
+                        to={item.href}
+                        onClick={() => setIsModulesOpen(false)}
+                        className={`block brand-text-xl font-sans font-medium text-brand-charcoal hover:text-brand-blue-600 hover:bg-brand-gray-50/60 py-2.5 px-4 rounded-xl transition-all duration-200 cursor-pointer ${focusRingClass}`}
+                        id={`dropdown-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Blog link */}
@@ -300,7 +292,7 @@ export default function Navbar() {
               to="/insights"
               className={`brand-text-xl font-sans font-medium transition-colors duration-200 rounded-md px-1 py-0.5 ${focusRingClass} ${
                 isInsightsPage
-                  ? 'text-brand-blue-500'
+                  ? 'text-brand-blue-600'
                   : 'text-brand-gray-700 hover:text-brand-black'
               }`}
               id="nav-link-blog"
@@ -333,17 +325,9 @@ export default function Navbar() {
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               id="nav-btn-mobile-toggle"
             >
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={isOpen ? 'close-icon' : 'menu-icon'}
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  {isOpen ? <X className="h-6 w-6" id="icon-close" /> : <Menu className="h-6 w-6" id="icon-menu" />}
-                </m.div>
-              </AnimatePresence>
+              <span className="transition-transform duration-150">
+                {isOpen ? <X className="h-6 w-6" id="icon-close" /> : <Menu className="h-6 w-6" id="icon-menu" />}
+              </span>
             </button>
           </div>
         </div>
@@ -351,168 +335,135 @@ export default function Navbar() {
       </header>
 
       {/* MOBILE FULL-SCREEN DRAWER (rendered outside sticky/backdrop-blur header so fixed positioning always anchors to the viewport) */}
-      <AnimatePresence>
-        {isOpen && (
-          <m.div
-            ref={mobileMenuRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed inset-0 z-[100] h-[100dvh] w-full bg-white md:hidden flex flex-col overscroll-contain"
-            id="mobile-menu"
-          >
-            {/* Header section in Mobile Menu to align with header height */}
-            <div className="h-16 md:h-20 border-b border-brand-gray-200/50 px-4 sm:px-6 flex items-center justify-between flex-shrink-0">
-              <Logo id="mobile-nav-logo" />
-              <button
-                ref={mobileCloseRef}
-                onClick={() => closeMobileMenu(true)}
-                type="button"
-                aria-label="Close navigation menu"
-                className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
-                id="nav-btn-mobile-overlay-close"
-              >
-                <m.div
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X className="h-6 w-6" />
-                </m.div>
-              </button>
-            </div>
-
-            {/* Menu options with sequential flow */}
-            <div
-              ref={mobileScrollContainerRef}
-              className="flex-1 flex flex-col justify-between px-6 sm:px-10 py-8 overflow-y-auto overscroll-contain"
+      {isOpen && (
+        <div
+          ref={mobileMenuRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-[100] h-[100dvh] w-full bg-white md:hidden flex flex-col overscroll-contain transition-opacity duration-200"
+          id="mobile-menu"
+        >
+          {/* Header section in Mobile Menu to align with header height */}
+          <div className="h-16 md:h-20 border-b border-brand-gray-200/50 px-4 sm:px-6 flex items-center justify-between flex-shrink-0">
+            <Logo id="mobile-nav-logo" />
+            <button
+              ref={mobileCloseRef}
+              onClick={() => closeMobileMenu(true)}
+              type="button"
+              aria-label="Close navigation menu"
+              className={`inline-flex items-center justify-center p-2 rounded-md text-brand-gray-700 hover:text-brand-black hover:bg-brand-gray-100 cursor-pointer ${focusRingClass}`}
+              id="nav-btn-mobile-overlay-close"
             >
-              <nav className="flex flex-col space-y-5" aria-label="Mobile navigation links">
-                
-                {/* Home link */}
-                <m.div
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05, duration: 0.3 }}
-                >
-                  <Link
-                    to="/"
-                    onClick={handleMobileLinkClick}
-                    className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
-                      isHomeActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                    }`}
-                    id="mobile-nav-link-home"
-                  >
-                    Home
-                  </Link>
-                </m.div>
+              <span className="transition-transform duration-200">
+                <X className="h-6 w-6" />
+              </span>
+            </button>
+          </div>
 
-                {/* About link */}
-                <m.div
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.1, duration: 0.3 }}
-                >
-                  <Link
-                    to="/#about"
-                    onClick={handleMobileLinkClick}
-                    className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
-                      isAboutActive ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                    }`}
-                    id="mobile-nav-link-about"
-                  >
-                    About
-                  </Link>
-                </m.div>
-
-                {/* Our Modules Accordion */}
-                <m.div
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15, duration: 0.3 }}
-                  className="flex flex-col"
-                >
-                  <button
-                    onClick={() => setIsMobileAccordionOpen(!isMobileAccordionOpen)}
-                    type="button"
-                    aria-expanded={isMobileAccordionOpen}
-                    aria-controls="mobile-accordion-content"
-                    className={`w-full flex items-center justify-between text-xl font-serif tracking-tight text-brand-gray-800 hover:text-brand-black py-1 rounded-md cursor-pointer ${focusRingClass}`}
-                    id="mobile-accordion-trigger"
-                  >
-                    <span>Our Modules</span>
-                    <ChevronDown className={`w-5 h-5 text-brand-gray-500 transition-transform duration-250 ${isMobileAccordionOpen ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isMobileAccordionOpen && (
-                      <m.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: 'easeInOut' }}
-                        className="overflow-hidden pl-4 flex flex-col space-y-3 pt-2.5 border-l border-brand-gray-200"
-                        id="mobile-accordion-content"
-                      >
-                        {modules.map((item) => (
-                          <Link
-                            key={item.label}
-                            to={item.href}
-                            onClick={handleMobileLinkClick}
-                            className={`brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-500 transition-colors block py-0.5 rounded-md ${focusRingClass}`}
-                            id={`mobile-accordion-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </m.div>
-                    )}
-                  </AnimatePresence>
-                </m.div>
-
-                {/* Blog link */}
-                <m.div
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2, duration: 0.3 }}
-                >
-                  <Link
-                    to="/insights"
-                    onClick={handleMobileLinkClick}
-                    className={`block py-1 rounded-md transition-colors text-xl font-serif tracking-tight ${focusRingClass} ${
-                      isInsightsPage ? 'text-brand-blue-500 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
-                    }`}
-                    id="mobile-nav-link-blog"
-                  >
-                    Blog
-                  </Link>
-                </m.div>
-              </nav>
-
-              {/* Book a Call Button Footer in Mobile Panel */}
-              <m.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.25, duration: 0.3 }}
-                className="pt-6 border-t border-brand-gray-100 flex flex-col"
-              >
+          {/* Menu options with sequential flow */}
+          <div
+            ref={mobileScrollContainerRef}
+            className="flex-1 flex flex-col justify-between px-6 sm:px-10 py-8 overflow-y-auto overscroll-contain"
+          >
+            <nav className="flex flex-col space-y-5" aria-label="Mobile navigation links">
+              {/* Home link */}
+              <div>
                 <Link
-                  to="/contact?inquiry=demo"
+                  to="/"
                   onClick={handleMobileLinkClick}
-                  className={`flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium ${focusRingClass}`}
-                  id="mobile-nav-btn-book"
+                  className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
+                    isHomeActive ? 'text-brand-blue-600 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
+                  }`}
+                  id="mobile-nav-link-home"
                 >
-                  Book a Call
+                  Home
                 </Link>
-              </m.div>
+              </div>
+
+              {/* About link */}
+              <div>
+                <Link
+                  to="/#about"
+                  onClick={handleMobileLinkClick}
+                  className={`text-xl font-serif tracking-tight block py-1 rounded-md transition-colors ${focusRingClass} ${
+                    isAboutActive ? 'text-brand-blue-600 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
+                  }`}
+                  id="mobile-nav-link-about"
+                >
+                  About
+                </Link>
+              </div>
+
+              {/* Our Modules Accordion */}
+              <div className="flex flex-col">
+                <button
+                  onClick={() => setIsMobileAccordionOpen(!isMobileAccordionOpen)}
+                  type="button"
+                  aria-expanded={isMobileAccordionOpen}
+                  aria-controls="mobile-accordion-content"
+                  className={`w-full flex items-center justify-between text-xl font-serif tracking-tight text-brand-gray-800 hover:text-brand-black py-1 rounded-md cursor-pointer ${focusRingClass}`}
+                  id="mobile-accordion-trigger"
+                >
+                  <span>Our Modules</span>
+                  <ChevronDown className={`w-5 h-5 text-brand-gray-500 transition-transform duration-250 ${isMobileAccordionOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <div
+                  id="mobile-accordion-content"
+                  aria-hidden={!isMobileAccordionOpen}
+                  className={`grid transition-[grid-template-rows,opacity] duration-250 ease-in-out ${
+                    isMobileAccordionOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pl-4 flex flex-col space-y-3 pt-2.5 border-l border-brand-gray-200">
+                      {modules.map((item) => (
+                        <Link
+                          key={item.label}
+                          to={item.href}
+                          onClick={handleMobileLinkClick}
+                          tabIndex={isMobileAccordionOpen ? 0 : -1}
+                          className={`brand-text-xl font-sans text-brand-gray-600 hover:text-brand-blue-600 transition-colors block py-0.5 rounded-md ${focusRingClass}`}
+                          id={`mobile-accordion-item-${item.label.toLowerCase().replace(/[^a-z0-9]/g, '-')}`}
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Blog link */}
+              <div>
+                <Link
+                  to="/insights"
+                  onClick={handleMobileLinkClick}
+                  className={`block py-1 rounded-md transition-colors text-xl font-serif tracking-tight ${focusRingClass} ${
+                    isInsightsPage ? 'text-brand-blue-600 font-semibold' : 'text-brand-gray-800 hover:text-brand-black'
+                  }`}
+                  id="mobile-nav-link-blog"
+                >
+                  Blog
+                </Link>
+              </div>
+            </nav>
+
+            {/* Book a Call Button Footer in Mobile Panel */}
+            <div className="pt-6 border-t border-brand-gray-100 flex flex-col">
+              <Link
+                to="/contact?inquiry=demo"
+                onClick={handleMobileLinkClick}
+                className={`flex items-center justify-center w-full px-6 py-3.5 bg-brand-black hover:bg-brand-gray-800 text-white rounded-lg shadow-sm transition-all duration-200 cursor-pointer brand-text-xl-medium ${focusRingClass}`}
+                id="mobile-nav-btn-book"
+              >
+                Book a Call
+              </Link>
             </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </>
   );
 }
