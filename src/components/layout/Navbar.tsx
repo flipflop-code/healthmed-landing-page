@@ -53,6 +53,18 @@ export default function Navbar() {
     closeMobileMenu(false);
   }, [closeMobileMenu]);
 
+  useEffect(() => {
+    const win = window as Window & {
+      __hmHydrated?: boolean;
+      __hmPendingMobileMenu?: boolean;
+    };
+    win.__hmHydrated = true;
+    if (win.__hmPendingMobileMenu) {
+      win.__hmPendingMobileMenu = false;
+      setIsOpen(true);
+    }
+  }, []);
+
   // Lock viewport scrolling in place and manage dialog Escape / focus trap when mobile menu is open
   useEffect(() => {
     if (!isOpen) return;

@@ -104,7 +104,7 @@ function injectRoutePreloads(
 
   let nextHtml = html;
 
-  // Inject Hero LCP image preloads right after viewport meta (before inline CSS & modulepreloads)
+  // Inject Hero LCP image preloads right after viewport meta (before inline CSS)
   const lcpPreloads = buildLcpImagePreloads(manifest, url);
   if (lcpPreloads.length > 0) {
     // Remove React's secondary navbar logo preload so the Hero LCP image holds top image priority
@@ -118,19 +118,41 @@ function injectRoutePreloads(
     );
   }
 
-  const entryKey = getRouteEntryKey(url);
-  const files = collectPreloadFiles(manifest, entryKey);
-  const tags: string[] = [];
+  // Extract Vite's entry module script & head modulepreloads so JS does not compete with LCP or block the critical path
+  let entryScriptSrc: string | null = null;
+  const extractedPreloads: string[] = [];
 
-  for (const href of files) {
-    if (nextHtml.includes(`href="${href}"`) || nextHtml.includes(`src="${href}"`)) {
-      continue;
+  nextHtml = nextHtml.replace(
+    /\s*<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)["'][^>]*><\/script>/gi,
+    (_fullMatch, src: string) => {
+      if (!entryScriptSrc) {
+        entryScriptSrc = src;
+      }
+      return '';
     }
-    tags.push(`<link rel="modulepreload" crossorigin href="${href}">`);
+  );
+
+  nextHtml = nextHtml.replace(
+    /\s*<link\b[^>]*rel=["']modulepreload["'][^>]*href=["']([^"']+)["'][^>]*\/?>/gi,
+    (_fullMatch, href: string) => {
+      extractedPreloads.push(href);
+      return '';
+    }
+  );
+
+  const entryKey = getRouteEntryKey(url);
+  const routePreloads = collectPreloadFiles(manifest, entryKey);
+  const allPreloads = Array.from(new Set([...extractedPreloads, ...routePreloads])).filter(
+    (href) => href !== entryScriptSrc
+  );
+
+  if (!entryScriptSrc) {
+    return nextHtml;
   }
 
-  if (tags.length === 0) return nextHtml;
-  return nextHtml.replace('</head>', () => `    ${tags.join('\n    ')}\n  </head>`);
+  const loaderScript = `<script>(function(){var b=false,p=${JSON.stringify(allPreloads)},e=${JSON.stringify(entryScriptSrc)};function boot(){if(b)return;b=true;['pointerdown','keydown','touchstart','scroll'].forEach(function(t){window.removeEventListener(t,boot);});for(var i=0;i<p.length;i++){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=p[i];document.head.appendChild(l);}var s=document.createElement('script');s.type='module';s.crossOrigin='';s.src=e;document.head.appendChild(s);}document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#nav-btn-mobile-toggle');if(t&&!window.__hmHydrated){window.__hmPendingMobileMenu=true;boot();}},true);['pointerdown','keydown','touchstart','scroll'].forEach(function(t){window.addEventListener(t,boot,{passive:true,once:true});});var h=document.querySelector('header');if(h){h.addEventListener('pointerover',boot,{passive:true,once:true});}function afterLcp(){requestAnimationFrame(function(){window.setTimeout(boot,80);});}if(document.readyState==='complete'){afterLcp();}else{window.addEventListener('load',afterLcp,{once:true});}})();</script>`;
+
+  return nextHtml.replace('</body>', () => `${loaderScript}</body>`);
 }
 
 async function prerender() {
