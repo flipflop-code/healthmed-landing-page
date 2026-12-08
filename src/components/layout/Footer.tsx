@@ -75,6 +75,16 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/sitemap.xml"
+                  aria-label="XML Sitemap for HealthMed Technologies website"
+                  className="brand-text-xl text-[var(--color-brand-gray-300)] no-underline transition-colors duration-[var(--transition-duration-default)] inline-block hover:text-[var(--color-brand-white)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-white)] rounded-[var(--radius-sm)]"
+                  id="footer-link-xml-sitemap"
+                >
+                  XML Sitemap
+                </a>
+              </li>
             </ul>
           </div>
 
