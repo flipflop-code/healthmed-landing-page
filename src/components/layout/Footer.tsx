@@ -82,7 +82,7 @@ export default function Footer() {
                   className="brand-text-xl text-[var(--color-brand-gray-300)] no-underline transition-colors duration-[var(--transition-duration-default)] inline-block hover:text-[var(--color-brand-white)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-white)] rounded-[var(--radius-sm)]"
                   id="footer-link-xml-sitemap"
                 >
-                  XML Sitemap
+                  Sitemap
                 </a>
               </li>
             </ul>
@@ -150,7 +150,7 @@ export default function Footer() {
       {/* Legal bar */}
       <div className="w-full max-w-[var(--container-max-width)] mx-auto px-[var(--space-md)] sm:px-[var(--space-lg)] md:px-[var(--space-xl)] py-[var(--space-lg)] text-center flex justify-center items-center">
         <p className="brand-text-xl text-[var(--color-brand-gray-300)]" id="footer-copyright">
-          © 2016–{currentYear} Healthmed Technologies India Pvt Ltd. All rights reserved
+          © {currentYear} Healthmed Technologies India Pvt Ltd. All rights reserved
         </p>
       </div>
     </footer>
