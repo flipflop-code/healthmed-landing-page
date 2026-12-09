@@ -45,7 +45,7 @@ export default function Products() {
       imageBase: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&fm=webp',
       imageAlt: 'Laboratory management software dashboard',
       ctaLabel: 'Explore Laboratory Management Software',
-      href: '/contact?inquiry=demo&product=lab',
+      href: '/lab-management-software',
     },
     {
       id: 'emr',

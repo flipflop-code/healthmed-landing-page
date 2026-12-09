@@ -40,6 +40,8 @@ export default function ProductModulesGrid({
   subtitle,
   items,
 }: ProductModulesGridProps) {
+  const hasSingleTrailingDesktopItem = items.length % 3 === 1;
+
   return (
     <section
       className="w-full py-12 sm:py-16 md:py-28 px-4 sm:px-6 lg:px-8 bg-[var(--color-brand-white)] border-b border-[var(--color-border)]"
@@ -74,11 +76,15 @@ export default function ProductModulesGrid({
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--color-border)]"
           id={gridId}
         >
-          {items.map((item) => (
+          {items.map((item, idx) => (
             <article
               key={item.id}
               id={`${cardIdPrefix}-${item.id}`}
-              className="border-r border-b border-[var(--color-border)] bg-[var(--color-brand-white)] p-6 sm:p-[var(--space-xl)] flex flex-col justify-between transition-colors duration-200 hover:bg-[var(--brand-bg-cream)]"
+              className={`border-r border-b border-[var(--color-border)] bg-[var(--color-brand-white)] p-6 sm:p-[var(--space-xl)] flex flex-col justify-between transition-colors duration-200 hover:bg-[var(--brand-bg-cream)] ${
+                hasSingleTrailingDesktopItem && idx === items.length - 1
+                  ? 'lg:col-span-3'
+                  : ''
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-5">

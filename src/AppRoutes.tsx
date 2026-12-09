@@ -18,6 +18,9 @@ const LazyHospitalManagementSoftware = lazy(
 const LazyClinicalManagementSoftware = lazy(
   () => import('./pages/ClinicalManagementSoftware')
 );
+const LazyLabManagementSoftware = lazy(
+  () => import('./pages/LabManagementSoftware')
+);
 const LazyNotFound = lazy(() => import('./pages/NotFound'));
 
 export interface RoutePageMap {
@@ -27,6 +30,7 @@ export interface RoutePageMap {
   BlogDetails: React.ComponentType;
   HospitalManagementSoftware: React.ComponentType;
   ClinicalManagementSoftware: React.ComponentType;
+  LabManagementSoftware: React.ComponentType;
   NotFound: React.ComponentType;
 }
 
@@ -54,6 +58,8 @@ export default function AppRoutes({ initialPages }: AppRoutesProps = {}) {
     initialPages?.HospitalManagementSoftware ?? LazyHospitalManagementSoftware;
   const ClinicalManagementSoftwarePage =
     initialPages?.ClinicalManagementSoftware ?? LazyClinicalManagementSoftware;
+  const LabManagementSoftwarePage =
+    initialPages?.LabManagementSoftware ?? LazyLabManagementSoftware;
   const NotFoundPage = initialPages?.NotFound ?? LazyNotFound;
 
   return (
@@ -75,6 +81,10 @@ export default function AppRoutes({ initialPages }: AppRoutesProps = {}) {
             <Route
               path="/clinical-management-software"
               element={<ClinicalManagementSoftwarePage />}
+            />
+            <Route
+              path="/lab-management-software"
+              element={<LabManagementSoftwarePage />}
             />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

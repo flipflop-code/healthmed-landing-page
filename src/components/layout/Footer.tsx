@@ -19,7 +19,7 @@ export default function Footer() {
 
   const modulesLinks = [
     { label: 'Clinical Operations', href: '/clinical-management-software' },
-    { label: 'Diagnostics', href: '/#product-lab' },
+    { label: 'Diagnostics', href: '/lab-management-software' },
     { label: 'Pharmacy & Inventory', href: '/#features' },
     { label: 'Revenue & Finance', href: '/#features' },
     { label: 'Hospital Operations', href: '/hospital-management-software' },

@@ -33,6 +33,11 @@ export default function NotFound() {
       to: '/clinical-management-software',
     },
     {
+      title: 'Lab Management Software',
+      description: 'Sample tracking, diagnostic workflows, automated reporting, and lab billing.',
+      to: '/lab-management-software',
+    },
+    {
       title: 'Core Modules',
       description: 'Patient care, hospital operations, billing & insights.',
       to: '/#solutions',

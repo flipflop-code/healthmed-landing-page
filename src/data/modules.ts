@@ -81,7 +81,7 @@ export const modulesData: ModuleData[] = [
     description:
       'Manage laboratory workflows, test requests, sample tracking, test processing, report generation and diagnostic operations through a centralised system.',
     actions: [
-      { label: 'Explore Laboratory Management Software', href: '#product-lab' },
+      { label: 'Explore Laboratory Management Software', href: '/lab-management-software' },
       { label: 'Request a Lab Software Demo', href: '/contact?inquiry=demo&product=lab' },
     ],
     image: platformInsightsImg,

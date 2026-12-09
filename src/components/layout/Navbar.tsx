@@ -194,7 +194,7 @@ export default function Navbar() {
   const modules = [
     { label: 'Clinical Operations', href: '/clinical-management-software' },
     { label: 'Hospital Operations', href: '/hospital-management-software' },
-    { label: 'Diagnostics', href: '/#product-lab' },
+    { label: 'Diagnostics', href: '/lab-management-software' },
     { label: 'Workforce Management', href: '/#products' },
     { label: 'Pharmacy & Inventory', href: '/#features' },
     { label: 'Analytics & Quality', href: '/#features' },

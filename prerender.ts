@@ -14,6 +14,7 @@ function getRouteEntryKey(url: string): string {
   if (url === '/insights' || url === '/blog') return 'src/pages/Insights.tsx';
   if (url === '/hospital-management-software') return 'src/pages/HospitalManagementSoftware.tsx';
   if (url === '/clinical-management-software') return 'src/pages/ClinicalManagementSoftware.tsx';
+  if (url === '/lab-management-software') return 'src/pages/LabManagementSoftware.tsx';
   if (/^\/(?:insights|blog)\/[^/]+$/.test(url)) return 'src/pages/BlogDetails.tsx';
   return 'src/pages/NotFound.tsx';
 }
@@ -101,6 +102,17 @@ function buildLcpImagePreloads(
     if (cms480 && cms768 && cms1024) {
       return [
         `<link rel="preload" as="image" imagesrcset="${cms480} 480w, ${cms768} 768w, ${cms1024} 1024w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">`,
+      ];
+    }
+  }
+
+  if (url === '/lab-management-software') {
+    const lab480 = findAssetPath(assets, 'lab_hero_4x3_480-');
+    const lab768 = findAssetPath(assets, 'lab_hero_4x3_768-');
+    const lab1024 = findAssetPath(assets, 'lab_hero_4x3_1024-');
+    if (lab480 && lab768 && lab1024) {
+      return [
+        `<link rel="preload" as="image" imagesrcset="${lab480} 480w, ${lab768} 768w, ${lab1024} 1024w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">`,
       ];
     }
   }
@@ -207,6 +219,7 @@ async function prerender() {
     '/blog',
     '/hospital-management-software',
     '/clinical-management-software',
+    '/lab-management-software',
   ];
 
   // Add all blog slugs

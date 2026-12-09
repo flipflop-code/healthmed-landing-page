@@ -306,7 +306,7 @@ export const clinicalBottomCTA = {
     },
     {
       label: 'Discover our Lab Management Software',
-      href: '/#product-lab',
+      href: '/lab-management-software',
     },
   ],
 };
