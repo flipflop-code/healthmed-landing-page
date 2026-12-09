@@ -28,6 +28,11 @@ export default function NotFound() {
       to: '/hospital-management-software',
     },
     {
+      title: 'Clinical Management Software',
+      description: 'EMR-enabled consultations, digital prescriptions, and clinical workflows.',
+      to: '/clinical-management-software',
+    },
+    {
       title: 'Core Modules',
       description: 'Patient care, hospital operations, billing & insights.',
       to: '/#solutions',

@@ -33,7 +33,7 @@ export default function Products() {
       imageBase: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&fm=webp',
       imageAlt: 'Clinic management software dashboard',
       ctaLabel: 'Explore Clinic Management Software',
-      href: '/contact?inquiry=demo&product=cms',
+      href: '/clinical-management-software',
     },
     {
       id: 'lab',

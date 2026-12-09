@@ -13,6 +13,7 @@ function getRouteEntryKey(url: string): string {
   if (url === '/contact') return 'src/pages/Contact.tsx';
   if (url === '/insights' || url === '/blog') return 'src/pages/Insights.tsx';
   if (url === '/hospital-management-software') return 'src/pages/HospitalManagementSoftware.tsx';
+  if (url === '/clinical-management-software') return 'src/pages/ClinicalManagementSoftware.tsx';
   if (/^\/(?:insights|blog)\/[^/]+$/.test(url)) return 'src/pages/BlogDetails.tsx';
   return 'src/pages/NotFound.tsx';
 }
@@ -194,6 +195,7 @@ async function prerender() {
     '/insights',
     '/blog',
     '/hospital-management-software',
+    '/clinical-management-software',
   ];
 
   // Add all blog slugs

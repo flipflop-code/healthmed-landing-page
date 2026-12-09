@@ -65,7 +65,7 @@ export const modulesData: ModuleData[] = [
     description:
       'Manage patient registrations, appointments, consultation records, prescriptions, billing and medical histories so doctors and clinic teams can focus more time on patient care.',
     actions: [
-      { label: 'Explore Clinic Management Software', href: '#product-cms' },
+      { label: 'Explore Clinic Management Software', href: '/clinical-management-software' },
       { label: 'Request a Clinic Software Demo', href: '/contact?inquiry=demo&product=cms' },
     ],
     image: patientCareImg,

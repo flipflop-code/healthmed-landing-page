@@ -1,10 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import compression from 'compression';
 import express from 'express';
 
-const isProduction = process.env.NODE_ENV === 'production';
-const PORT = 3000;
+const isBundledServer =
+  typeof __filename === 'string' && path.basename(__filename) === 'server.cjs';
+const isProduction = process.env.NODE_ENV === 'production' || isBundledServer;
+
+function resolvePort(): number {
+  const portFlagIndex = process.argv.indexOf('--port');
+  if (portFlagIndex !== -1) {
+    const cliPort = Number(process.argv[portFlagIndex + 1]);
+    if (Number.isInteger(cliPort) && cliPort > 0) {
+      return cliPort;
+    }
+  }
+
+  // Inside the AI Studio dev container, nginx occupies PORT (8080) and proxies to DEFAULT_APP_PORT (3000).
+  // In Cloud Run / standalone production (no NGINX_PORT), bind to process.env.PORT (e.g. 8080).
+  if (!isProduction || process.env.NGINX_PORT) {
+    return Number(process.env.DEFAULT_APP_PORT) || 3000;
+  }
+
+  return Number(process.env.PORT) || 3000;
+}
+
+const PORT = resolvePort();
 const app = express();
 
 // Remove Express fingerprint header in all environments
@@ -83,7 +105,14 @@ async function createServer() {
       })
     );
 
-    const clientDistPath = path.resolve(process.cwd(), 'dist');
+    const cwdDistPath = path.resolve(process.cwd(), 'dist');
+    const bundledDistPath =
+      typeof __dirname === 'string' ? path.resolve(__dirname) : cwdDistPath;
+    const clientDistPath = fs.existsSync(
+      path.resolve(cwdDistPath, 'server/entry-server.js')
+    )
+      ? cwdDistPath
+      : bundledDistPath;
     const distAssetsPrefix = path.resolve(clientDistPath, 'assets') + path.sep;
     const ssrTemplatePath = path.resolve(clientDistPath, '.ssr-template.html');
     const fallbackIndexPath = path.resolve(clientDistPath, 'index.html');
@@ -98,8 +127,8 @@ async function createServer() {
       );
     }
 
-    const serverBundlePath = path.resolve(process.cwd(), 'dist/server/entry-server.js');
-    prodServerModule = await import(serverBundlePath);
+    const serverBundlePath = path.resolve(clientDistPath, 'server/entry-server.js');
+    prodServerModule = await import(pathToFileURL(serverBundlePath).href);
 
     // 3. Static asset serving with route-directory redirects disabled & tiered Cache-Control policies
     app.use(

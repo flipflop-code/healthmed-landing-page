@@ -192,7 +192,7 @@ export default function Navbar() {
   const isAboutActive = isHomePage && activeHash === '#about';
 
   const modules = [
-    { label: 'Clinical Operations', href: '/#product-cms' },
+    { label: 'Clinical Operations', href: '/clinical-management-software' },
     { label: 'Hospital Operations', href: '/hospital-management-software' },
     { label: 'Diagnostics', href: '/#product-lab' },
     { label: 'Workforce Management', href: '/#products' },

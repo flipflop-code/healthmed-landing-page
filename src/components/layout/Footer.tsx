@@ -18,7 +18,7 @@ export default function Footer() {
   ];
 
   const modulesLinks = [
-    { label: 'Clinical Operations', href: '/#product-cms' },
+    { label: 'Clinical Operations', href: '/clinical-management-software' },
     { label: 'Diagnostics', href: '/#product-lab' },
     { label: 'Pharmacy & Inventory', href: '/#features' },
     { label: 'Revenue & Finance', href: '/#features' },

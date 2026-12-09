@@ -37,6 +37,11 @@ async function loadInitialPages(pathname: string): Promise<Partial<RoutePageMap>
     return { HospitalManagementSoftware: mod.default };
   }
 
+  if (normalized === '/clinical-management-software') {
+    const mod = await import('./pages/ClinicalManagementSoftware');
+    return { ClinicalManagementSoftware: mod.default };
+  }
+
   const mod = await import('./pages/NotFound');
   return { NotFound: mod.default };
 }
