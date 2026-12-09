@@ -89,7 +89,18 @@ function buildLcpImagePreloads(
     const hms900 = findAssetPath(assets, 'hms_hero_4x3_900-');
     if (hms480 && hms768 && hms900) {
       return [
-        `<link rel="preload" as="image" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 1280px) 92vw, 1152px" fetchpriority="high">`,
+        `<link rel="preload" as="image" imagesrcset="${hms480} 480w, ${hms768} 768w, ${hms900} 900w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">`,
+      ];
+    }
+  }
+
+  if (url === '/clinical-management-software') {
+    const cms480 = findAssetPath(assets, 'cms_hero_4x3_480-');
+    const cms768 = findAssetPath(assets, 'cms_hero_4x3_768-');
+    const cms1024 = findAssetPath(assets, 'cms_hero_4x3_1024-');
+    if (cms480 && cms768 && cms1024) {
+      return [
+        `<link rel="preload" as="image" imagesrcset="${cms480} 480w, ${cms768} 768w, ${cms1024} 1024w" imagesizes="(max-width: 1023px) 92vw, 600px" fetchpriority="high">`,
       ];
     }
   }

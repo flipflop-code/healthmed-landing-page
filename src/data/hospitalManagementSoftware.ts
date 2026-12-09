@@ -15,6 +15,7 @@ export type HMISFacilityIconName =
 
 export interface HMISSolutionItem {
   id: string;
+  number: string;
   title: string;
   description: string;
   iconName:
@@ -92,6 +93,7 @@ export const hospitalSolutionsSection = {
   items: [
     {
       id: 'patient-registration',
+      number: '01',
       title: 'Patient Registration and Management',
       description:
         'Simplify patient registration and maintain comprehensive patient profiles, demographic details, medical histories and visit records. Enable authorised staff to access relevant patient information when required.',
@@ -99,6 +101,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'opd-management',
+      number: '02',
       title: 'OPD Management',
       description:
         'Streamline outpatient department operations with appointment scheduling, doctor allocation, patient queues, consultation records and billing.',
@@ -106,6 +109,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'ipd-admission',
+      number: '03',
       title: 'IPD and Admission Management',
       description:
         'Manage inpatient admissions, bed allocation, ward management, transfers, discharge summaries and patient billing through a structured workflow.',
@@ -113,6 +117,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'hospital-billing',
+      number: '04',
       title: 'Hospital Billing and Financial Management',
       description:
         'Simplify billing processes for consultations, procedures, diagnostics, pharmacy and inpatient services. Improve billing visibility and manage payments efficiently.',
@@ -120,6 +125,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'pharmacy-management',
+      number: '05',
       title: 'Pharmacy Management',
       description:
         'Manage medicine inventory, purchase orders, stock movements, dispensing and expiry tracking. Maintain better control over pharmacy operations.',
@@ -127,6 +133,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'laboratory-management',
+      number: '06',
       title: 'Laboratory Management',
       description:
         'Connect laboratory workflows with hospital operations, from diagnostic test requests to report availability and billing.',
@@ -134,6 +141,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'inventory-store',
+      number: '07',
       title: 'Inventory and Store Management',
       description:
         'Monitor medical supplies, consumables, equipment and stock levels. Improve inventory visibility and streamline procurement.',
@@ -141,6 +149,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'doctor-staff',
+      number: '08',
       title: 'Doctor and Staff Management',
       description:
         'Manage doctor schedules, staff information, department assignments and operational responsibilities.',
@@ -148,6 +157,7 @@ export const hospitalSolutionsSection = {
     },
     {
       id: 'reports-analytics',
+      number: '09',
       title: 'Reports and Analytics',
       description:
         'Access operational reports and dashboards to monitor patient volumes, revenue, departmental performance and other important hospital metrics.',
@@ -276,6 +286,16 @@ export const hospitalBottomCTA = {
   paragraphs: [
     'Take the next step towards efficient hospital management with an integrated software platform.',
     'Request a personalised demo today and explore how our Hospital Management Software can support your hospital.',
+  ],
+  relatedLinks: [
+    {
+      label: 'Explore our Clinical Management Software',
+      href: '/clinical-management-software',
+    },
+    {
+      label: 'Discover our Lab Management Software',
+      href: '/#product-lab',
+    },
   ],
 };
 
