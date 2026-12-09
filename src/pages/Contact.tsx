@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { Mail, Phone, MapPin, ChevronsRight } from 'lucide-react';
@@ -12,7 +12,15 @@ import { Badge } from '../components/ui/Badge';
 import { useGsapScrollReveal } from '../hooks/useGsapAnimation';
 import { Heading } from '../components/ui/Heading';
 import { ProtectedEmailText, useProtectedEmail } from '../components/common/ProtectedEmail';
+import {
+  RecaptchaCheckbox,
+  RecaptchaCheckboxHandle,
+} from '../components/common/RecaptchaCheckbox';
 import { contactSEO } from '../data/routeMetadata';
+
+const RECAPTCHA_SITE_KEY = (
+  import.meta.env?.VITE_RECAPTCHA_SITE_KEY ?? ''
+).trim();
 
 export default function Contact() {
   const { href: emailHref, handleEmailClick } = useProtectedEmail();
@@ -23,6 +31,18 @@ export default function Contact() {
     message: ''
   });
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const recaptchaRef = useRef<RecaptchaCheckboxHandle>(null);
+  const submitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   // GSAP scroll reveal hooks for lower cards
 
@@ -43,12 +63,72 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleTokenChange = useCallback((token: string | null) => {
+    setRecaptchaToken(token);
+    if (token) {
+      setCaptchaError(null);
+    }
+  }, []);
+
+  const handleCaptchaExpired = useCallback(() => {
+    setRecaptchaToken(null);
+    setCaptchaError(
+      'Your reCAPTCHA verification has expired. Please verify again before submitting.'
+    );
+  }, []);
+
+  const handleCaptchaError = useCallback(() => {
+    setRecaptchaToken(null);
+    setCaptchaError(
+      'reCAPTCHA verification failed or could not be loaded. Please try again.'
+    );
+  }, []);
+
+  const handleReset = () => {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+    setFormData({
+      fullName: '',
+      email: '',
+      howHelp: '',
+      message: ''
+    });
+    setSubmitStatus('idle');
+    setCaptchaError(null);
+    recaptchaRef.current?.reset();
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.email) {
+    if (submitTimerRef.current !== null) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+
+    if (!formData.fullName.trim() || !formData.email.trim()) {
       setSubmitStatus('error');
       return;
     }
+
+    if (!RECAPTCHA_SITE_KEY) {
+      setSubmitStatus('idle');
+      setCaptchaError(
+        'Contact form submission is currently unavailable because reCAPTCHA is not configured.'
+      );
+      return;
+    }
+
+    if (!recaptchaToken) {
+      setSubmitStatus('idle');
+      setCaptchaError(
+        'Please complete the "I\'m not a robot" verification before submitting.'
+      );
+      return;
+    }
+
+    setCaptchaError(null);
     setSubmitStatus('success');
     setFormData({
       fullName: '',
@@ -56,8 +136,10 @@ export default function Contact() {
       howHelp: '',
       message: ''
     });
-    setTimeout(() => {
+    recaptchaRef.current?.reset();
+    submitTimerRef.current = window.setTimeout(() => {
       setSubmitStatus('idle');
+      submitTimerRef.current = null;
     }, 5000);
   };
 
@@ -193,7 +275,7 @@ export default function Contact() {
             id="contact-form-card"
             style={{ willChange: 'transform' }}
           >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-[var(--space-md)]" id="contact-inquiry-form">
+            <form onSubmit={handleSubmit} onReset={handleReset} className="flex flex-col gap-[var(--space-md)]" id="contact-inquiry-form">
               {/* Field 1: First Name */}
               <div className="flex flex-col gap-[var(--space-xs)]" id="form-group-name">
                 <label htmlFor="fullName" className="brand-text-xl-medium text-[var(--color-brand-black)]">
@@ -258,6 +340,26 @@ export default function Contact() {
                   onChange={handleChange}
                   className="w-full brand-text-xl text-[var(--color-brand-black)] py-[0.875rem] px-4 bg-[var(--color-brand-gray-50)] border border-[var(--color-border)] rounded-[var(--radius-xl)] focus:bg-[var(--color-brand-white)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/40 focus-visible:border-[var(--color-primary)] transition-all duration-200 resize-none h-[10rem]"
                 />
+              </div>
+
+              {/* Field 5: Google reCAPTCHA v2 Checkbox */}
+              <div className="flex flex-col gap-[var(--space-xs)]" id="form-group-recaptcha">
+                <RecaptchaCheckbox
+                  ref={recaptchaRef}
+                  siteKey={RECAPTCHA_SITE_KEY}
+                  onTokenChange={handleTokenChange}
+                  onExpired={handleCaptchaExpired}
+                  onError={handleCaptchaError}
+                />
+                {captchaError && (
+                  <div
+                    role="alert"
+                    className="brand-text-xl p-[var(--space-md)] bg-[#fef2f2] text-[#991b1b] border border-[#fecaca] rounded-[var(--radius-xl)]"
+                    id="msg-recaptcha-error"
+                  >
+                    {captchaError}
+                  </div>
+                )}
               </div>
 
               {/* Form submit handlers feed-back UI */}
