@@ -67,13 +67,14 @@ export const hospitalManagementSEO = {
 
 export const hospitalManagementHero = {
   badge: 'Hospital Management Software',
-  heading: 'Hospital Management Software to Streamline Hospital Operations',
+  headingPrefix: 'Hospital Management Software',
+  headingAccent: 'to Streamline Hospital Operations',
   tagline:
     'Simplify Hospital Operations. Improve Patient Care. Manage Everything in One Place.',
   paragraphs: [
     'Transform the way your hospital operates with our comprehensive Hospital Management Software, designed to streamline administrative, clinical and operational workflows.',
-    'Our integrated Hospital Management System helps hospitals manage patient registration, appointments, OPD, IPD, billing, pharmacy, laboratory, inventory and other essential hospital operations through a centralised platform.',
-    'Whether you operate a multi-speciality hospital, a single-speciality hospital or a growing healthcare facility, our Cloud Based Hospital Management Software helps improve operational efficiency, reduce manual work and provide better visibility across departments.',
+    'Our integrated Hospital Management System (HMIS) helps hospitals manage patient registration, appointments, OPD, IPD, billing, pharmacy, laboratory, inventory and other essential hospital operations through a centralised platform.',
+    'Whether you operate a multi-speciality hospital, a single-speciality hospital or a growing healthcare facility in India, our cloud-based Hospital Management Software helps improve operational efficiency, reduce manual work and provide better visibility across departments.',
   ],
   ctas: {
     demoLabel: 'Request a Free Demo',
@@ -136,7 +137,7 @@ export const hospitalSolutionsSection = {
       number: '06',
       title: 'Laboratory Management',
       description:
-        'Connect laboratory workflows with hospital operations, from diagnostic test requests to report availability and billing.',
+        'Connect laboratory workflows with hospital operations, from diagnostic test requests and sample coordination to report availability and inpatient or outpatient billing.',
       iconName: 'flask',
     },
     {
@@ -152,7 +153,7 @@ export const hospitalSolutionsSection = {
       number: '08',
       title: 'Doctor and Staff Management',
       description:
-        'Manage doctor schedules, staff information, department assignments and operational responsibilities.',
+        'Manage doctor schedules, consultation availability, staff information, department assignments and operational responsibilities across clinical and administrative teams.',
       iconName: 'users',
     },
     {
@@ -176,40 +177,42 @@ export const hospitalBenefitsSection = {
       id: 'centralised-operations',
       title: 'Centralised operations',
       description:
-        'Manage multiple hospital departments through one integrated system.',
+        'Manage OPD, IPD, billing, pharmacy, laboratory and store departments through one integrated hospital management system.',
       iconName: 'layers',
     },
     {
       id: 'improved-efficiency',
       title: 'Improved efficiency',
       description:
-        'Reduce repetitive paperwork and manual administrative activities.',
+        'Reduce repetitive paperwork and manual administrative activities across registration desks, wards and billing counters.',
       iconName: 'zap',
     },
     {
       id: 'better-patient-experience',
       title: 'Better patient experience',
-      description: 'Improve registration, appointment and billing workflows.',
+      description:
+        'Improve patient registration, appointment scheduling, queue management and billing workflows.',
       iconName: 'heart-handshake',
     },
     {
       id: 'operational-visibility',
       title: 'Operational visibility',
       description:
-        'Access relevant information and reports to support management decisions.',
+        'Access relevant departmental information and operational reports to support hospital management decisions.',
       iconName: 'eye',
     },
     {
       id: 'scalable-platform',
       title: 'Scalable platform',
       description:
-        "Support your hospital's changing operational requirements.",
+        "Support your hospital's changing operational requirements across single-speciality and multi-speciality healthcare facilities.",
       iconName: 'trending-up',
     },
     {
       id: 'improved-coordination',
       title: 'Improved coordination',
-      description: 'Enable information flow between relevant departments.',
+      description:
+        'Enable structured information flow between clinical, administrative, pharmacy and laboratory departments.',
       iconName: 'workflow',
     },
   ] as HMISBenefitItem[],
@@ -323,12 +326,13 @@ export const hospitalManagementSchema = [
     '@type': 'SoftwareApplication',
     name: 'HealthMed Hospital Management Software',
     applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Hospital Management Software',
     operatingSystem: 'Web, Cloud',
     url: HOSPITAL_MANAGEMENT_CANONICAL_URL,
     description: hospitalManagementSEO.description,
     provider: {
       '@type': 'Organization',
-      name: 'Healthmed Technologies India Pvt Ltd',
+      name: 'HealthMed Technologies India Pvt Ltd',
       url: 'https://healthmedtechnologies.com/',
     },
     featureList: hospitalSolutionsSection.items.map((item) => item.title),

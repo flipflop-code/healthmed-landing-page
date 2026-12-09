@@ -18,8 +18,8 @@ export default function Hero() {
     <ProductHeroSection
       idPrefix="hms"
       badge={hospitalManagementHero.badge}
-      headingPrefix="Hospital Management Software"
-      headingAccent="to Streamline Hospital Operations"
+      headingPrefix={hospitalManagementHero.headingPrefix}
+      headingAccent={hospitalManagementHero.headingAccent}
       tagline={hospitalManagementHero.tagline}
       paragraphs={hospitalManagementHero.paragraphs}
       overviewTitles={[
@@ -31,7 +31,7 @@ export default function Hero() {
         src: hmsHero4x3_900,
         srcSet: `${hmsHero4x3_480} 480w, ${hmsHero4x3_768} 768w, ${hmsHero4x3_900} 900w`,
         sizes: '(max-width: 1023px) 92vw, 600px',
-        alt: 'Doctor and healthcare coordinator managing hospital operations on a digital workstation in a modern multi-speciality hospital',
+        alt: 'Doctor and hospital coordinator managing patient records and hospital operations using cloud-based hospital management software in a multi-speciality hospital',
         width: 900,
         height: 675,
       }}
