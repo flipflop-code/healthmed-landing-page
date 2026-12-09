@@ -128,6 +128,11 @@ export default function Contact() {
       return;
     }
 
+    console.log('Contact form submitted:', {
+      ...formData,
+      recaptchaToken,
+    });
+
     setCaptchaError(null);
     setSubmitStatus('success');
     setFormData({
