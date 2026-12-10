@@ -12,6 +12,8 @@ import Contact from './pages/Contact';
 import Insights from './pages/Insights';
 import BlogDetails from './pages/BlogDetails';
 import HospitalManagementSoftware from './pages/HospitalManagementSoftware';
+import ClinicalManagementSoftware from './pages/ClinicalManagementSoftware';
+import LabManagementSoftware from './pages/LabManagementSoftware';
 import NotFound from './pages/NotFound';
 import { getBlogBySlug } from './data/blogs';
 import {
@@ -19,6 +21,16 @@ import {
   hospitalManagementSEO,
   hospitalManagementSchema,
 } from './data/hospitalManagementSoftware';
+import {
+  CLINICAL_MANAGEMENT_ROUTE,
+  clinicalManagementSEO,
+  clinicalManagementSchema,
+} from './data/clinicalManagementSoftware';
+import {
+  LAB_MANAGEMENT_ROUTE,
+  labManagementSEO,
+  labManagementSchema,
+} from './data/labManagementSoftware';
 import {
   DEFAULT_SOCIAL_IMAGE,
   RouteSEOData,
@@ -49,7 +61,9 @@ export function isValidRoute(url: string): boolean {
     pathname === '/contact' ||
     pathname === '/insights' ||
     pathname === '/blog' ||
-    pathname === HOSPITAL_MANAGEMENT_ROUTE
+    pathname === HOSPITAL_MANAGEMENT_ROUTE ||
+    pathname === CLINICAL_MANAGEMENT_ROUTE ||
+    pathname === LAB_MANAGEMENT_ROUTE
   ) {
     return true;
   }
@@ -80,6 +94,36 @@ function resolveRouteSEO(pathname: string): RouteSEOData | null {
       ogSiteName: 'HealthMed',
       twitterCard: 'summary_large_image',
       schema: hospitalManagementSchema,
+    };
+  }
+
+  if (pathname === CLINICAL_MANAGEMENT_ROUTE) {
+    return {
+      title: clinicalManagementSEO.title,
+      description: clinicalManagementSEO.description,
+      canonicalUrl: clinicalManagementSEO.canonicalUrl,
+      robots: 'index, follow',
+      ogType: 'website',
+      ogUrl: clinicalManagementSEO.canonicalUrl,
+      ogImage: DEFAULT_SOCIAL_IMAGE,
+      ogSiteName: 'HealthMed',
+      twitterCard: 'summary_large_image',
+      schema: clinicalManagementSchema,
+    };
+  }
+
+  if (pathname === LAB_MANAGEMENT_ROUTE) {
+    return {
+      title: labManagementSEO.title,
+      description: labManagementSEO.description,
+      canonicalUrl: labManagementSEO.canonicalUrl,
+      robots: 'index, follow',
+      ogType: 'website',
+      ogUrl: labManagementSEO.canonicalUrl,
+      ogImage: DEFAULT_SOCIAL_IMAGE,
+      ogSiteName: 'HealthMed',
+      twitterCard: 'summary_large_image',
+      schema: labManagementSchema,
     };
   }
 
@@ -218,6 +262,8 @@ const SSR_PAGES: RoutePageMap = {
   Insights,
   BlogDetails,
   HospitalManagementSoftware,
+  ClinicalManagementSoftware,
+  LabManagementSoftware,
   NotFound,
 };
 

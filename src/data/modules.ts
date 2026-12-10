@@ -65,7 +65,7 @@ export const modulesData: ModuleData[] = [
     description:
       'Manage patient registrations, appointments, consultation records, prescriptions, billing and medical histories so doctors and clinic teams can focus more time on patient care.',
     actions: [
-      { label: 'Explore Clinic Management Software', href: '#product-cms' },
+      { label: 'Explore Clinic Management Software', href: '/clinical-management-software' },
       { label: 'Request a Clinic Software Demo', href: '/contact?inquiry=demo&product=cms' },
     ],
     image: patientCareImg,
@@ -81,7 +81,7 @@ export const modulesData: ModuleData[] = [
     description:
       'Manage laboratory workflows, test requests, sample tracking, test processing, report generation and diagnostic operations through a centralised system.',
     actions: [
-      { label: 'Explore Laboratory Management Software', href: '#product-lab' },
+      { label: 'Explore Laboratory Management Software', href: '/lab-management-software' },
       { label: 'Request a Lab Software Demo', href: '/contact?inquiry=demo&product=lab' },
     ],
     image: platformInsightsImg,
